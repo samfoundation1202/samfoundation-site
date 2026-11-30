@@ -326,6 +326,11 @@ footer .totop:focus-visible{outline:2px solid #FEC702;outline-offset:3px;border-
 .bot-points{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
 .bot-points li{display:flex;gap:10px;align-items:flex-start;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
 .bot-points b{color:var(--sf-text);font-weight:700}
+/* Bot points: a thin line draws from each number to the next (transform only; static without JS or with reduced motion) */
+.bot-points li{position:relative}
+.bot-points li:not(:last-child)::before{content:"";position:absolute;left:10px;top:26px;bottom:-10px;width:2px;border-radius:2px;background:var(--sf-accent-line)}
+.sf-js .bot-points li:not(:last-child)::before{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1) .35s}
+.sf-js .bot-points li.is-in:not(:last-child)::before{transform:scaleY(1)}
 .bot-points i{flex:0 0 22px;height:22px;border-radius:7px;background:var(--sf-accent-soft);color:var(--sf-accent);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
 .bot-live{font-size:var(--sf-fs-sm);color:var(--sf-muted);margin-top:14px}
 .bot-live a{color:var(--sf-accent)}
