@@ -1,3 +1,6 @@
+## 2026-12-01 About page (Sam's OK on seo-day-4)
+New /about/ (EN+DE), footer link on home, sitemap entry, about/ allowed in .site/host/deploy.php copy (host copy must be uploaded by hand). Checked at 1280 and 375px, no horizontal scroll.
+
 # Daily site changes
 
 Newest first. One entry per day, written by the daily routine (or by hand). Each entry: date, title, what changed, why, how it was checked.
