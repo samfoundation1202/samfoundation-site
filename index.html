@@ -327,6 +327,13 @@ footer .totop:focus-visible{outline:2px solid #FEC702;outline-offset:3px;border-
 .bot-points li{display:flex;gap:10px;align-items:flex-start;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
 .bot-points b{color:var(--sf-text);font-weight:700}
 .bot-points i{flex:0 0 22px;height:22px;border-radius:7px;background:var(--sf-accent-soft);color:var(--sf-accent);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
+/* Bot points: same drawing line as the audit steps, from badge to badge (transform only; static without JS or with reduced motion) */
+.bot-points li{position:relative}
+.bot-points li:not(:last-child)::before{content:"";position:absolute;left:10px;top:26px;bottom:-14px;width:2px;border-radius:2px;background:var(--sf-accent-line)}
+.sf-js .bot-points li:not(:last-child)::before{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1) .35s}
+.sf-js .bot-points li.is-in:not(:last-child)::before{transform:scaleY(1)}
+.sf-js .bot-points i{transform:scale(.6);transition:transform .5s cubic-bezier(.3,1.5,.5,1) .1s}
+.sf-js .bot-points li.is-in i{transform:none}
 .bot-live{font-size:var(--sf-fs-sm);color:var(--sf-muted);margin-top:14px}
 .bot-live a{color:var(--sf-accent)}
 .plan-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--sf-line);border-radius:999px;background:var(--sf-card);margin-bottom:14px}

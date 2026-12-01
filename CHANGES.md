@@ -2,6 +2,11 @@
 
 Newest first. One entry per day, written by the daily routine (or by hand). Each entry: date, title, what changed, why, how it was checked.
 
+## 2026-12-01 (daily routine): Bot points connect with a drawing line
+- What: CSS only in index.html: a thin line draws between the three numbered points in the DM bot section and the badges pop in (transform only). Static without JS and under reduced motion.
+- Why: same treatment as the audit steps; reads as one flow, more polished than three loose rows.
+- Checked: 375px screenshot of the points viewed; tests/check.mjs: all home/trade/stade/services checks pass; only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as on the unchanged tree).
+
 ## 2026-11-28 (daily routine): Audit steps connect with a drawing line
 - What: CSS only in index.html: a thin line draws from each step number to the next in the free audit section and the numbers pop in (transform only). Static without JS and under reduced motion.
 - Why: shows the path comment, details, audit as one flow; more polished than three loose rows.
