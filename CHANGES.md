@@ -3,6 +3,11 @@
 - Why: draws the eye to the one action at the end of the page; same living-detail spirit as the pills.
 - Checked: tests/check.mjs: only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as before); 375px and 1280px screenshots viewed, no horizontal scroll. Audit design-notes endpoint returned Not Found, so no notes were read.
 
+## 2026-12-02 (by hand, SEO): /about/ and /guides/comment-to-dm/ go live
+- What: the host deploy script now allows about/ and guides/ (server backup deploy.php.before-about-guides-20261202), so the About page and the comment-to-DM guide built on 01.12 deploy with this commit. The old WordPress 301 /about/ -> / is removed from the mu-plugin (backup in /home/adminsf/old-public/). Server-only pages /FDE/ and /mcp-guide/ got a real title, description and canonical (backups in /home/adminsf/old-public/titles-20261202/).
+- Why: both pages were in the sitemap but answered 301 / 404 (OPEN [hosting] 2026-12-01); FDE and mcp-guide had titles "— Samfoundation" and "mcp-guide".
+- Checked: every sitemap URL answers 200 after the deploy.
+
 ## 2026-12-01 About page (Sam's OK on seo-day-4)
 New /about/ (EN+DE), footer link on home, sitemap entry, about/ allowed in .site/host/deploy.php copy (host copy must be uploaded by hand). Checked at 1280 and 375px, no horizontal scroll.
 

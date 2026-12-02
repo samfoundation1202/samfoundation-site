@@ -1,1 +1,4 @@
-{"title": "Closing call-to-action now glows and gently pulses", "summary": "The final 'Not sure where to start?' card has a soft gold glow that breathes, and the Message us on Facebook button sends out a faint ring every few seconds. It draws the eye to the one action we want, without moving any layout. Look at the very bottom of the home page, above the footer; still under reduced motion."}
+{
+ "title": "About page and comment-to-DM guide are live",
+ "summary": "samfoundation.tech/about/ and samfoundation.tech/guides/comment-to-dm/ are now online (they were built on 1 December but the server did not allow them yet). The free FDE and MCP guide pages got proper titles for Google."
+}
