@@ -1,3 +1,8 @@
+## 2026-12-02 (daily routine): Closing call-to-action glows and pulses
+- What: CSS only in index.html: the final CTA card gets a slow breathing gold glow (opacity/transform) and its primary button a soft ring pulse. Both off under reduced motion; card clips them (no overflow).
+- Why: draws the eye to the one action at the end of the page; same living-detail spirit as the pills.
+- Checked: tests/check.mjs: only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as before); 375px and 1280px screenshots viewed, no horizontal scroll. Audit design-notes endpoint returned Not Found, so no notes were read.
+
 ## 2026-12-01 About page (Sam's OK on seo-day-4)
 New /about/ (EN+DE), footer link on home, sitemap entry, about/ allowed in .site/host/deploy.php copy (host copy must be uploaded by hand). Checked at 1280 and 375px, no horizontal scroll.
 

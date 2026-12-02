@@ -309,6 +309,13 @@ a.res:hover .go svg{transform:translateX(4px)}
 .final{text-align:center;border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);padding:clamp(32px,6vw,64px) 20px;background:radial-gradient(600px 300px at 50% 0%,rgba(254,199,2,.07),transparent),var(--sf-card)}
 .final .sf-lead{margin-left:auto;margin-right:auto}
 .final .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.final{position:relative;overflow:hidden;isolation:isolate}
+.final::before{content:"";position:absolute;left:50%;top:-40%;width:min(640px,120%);aspect-ratio:2/1;margin-left:calc(min(640px,120%)/-2);background:radial-gradient(closest-side,rgba(254,199,2,.16),transparent);opacity:.45;z-index:-1;pointer-events:none;animation:finalGlow 5s ease-in-out infinite alternate}
+@keyframes finalGlow{to{opacity:1;transform:translateY(12%)}}
+.final .cta .sf-btn:first-child{position:relative}
+.final .cta .sf-btn:first-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--sf-accent);opacity:0;pointer-events:none;animation:finalRing 3.2s ease-out 1.2s infinite}
+@keyframes finalRing{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.18,1.45)}}
+@media (prefers-reduced-motion:reduce){.final::before{animation:none;opacity:.6}.final .cta .sf-btn:first-child::after{display:none}}
 footer{padding:40px 0 56px;color:var(--sf-muted);font-size:var(--sf-fs-xs)}
 footer .sf-wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
