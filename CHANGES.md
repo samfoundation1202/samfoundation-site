@@ -1,3 +1,8 @@
+## 2026-12-03 (by hand, SEO, Sam OK "Are, bezar"): IndexNow key file
+- What: new root file a20e7add6d634ad3d3c683ecb1c17fbf.txt (the IndexNow key, public by design); host deploy script now allows a 32-hex .txt at the root (server backup deploy.php.before-indexnow-20261203). No visible page change.
+- Why: Bing Webmaster Tools was set up today; with IndexNow new or changed pages are announced to Bing/Yandex at once instead of waiting for a crawl.
+- Checked: deploy.php php -l ok, whitelist test (key file yes, x.txt no); key URL answers 200 after deploy.
+
 ## 2026-12-02 (daily routine): Closing call-to-action glows and pulses
 - What: CSS only in index.html: the final CTA card gets a slow breathing gold glow (opacity/transform) and its primary button a soft ring pulse. Both off under reduced motion; card clips them (no overflow).
 - Why: draws the eye to the one action at the end of the page; same living-detail spirit as the pills.
