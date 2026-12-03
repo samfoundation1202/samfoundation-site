@@ -3,6 +3,11 @@
 - Why: Bing Webmaster Tools was set up today; with IndexNow new or changed pages are announced to Bing/Yandex at once instead of waiting for a crawl.
 - Checked: deploy.php php -l ok, whitelist test (key file yes, x.txt no); key URL answers 200 after deploy.
 
+## 2026-12-03 (daily routine): Proof numbers get a gold underline
+- What: CSS only in index.html: a short gold line under each proof number draws in (transform only) shortly after the count-up. Static under reduced motion and without JS; the 14px bottom padding is fixed, so no layout shift.
+- Why: finishes the proof strip with the brand accent; reads as deliberate and polished.
+- Checked: tests/check.mjs: only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as before); mobile reduced-motion screenshot crop viewed. Audit notes endpoint not read (service suspended).
+
 ## 2026-12-02 (daily routine): Closing call-to-action glows and pulses
 - What: CSS only in index.html: the final CTA card gets a slow breathing gold glow (opacity/transform) and its primary button a soft ring pulse. Both off under reduced motion; card clips them (no overflow).
 - Why: draws the eye to the one action at the end of the page; same living-detail spirit as the pills.

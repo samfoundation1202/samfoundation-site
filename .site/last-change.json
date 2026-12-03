@@ -1,4 +1,1 @@
-{
- "title": "IndexNow key for Bing",
- "summary": "A small key file was added at samfoundation.tech/a20e7add6d634ad3d3c683ecb1c17fbf.txt so new pages can be announced to Bing at once (IndexNow). Nothing visible on the site changed."
-}
+{"title": "Proof numbers get a gold underline that draws in", "summary": "Under each of the four numbers at the top of the page (13, 6, 51, 60s) a short gold line now draws in just after the count finishes. It gives the strip a finished, intentional look and echoes the yellow accent. Static under reduced motion. Also: an invisible IndexNow key file for Bing was added at the root."}

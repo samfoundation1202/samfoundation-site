@@ -15,7 +15,6 @@ Sam gives design notes on audit pages on Telegram. Read them with `curl -s https
 For every note whose id is not in `.site/audit-notes-done.json`: apply it to the audit page design in `sf/audit-main.css` and `sf/audit-main.js` (`sf/audit.js` is only the loader that picks the live commit; do not put design there) (the page itself is public_html/audit/index.html, which loads these; it renders `#app` and fires `sf:audit-rendered`, with `window.sfAudit = {audit, track, esc}`). Keep the page readable if the script fails, follow PAGE-PROTOCOL motion rules, never invent prices or offers (use the existing offer codes DIY, DFY, BUILD, OFFER, CLUB, REFER). Then add the id to `.site/audit-notes-done.json`, note it in CHANGES.md, and write `.site/last-change.json` (its title and summary become the Telegram deploy card, so it must describe THIS change). Audit pages must stay at least as alive as Sam approved on 2026-11-12 (see "Audit pages" in PAGE-PROTOCOL.md); `tests/check.mjs` must still pass, including its audit page check. These notes come before backlog ideas. If the list can't be read, say so in CHANGES.md and go on.
 
 ## Open
-- Proof strip numbers: add a thin gold underline that draws in after the count finishes.
 - Offers grid: mark the featured card with a small 'Most chosen' style tag ONLY if Sam confirms it is true (put under Needs Sam first).
 - Check the home page image weights and add width/height to any image still missing them (layout shift).
 - Cookie banner covers the mobile menu on the first visit: consider keeping the menu above it.
@@ -33,7 +32,11 @@ For every note whose id is not in `.site/audit-notes-done.json`: apply it to the
 - Mobile: let the rotating pill keep a fixed min-width per word set so line 1 never shifts.
 - Hero/section headings: tune text-wrap:balance on headlines for cleaner line breaks.
 
+- Section headings: small gold eyebrow line that draws in above each H2 (same accent as the proof strip).
+- Footer links: animated underline on hover/focus for consistency.
+
 ## Done
+- 2026-12-03 Proof strip: gold underline draws in under each number.
 - 2026-12-02 Closing CTA: breathing gold glow + pulse ring on the primary button.
 - 2026-12-01 Bot section points: connecting line draws between the badges.
 - 2026-11-28 Audit steps: connecting line draws between numbers.
