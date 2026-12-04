@@ -33,9 +33,9 @@ For every note whose id is not in `.site/audit-notes-done.json`: apply it to the
 - Hero/section headings: tune text-wrap:balance on headlines for cleaner line breaks.
 
 - Section headings: small gold eyebrow line that draws in above each H2 (same accent as the proof strip).
-- Footer links: animated underline on hover/focus for consistency.
 
 ## Done
+- 2026-12-04 Footer links: gold underline draws in on hover/focus.
 - 2026-12-03 Proof strip: gold underline draws in under each number.
 - 2026-12-02 Closing CTA: breathing gold glow + pulse ring on the primary button.
 - 2026-12-01 Bot section points: connecting line draws between the badges.

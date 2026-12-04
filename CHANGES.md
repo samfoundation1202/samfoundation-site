@@ -26,6 +26,11 @@ New /about/ (EN+DE), footer link on home, sitemap entry, about/ allowed in .site
 
 # Daily site changes
 
+## 2026-12-04 (daily routine): Footer links get a gold underline
+- What: CSS only in index.html: footer nav links get a gold line that draws in (transform only) on hover and keyboard focus; off under reduced motion.
+- Why: consistent with the other gold details; clearer hover/focus feedback.
+- Checked: tests/check.mjs: only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as before); 375px footer screenshot viewed, no horizontal scroll.
+
 Newest first. One entry per day, written by the daily routine (or by hand). Each entry: date, title, what changed, why, how it was checked.
 
 ## 2026-12-01 (daily routine): Bot points connect with a drawing line
