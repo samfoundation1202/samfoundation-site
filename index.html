@@ -198,6 +198,10 @@ section[id]{scroll-margin-top:72px}
 .sf-js .proof div::after{transform:scaleX(0);transition:transform var(--sf-dur-3) var(--sf-ease);transition-delay:calc(1.1s + var(--i,0) * var(--sf-stagger))}
 .sf-js .proof div.is-in::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.sf-js .proof div::after{transform:none;transition:none}}
+.sf-tag.sf-reveal::before{content:"";display:inline-block;width:28px;height:2px;margin-right:10px;vertical-align:middle;border-radius:2px;background:var(--sf-accent)}
+.sf-js .sf-tag.sf-reveal::before{transform:scaleX(0);transform-origin:left center;transition:transform var(--sf-dur-3) var(--sf-ease) .25s}
+.sf-js .sf-tag.sf-reveal.is-in::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.sf-js .sf-tag.sf-reveal::before{transform:none;transition:none}}
 @media (max-width:640px){.proof{grid-template-columns:repeat(2,1fr);row-gap:28px}}
 
 /* Card spotlight: a soft yellow glow follows the pointer over resource and offer cards (opacity only; mouse devices; off for reduced motion) */

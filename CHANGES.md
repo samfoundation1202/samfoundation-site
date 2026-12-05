@@ -1,4 +1,5 @@
 ## 2026-12-03 (by hand, SEO, Sam OK "Are, bezar"): IndexNow key file
+- 2026-12-05 Section labels get a gold line that draws in before them (page-local CSS in index.html, no layout shift, static under reduced motion). Checked: check.mjs home page and all other pages passed at 1280/375/reduced; only the audit-page checks failed here because the sandbox cannot load audit-main.js from the live site (not touched by this change). Screenshot reviewed.
 - What: new root file a20e7add6d634ad3d3c683ecb1c17fbf.txt (the IndexNow key, public by design); host deploy script now allows a 32-hex .txt at the root (server backup deploy.php.before-indexnow-20261203). No visible page change.
 - Why: Bing Webmaster Tools was set up today; with IndexNow new or changed pages are announced to Bing/Yandex at once instead of waiting for a crawl.
 - Checked: deploy.php php -l ok, whitelist test (key file yes, x.txt no); key URL answers 200 after deploy.
