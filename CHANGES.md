@@ -1,3 +1,8 @@
+## 2026-12-06 (daily routine): Offer cards react to hover and keyboard focus
+- What: CSS only in index.html: the offer card number turns gold on hover, and the gold top line and number also show when focus is inside the card (keyboard users).
+- Why: consistent with the other gold details; gives keyboard users the same feedback as mouse users.
+- Checked: tests/check.mjs: home and other pages pass; only the audit sub-checks fail (audit-main.js does not run in this sandbox, same as before).
+
 ## 2026-12-03 (by hand, SEO, Sam OK "Are, bezar"): IndexNow key file
 - 2026-12-05 Section labels get a gold line that draws in before them (page-local CSS in index.html, no layout shift, static under reduced motion). Checked: check.mjs home page and all other pages passed at 1280/375/reduced; only the audit-page checks failed here because the sandbox cannot load audit-main.js from the live site (not touched by this change). Screenshot reviewed.
 - What: new root file a20e7add6d634ad3d3c683ecb1c17fbf.txt (the IndexNow key, public by design); host deploy script now allows a 32-hex .txt at the root (server backup deploy.php.before-indexnow-20261203). No visible page change.
