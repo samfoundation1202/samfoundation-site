@@ -344,6 +344,14 @@ footer .totop svg{width:14px;height:14px;transition:transform .25s ease}
 footer .totop:hover svg,footer .totop:focus-visible svg{transform:translateY(-3px)}
 footer .totop:focus-visible{outline:2px solid #FEC702;outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){footer .totop svg{transition:none}footer .totop:hover svg{transform:none}}
+@media (max-width:640px){
+footer{padding:0 0 40px}
+footer .sf-wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border-top:1px solid var(--sf-line);padding-top:28px}
+footer .brand{grid-column:1/-1;margin-bottom:8px}
+footer nav{grid-column:1/-1;gap:0 20px;padding-bottom:12px;border-bottom:1px solid var(--sf-line)}
+footer .totop{grid-row:3;grid-column:2;padding:0}
+footer .sf-wrap>span{grid-row:3;grid-column:1}
+}
 /* ---------- DM bot ---------- */
 .bot{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
 @media (max-width:900px){.bot{grid-template-columns:1fr;gap:28px}}

@@ -1,3 +1,8 @@
+## 2026-12-07 (daily routine): Cleaner footer on phones
+- What: CSS only in index.html (max-width 640px): divider line above the footer, tighter nav rows, copyright left and Back to top right on one row.
+- Why: the stacked footer looked loose; this reads as finished and saves height.
+- Checked: tests/check.mjs home checks pass, only the audit sub-checks fail (sandbox, same as before). Viewed mobile-full.png footer crop.
+
 ## 2026-12-06 (daily routine): Offer cards react to hover and keyboard focus
 - What: CSS only in index.html: the offer card number turns gold on hover, and the gold top line and number also show when focus is inside the card (keyboard users).
 - Why: consistent with the other gold details; gives keyboard users the same feedback as mouse users.
