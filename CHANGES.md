@@ -1,3 +1,8 @@
+## 2026-12-08 (by hand, DM-bot chat, Sam: "to hooks y bakhsh ekhtesas bede b hooks haye samfoundation"): Sam Foundation hooks on /Hooks/
+- What: 5th filter "Sam Foundation" with our 10 best reels by views (sf/sf-hooks.js, loaded with a weekly version), one card after every 2nd hook in the first 20; stat "hook types" 4 -> 5. New .site/sf_hooks.py writes the list from the views in the sam-hooks-autopilot repo (top 10, at least 2,000 views).
+- Why: Sam wants our own proven reels next to the 51 examples, and the list kept fresh every week (site routine, Mondays: run .site/sf_hooks.py, commit if changed).
+- Checked: local preview: order hook-01 hook-02 sf-1 hook-03 hook-04 sf-2 ..., filter counts All 61 / Sam Foundation 10, cards open the Facebook reel.
+
 ## 2026-12-07 (daily routine): Cleaner footer on phones
 - What: CSS only in index.html (max-width 640px): divider line above the footer, tighter nav rows, copyright left and Back to top right on one row.
 - Why: the stacked footer looked loose; this reads as finished and saves height.

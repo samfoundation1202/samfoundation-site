@@ -5,6 +5,9 @@ Rules for ideas: real, honest, no invented numbers, clients, reviews or logos of
 ## Sam's taste (read first, every run)
 Read `.site/taste.md` before you pick. Sam likes living, premium details he finds on other sites (rotating words, moving strips, pills that resize with their word), adapted to our brand and kept honest. When two ideas are equally useful, prefer the one in that spirit.
 
+## Weekly (every Monday, before the daily idea)
+- Sam Foundation hooks on /Hooks/ (Sam 2026-12-08): `python3 .site/sf_hooks.py <path of the sam-hooks-autopilot repo>`. It prints "no change" or the new top 10. If sf/sf-hooks.js changed: commit it with a CHANGES.md line and .site/last-change.json ("Sam Foundation hooks: weekly list update", name the new reel), push. Never edit sf-hooks.js by hand. If the script fails, say so in CHANGES.md.
+
 ## Needs Sam
 - Web app manifest: host deploy copies only css/js/images/video/fonts, so sf/manifest.json and .webmanifest return 404. Needs deploy.php/cron to allow one manifest file (manifest JSON is ready in git history, commit c4f8b8c).
 - The DM bot service (samfoundation-dm-bot.onrender.com) says 'suspended by its owner'; audit design notes cannot be read until it is back.

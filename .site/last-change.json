@@ -1,4 +1,4 @@
 {
- "title": "Testimonials where we ask for one",
- "summary": "After someone asks for the 51 Hooks, the confirmation box now shows the testimonials others already shared, right under the invitation to send their own video."
+ "title": "Hooks page: Sam Foundation section (our 10 best reels)",
+ "summary": "New 5th filter \"Sam Foundation\" on /Hooks/: our 10 best reels by views, one after every 2nd hook in the first 20. The list (sf/sf-hooks.js) is refreshed every Monday by the site routine."
 }

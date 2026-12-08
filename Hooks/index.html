@@ -242,6 +242,9 @@ h1{font-size:clamp(38px,5.4vw,66px);margin:18px 0 16px}
 .watch{background:transparent;color:var(--text);border-color:var(--line)}
 .watch:hover{background:transparent;color:var(--y);border-color:rgba(254,199,2,.45)}
 .sam-note{margin:0}
+.card.sf{border-color:rgba(254,199,2,.28);background:linear-gradient(180deg,rgba(254,199,2,.05),transparent 60%)}
+.card.sf .num{color:var(--y);font-size:20px}
+.card.sf .cat{color:#000;background:var(--y)}
 /* modal + next steps: calm accents */
 .modal:before,.pcard:before{background:var(--y)}
 .senja{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
@@ -320,7 +323,7 @@ h1{font-size:clamp(38px,5.4vw,66px);margin:18px 0 16px}
       </div>
       <div class="stats">
         <div class="stat"><b data-count="51">51</b><span>hooks with scripts</span></div>
-        <div class="stat"><b data-count="4">4</b><span>hook types</span></div>
+        <div class="stat"><b data-count="5">5</b><span>hook types</span></div>
         <div class="stat"><b data-count="437" data-suffix="K+">437K+</b><span>views on hook #1</span></div>
       </div>
     </div>
@@ -352,6 +355,7 @@ h1{font-size:clamp(38px,5.4vw,66px);margin:18px 0 16px}
 <div class="controls">
   <div class="filters">
     <button class="filter active" data-cat="all" onclick="filterCat(this,'all')">All<i></i></button>
+    <button class="filter" data-cat="Sam Foundation" onclick="filterCat(this,'Sam Foundation')">Sam Foundation<i></i></button>
     <button class="filter" data-cat="Countdown" onclick="filterCat(this,'Countdown')">Countdown<i></i></button>
     <button class="filter" data-cat="Curiosity" onclick="filterCat(this,'Curiosity')">Curiosity<i></i></button>
     <button class="filter" data-cat="Negative" onclick="filterCat(this,'Negative')">Negative<i></i></button>
@@ -542,9 +546,33 @@ const working=links.filter(l=>!REMOVED.has(l));
 function linkFor(i){if(i===0)return SAM_REEL.url;const l=links[i%links.length];return REMOVED.has(l)?working[i%working.length]:l}
 let currentCat="all",currentSearch="";
 function allHooks(){return hooks.slice(0,51)}
+// Sam Foundation's own best reels (sf/sf-hooks.js, refreshed weekly by .site/sf_hooks.py): one after every 2nd hook
+// in the first 20, and the "Sam Foundation" filter (Sam 2026-12-08)
+function sfList(){return (window.SF_HOOKS||[]).slice(0,10)}
+function kViews(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":String(n)}
+function sfCard(r,k,visible){
+  const i=100+k,safe=r.title.replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+  return `<article class="card sf" id="sf-${k+1}" style="--d:${Math.min(visible,9)*45}ms">
+      <div class="card-head"><span class="num">SF</span><span class="cat">Sam Foundation</span></div>
+      <span class="label">OUR REEL · ${kViews(r.views)} VIEWS</span>
+      <h3>${r.title.replace(/</g,"&lt;")}</h3>
+      <div class="video" id="video-${i}">
+        <div class="thumb sam" onclick="playVideo(${i},'${r.url}')">
+          <div class="play">▶</div><div><div class="thumb-title">Watch our reel</div>
+          <div class="thumb-meta">Sam Foundation · ${r.views.toLocaleString("en-US")} views on Facebook</div></div>
+        </div><div class="embed" id="embed-${i}"></div>
+      </div>
+      <div class="actions"><button class="action" id="copy-${i}" onclick="copyScript(${i},'${safe}')">Copy hook</button>
+        <a class="action watch" href="${r.url}" target="_blank" rel="noopener" onclick="trackFunnelEvent('hooks_fb_click', {hook_number: 'sf-${k+1}'})">Open on Facebook ↗</a></div>
+    </article>`;
+}
 function render(){
-  const data=allHooks();let out="",visible=0;
+  const data=allHooks(),sf=sfList();let out="",visible=0;
+  const sfMatch=(r)=>(currentCat==="all"||currentCat==="Sam Foundation")&&(!currentSearch||(r.title+" sam foundation").toLowerCase().includes(currentSearch.toLowerCase()));
+  if(currentCat==="Sam Foundation"){sf.forEach((r,k)=>{if(sfMatch(r)){visible++;out+=sfCard(r,k,visible)}})}
   data.forEach((h,i)=>{
+    if(currentCat==="Sam Foundation")return;
+    if(i>0&&i%2===0&&sf[i/2-1]&&sfMatch(sf[i/2-1])){visible++;out+=sfCard(sf[i/2-1],i/2-1,visible)}
     const hay=(h[0]+" "+h[1]+" "+h[2]).toLowerCase();
     if(currentCat!=="all"&&h[2]!==currentCat)return;
     if(currentSearch&&!hay.includes(currentSearch.toLowerCase()))return;
@@ -566,7 +594,7 @@ function render(){
     </article>`;
   });
   document.getElementById("grid").innerHTML=out||'<div style="grid-column:1/-1;text-align:center;padding:60px;color:#666">No hooks match your search.</div>';
-  document.getElementById("countInfo").textContent=`${visible} of 51 hooks`;
+  document.getElementById("countInfo").textContent=`${visible} of ${51+sf.length} hooks`;
 }
 function filterCat(btn,cat){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");currentCat=cat;render()}
 function handleSearch(){currentSearch=document.getElementById("searchInput").value.trim();render()}
@@ -629,7 +657,10 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-product]")
 // Filter counts, hero typewriter, count-ups, how-it-works reveal (redesign 2026-11-22)
 (function(){
   const all=allHooks(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".filter").forEach(b=>{const c=b.dataset.cat;b.querySelector("i").textContent=c==="all"?all.length:all.filter(h=>h[2]===c).length});
+  const counts=()=>document.querySelectorAll(".filter").forEach(b=>{const c=b.dataset.cat,n=sfList().length;b.querySelector("i").textContent=c==="all"?all.length+n:c==="Sam Foundation"?n:all.filter(h=>h[2]===c).length;if(c==="Sam Foundation")b.hidden=!n});
+  counts();
+  // weekly list: the host caches JS for a year, so the week number is the version
+  const sfs=document.createElement("script");sfs.src="/sf/sf-hooks.js?w="+Math.floor(Date.now()/6048e5);sfs.onload=()=>{counts();render()};document.head.appendChild(sfs);
   const pick=[1,5,9,14,22,30,41].filter(i=>all[i]),K=document.getElementById("heroK"),T=document.getElementById("heroT");let n=0;
   function show(){const i=pick[n%pick.length],h=all[i];K.textContent=`HOOK #${String(i+1).padStart(2,"0")} · ${h[2].toUpperCase()}`;
     if(RM){T.textContent=h[1];return}let c=0;T.textContent="";const t=setInterval(()=>{T.textContent=h[1].slice(0,++c);if(c>=h[1].length){clearInterval(t);setTimeout(()=>{n++;show()},2600)}},34)}
