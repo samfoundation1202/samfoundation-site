@@ -44,6 +44,11 @@ New /about/ (EN+DE), footer link on home, sitemap entry, about/ allowed in .site
 
 Newest first. One entry per day, written by the daily routine (or by hand). Each entry: date, title, what changed, why, how it was checked.
 
+## 2026-12-08 (by hand, approved by Sam): Real testimonials back on /Hooks, /services/ and home
+- What: the Senja widget "51 Hooks Testimonials" (8b71edbc) is shown again on /Hooks (after the grid), /services/ (#proof) and the home page (#proof, before "Work with us"). It only shows approved Senja entries.
+- Why: the first real testimonial arrived (Ali Ahmad Yasin, 08.12, approved by Sam); the 8 test entries removed on 22.11 are no longer in Senja. Sam wants every testimonial used everywhere, goal 15 (Senja free plan).
+- Checked: widget script answers 200; one senja-embed per page; live check after deploy.
+
 ## 2026-12-01 (daily routine): Bot points connect with a drawing line
 - What: CSS only in index.html: a thin line draws between the three numbered points in the DM bot section and the badges pop in (transform only). Static without JS and under reduced motion.
 - Why: same treatment as the audit steps; reads as one flow, more polished than three loose rows.

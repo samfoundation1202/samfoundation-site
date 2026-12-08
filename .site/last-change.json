@@ -1,1 +1,4 @@
-{"title": "Cleaner footer on phones", "summary": "On phones the footer now has a thin divider line on top, tidier link rows, and a bottom row with the copyright on the left and Back to top on the right. It looks more finished and takes less vertical space. Scroll to the very bottom of the home page on a phone."}
+{
+ "title": "Real testimonials on the site",
+ "summary": "The first real testimonial (from Senja) now shows on the 51 Hooks page, on /services/ and on the home page. Every new approved testimonial appears there by itself."
+}
