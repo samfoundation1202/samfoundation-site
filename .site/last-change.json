@@ -1,4 +1,1 @@
-{
- "title": "Hooks page: Sam Foundation section (our 10 best reels)",
- "summary": "New 5th filter \"Sam Foundation\" on /Hooks/: our 10 best reels by views, one after every 2nd hook in the first 20. The list (sf/sf-hooks.js) is refreshed every Monday by the site routine."
-}
+{"title": "Free resource cards get a gold top line on hover and focus", "summary": "In the Free resources section, each card now draws a gold line along its top edge when you hover it or tab to it, and the Open arrow nudges forward. It matches the offer cards, so the page feels consistent and keyboard users get the same feedback. Look at the 'Take what you need' cards on the home page."}

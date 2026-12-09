@@ -1,3 +1,8 @@
+## 2026-12-09 (daily routine): Free resource cards get a gold top line
+- What: CSS only in index.html: resource cards draw a gold top line (transform only) on hover and keyboard focus, and the Open arrow nudges on focus too. No motion under reduced motion.
+- Why: same detail the offer cards already have; consistent, and keyboard users get the hover feedback.
+- Checked: tests/check.mjs printed CHECK FAILED, only the audit sub-checks (audit-main.js does not run in this sandbox). Pushed to a branch, not main, for Sam to decide.
+
 ## 2026-12-08 (by hand, DM-bot chat, Sam: "to hooks y bakhsh ekhtesas bede b hooks haye samfoundation"): Sam Foundation hooks on /Hooks/
 - What: 5th filter "Sam Foundation" with our 10 best reels by views (sf/sf-hooks.js, loaded with a weekly version), one card after every 2nd hook in the first 20; stat "hook types" 4 -> 5. New .site/sf_hooks.py writes the list from the views in the sam-hooks-autopilot repo (top 10, at least 2,000 views).
 - Why: Sam wants our own proven reels next to the 51 examples, and the list kept fresh every week (site routine, Mondays: run .site/sf_hooks.py, commit if changed).

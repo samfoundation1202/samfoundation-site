@@ -39,6 +39,7 @@ For every note whose id is not in `.site/audit-notes-done.json`: apply it to the
 
 
 ## Done
+- 2026-12-09 Resource cards: gold top line on hover/focus (on branch claude/funny-ride-zk5udv, not on main yet).
 - 2026-12-07 Footer on phones: divider lines, tighter link rows, copyright + Back to top on one row.
 - 2026-12-06 Offer cards: gold number on hover, top line + number on keyboard focus.
 - 2026-12-05 Section labels: gold line draws in before each eyebrow.
