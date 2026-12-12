@@ -5,189 +5,304 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entwurf: Ihre Immobilien-Homepage – Sam Foundation</title>
-<meta name="description" content="Unverbindlicher Startseiten-Entwurf von Sam Foundation für ein Immobilien-Start-up in Bad Oeynhausen.">
+<meta name="description" content="Unverbindlicher Startseiten-Entwurf von Sam Foundation für eine Immobilien-Selbstständigkeit in Bad Oeynhausen. Platzhalter-Inhalte.">
+<link rel="canonical" href="https://samfoundation.tech/fuer/immobilien-bad-oeynhausen/">
 <style>
-:root{--ink:#1d2430;--muted:#5d6675;--line:#e6e8ec;--bg:#fbfaf7;--card:#fff;--brand:#1f4d45;--brand-2:#2f7a6c;--gold:#c8a25a;--r:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/fraunces-italic-400.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(/sf/demos/fonts/fraunces-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/sf/demos/fonts/inter-var.woff2) format('woff2')}
+:root{--ink:#14110f;--ink2:#1d1916;--paper:#f4efe7;--gold:#c9a25b;--gold2:#e7c98c;--muted:#8a8178;--line:rgba(255,255,255,.14);--img:'/sf/demos/immobilien-bad-oeynhausen/'}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:#f4efe7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.demo-bar{position:sticky;top:0;z-index:20;background:#111;color:#fff;font-size:13px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
-.demo-bar b{color:#FEC702}.demo-bar a{color:#FEC702;text-decoration:none;border:1px solid #FEC702;border-radius:99px;padding:2px 10px}
-header.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
-.logo .mark{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px}
-nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}nav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0 56px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--brand-2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:ping 2s infinite}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0 14px}
-.lead{color:var(--muted);font-size:18px;max-width:34em}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:13px 20px;border-radius:99px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,77,69,.25)}.btn:active{transform:translateY(0)}
-.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
-.trust{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;color:var(--muted);font-size:14px}.trust b{display:block;color:var(--ink);font-size:22px}
-.scene{position:relative;aspect-ratio:4/3.4;border-radius:22px;background:linear-gradient(160deg,#e9f1ee,#f6efe2);overflow:hidden;border:1px solid var(--line)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.sun{animation:float 6s ease-in-out infinite;transform-origin:center}
-.cloud{animation:drift 18s linear infinite}
-.house{animation:rise 1s .2s both cubic-bezier(.2,.8,.2,1)}
-.tag-float{position:absolute;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.08);font-size:13px;animation:float 5s ease-in-out infinite}
-.tag-float b{display:block;font-size:15px}
-.t1{left:6%;bottom:10%}.t2{right:6%;top:9%;animation-delay:1.2s}
-section{padding:56px 0}
-h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.07)}
-.ico{width:44px;height:44px;border-radius:12px;background:#eef5f3;display:grid;place-items:center;margin-bottom:12px}
-.obj{padding:0;overflow:hidden}
-.obj .img{height:170px;position:relative;overflow:hidden}
-.obj .img svg{width:100%;height:100%;display:block;transition:transform .6s}
-.obj:hover .img svg{transform:scale(1.06)}
-.obj .badge{position:absolute;left:12px;top:12px;background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
-.obj .body{padding:16px 18px 18px}.obj .price{font-weight:700;font-size:18px;color:var(--brand)}
-.obj .meta{display:flex;gap:12px;color:var(--muted);font-size:13px;margin-top:6px}
-.self{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.editor{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:14px;box-shadow:0 14px 30px rgba(0,0,0,.05)}
-.editor .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.editor .row:last-child{border:0}
-.editor .typing{border-right:2px solid var(--brand);white-space:nowrap;overflow:hidden;display:inline-block;max-width:0;animation:type 3.2s steps(26) 1s forwards, blink .8s step-end infinite}
-.editor .pub{margin-top:12px;display:inline-block;background:var(--brand);color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;opacity:0;animation:pop .4s 4.4s forwards}
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
-.avatar{aspect-ratio:1;border-radius:22px;background:linear-gradient(140deg,#dfe9e6,#f3e9d6);display:grid;place-items:center;color:var(--brand);font-weight:700;font-size:56px;border:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.steps .card{position:relative}.steps .card::before{counter-increment:s;content:counter(s);position:absolute;right:18px;top:14px;font-size:38px;font-weight:700;color:#e9eeec}
-form{display:grid;gap:12px;max-width:520px}
-input,textarea,select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--brand-2);border-color:transparent}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.3s;z-index:30}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-.note{background:#fff8e1;border:1px solid #f1dfa8;border-radius:var(--r);padding:18px 20px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.serif{font-family:'Fraunces',Georgia,serif}
+.it{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;color:var(--gold2)}
+/* draft bar */
+.draft{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--gold);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:7px 12px}
+.draft a{font-weight:800}.draft .short{display:none}
+/* nav */
+nav{position:fixed;top:34px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:22px;padding:10px 12px 10px 18px;border-radius:99px;background:rgba(20,17,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);width:min(920px,calc(100% - 24px))}
+nav .logo{font-weight:800;letter-spacing:.14em;font-size:13px;white-space:nowrap}
+nav .logo b{color:var(--gold)}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:14px;color:#d8d0c5}
+nav .links a{text-decoration:none}
+nav .cta{background:var(--gold);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+/* scenes */
+.scene{position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform,opacity}
+.tag{position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.06em;background:rgba(0,0,0,.45);color:#fff;padding:4px 9px;border-radius:99px;z-index:5}
+/* hero */
+#hero{height:320vh}
+#hero .ext{transform-origin:42% 50%;background-position:42% 50%;background-image:linear-gradient(180deg,rgba(20,17,15,.35),rgba(20,17,15,.1) 40%,rgba(20,17,15,.75)),var(--ext)}
+#hero .int{opacity:0;background-image:linear-gradient(180deg,rgba(20,17,15,.25),rgba(20,17,15,.65)),var(--int)}
+#hero .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:800;letter-spacing:-.04em;line-height:.85;font-size:clamp(64px,17vw,250px);text-transform:uppercase;white-space:nowrap;pointer-events:none}
+#hero .big span{display:inline-block;will-change:transform,opacity}
+#hero .intro{position:absolute;left:6vw;bottom:9vh;max-width:520px}
+#hero .intro .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+#hero .intro h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:12px 0 14px}
+#hero .intro p{color:#e4dccf;font-size:17px;line-height:1.55}
+#hero .inside{position:absolute;right:6vw;bottom:9vh;max-width:430px;text-align:right;opacity:0}
+#hero .inside h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(30px,3.6vw,50px);line-height:1.04}
+#hero .inside p{color:#e4dccf;margin-top:10px;line-height:1.55}
+#hero .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d8d0c5;display:flex;flex-direction:column;align-items:center;gap:8px}
+#hero .hint i{width:1px;height:38px;background:linear-gradient(var(--gold2),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.marquee{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.marquee .row{display:inline-block;font-weight:800;font-size:clamp(42px,7vw,104px);letter-spacing:-.03em;text-transform:uppercase;will-change:transform}
+.marquee .row span{-webkit-text-stroke:1.5px var(--gold);color:transparent;padding:0 .35em}
+.marquee .row em{font-style:normal;color:var(--paper);padding:0 .35em}
+/* services horizontal */
+#leistungen{height:340vh}
+#services .track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
+#services .intro{flex:0 0 46vw;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+#services .intro h2{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+#services .intro p{color:#d8d0c5;margin-top:18px;max-width:420px;line-height:1.6}
+.panel{flex:0 0 min(78vw,980px);height:100%;position:relative;margin-right:3vw;overflow:hidden;border-radius:0}
+.panel .ph{transform:scale(1.08)}
+.panel .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.82),rgba(20,17,15,.15) 65%)}
+.panel .txt{position:absolute;left:5vw;bottom:12vh;max-width:460px}
+.panel .num{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--gold2);font-size:26px}
+.panel h3{font-weight:800;font-size:clamp(40px,5vw,80px);text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:8px 0 14px}
+.panel p{color:#e4dccf;line-height:1.6;font-size:17px}
+/* sections */
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+section.block{padding:120px 0}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.h2{font-weight:800;font-size:clamp(40px,5.6vw,84px);letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin:14px 0 18px}
+.lead{color:#cfc6b9;font-size:18px;line-height:1.6;max-width:620px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,162,90,.6)}100%{box-shadow:0 0 0 10px rgba(200,162,90,0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(130%)}}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* offers */
+.offers{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:46px}
+.obj{position:relative;border-radius:18px;overflow:hidden;background:var(--ink2);min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
+.obj .ph{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.obj:hover .ph{transform:scale(1.06)}
+.obj .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,17,15,.92))}
+.obj .body{position:relative;padding:22px}
+.obj .badge{position:absolute;left:16px;top:16px;z-index:3;background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.obj .price{font-family:'Fraunces',Georgia,serif;font-size:30px;color:var(--gold2)}
+.obj b{display:block;font-size:19px;margin:4px 0 8px}
+.obj .meta{display:flex;gap:14px;color:#cfc6b9;font-size:14px}
+/* editor */
+.self{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.editor{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 40px 80px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+.editor .bar{display:flex;gap:6px;margin-bottom:18px}.editor .bar i{width:10px;height:10px;border-radius:50%;background:#d9cfc1}
+.editor .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e3d9cb;font-size:15px}
+.editor .row span:first-child{color:#8a8178}
+.editor .typing{border-right:2px solid var(--gold);white-space:nowrap;overflow:hidden;display:inline-block;max-width:0}
+.editor.go .typing{animation:type 2.6s steps(24) .4s forwards,blink .8s step-end infinite}
+.editor .pub{margin-top:16px;display:inline-block;background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;opacity:0}
+.editor.go .pub{animation:pop .4s 3.2s forwards}
 @keyframes type{to{max-width:16em}}@keyframes blink{50%{border-color:transparent}}@keyframes pop{to{opacity:1}}
-@media (max-width:820px){.hero,.self,.about{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr}nav{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.editor .typing{max-width:none;border:0}.editor .pub{opacity:1}}
+/* steps + counters */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.step{border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;overflow:hidden}
+.step .n{font-weight:800;font-size:92px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(201,162,91,.55)}
+.step h3{font-size:22px;margin:10px 0 8px}
+.step p{color:#cfc6b9;line-height:1.6}
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:20px;border:1.5px dashed rgba(201,162,91,.6);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--gold2);background:radial-gradient(circle at 50% 35%,rgba(201,162,91,.16),transparent 60%)}
+.portrait .ini{font-family:'Fraunces',Georgia,serif;font-size:96px}
+/* big cta */
+#cta{height:220vh}
+#cta .ph{background-image:linear-gradient(180deg,rgba(20,17,15,.55),rgba(20,17,15,.85)),var(--keys)}
+#cta .q{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+#cta .q h2{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(46px,9vw,150px)}
+#cta .q h2 .it{text-transform:none;letter-spacing:0}
+#cta .q a{margin-top:30px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:800;border-radius:99px;padding:16px 28px;font-size:17px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:12px}
+input,textarea,select{font:inherit;color:var(--paper);background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+button{font:inherit;font-weight:800;border:0;border-radius:99px;padding:15px 22px;background:var(--gold);color:var(--ink);cursor:pointer}
+.whatis{background:var(--paper);color:var(--ink);border-radius:24px;padding:40px;margin:40px 0 0}
+.whatis h2{font-family:'Fraunces',Georgia,serif;font-size:34px;margin-bottom:12px}
+.whatis p{line-height:1.65;margin-bottom:10px;max-width:820px}
+.whatis .price{font-weight:700}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:14px;transition:.3s;z-index:70}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){
+ nav .links{display:none}
+ .draft{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.draft .long{display:none}.draft .short{display:inline}
+ nav{top:36px}
+ #hero .inside{left:6vw;right:6vw;text-align:left}
+ #leistungen{height:auto}#services.sticky{position:relative;height:auto}#services .track{position:relative;flex-direction:column}
+ #services .intro{flex:auto;padding:90px 6vw 30px}.panel{flex:auto;height:78vh;margin:0 0 14px}
+ .offers,.steps,.self,.about,.contact{grid-template-columns:1fr}
+ .obj{min-height:380px}
+ #hero .hint{display:none}
+ .panel h3{font-size:34px}.panel .txt{right:6vw}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ #hero,#cta{height:auto}#hero .sticky,#cta .sticky{position:relative}
+ #hero .int,#hero .inside{opacity:1}#hero .ext{display:none}#hero .big{display:none}
+}
 </style>
 </head>
 <body>
-<div class="demo-bar"><span><b>Entwurf</b> von Sam Foundation für Ihre Immobilien-Homepage – Platzhalter-Inhalte, unverbindlich.</span><a href="#entwurf">Was ist das?</a></div>
+<div class="draft"><span class="long">Entwurf von Sam Foundation für Ihre Immobilien-Homepage – Platzhalter-Inhalte, unverbindlich.</span><span class="short">Entwurf von Sam Foundation · Platzhalter, unverbindlich.</span> <a href="#was-ist-das">Was ist das?</a></div>
 
-<div class="wrap">
-<header class="nav">
-  <div class="logo"><span class="mark">ES</span><span>E.S. Immobilien<br><small style="font-weight:400;color:var(--muted);font-size:12px">Bad Oeynhausen &amp; Umgebung</small></span></div>
-  <nav><a href="#leistungen">Leistungen</a><a href="#angebote">Angebote</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
-</header>
+<nav>
+  <div class="logo">E.S. <b>IMMOBILIEN</b></div>
+  <div class="links"><a href="#leistungen">Leistungen</a><a href="#angebote">Angebote</a><a href="#ueber-mich">Über mich</a></div>
+  <a class="cta" href="#kontakt">Kostenlose Bewertung</a>
+</nav>
 
-<div class="hero">
-  <div>
-    <span class="eyebrow"><i></i>Ihre Immobilie in guten Händen</span>
-    <h1>Verkaufen, vermieten, bewerten – persönlich und aus der Region.</h1>
-    <p class="lead">Ich begleite Eigentümer und Käufer in Bad Oeynhausen und Umgebung: ehrlich beraten, sauber vermarktet, immer erreichbar.</p>
-    <div class="btns"><a class="btn" href="#kontakt">Kostenlose Erstberatung</a><a class="btn ghost" href="#angebote">Aktuelle Angebote</a></div>
-    <div class="trust"><span><b>24 h</b>Rückmeldung</span><span><b>100 %</b>persönlich</span><span><b>vor Ort</b>in Ihrer Region</span></div>
+<!-- 1. HERO: from the street into the living room -->
+<section id="hero" class="scene" data-scene="hero">
+  <div class="sticky">
+    <div class="ph ext" style="--ext:url(/sf/demos/immobilien-bad-oeynhausen/haus-aussen.webp)"></div>
+    <div class="ph int" style="--int:url(/sf/demos/immobilien-bad-oeynhausen/wohnzimmer.webp)"></div>
+    <div class="big"><span>Zu</span><span>hau</span><span>se</span></div>
+    <div class="intro">
+      <div class="kicker">Bad Oeynhausen &amp; Umgebung</div>
+      <h1>Ihre Immobilie in <span class="it">guten Händen.</span></h1>
+      <p>Verkaufen, vermieten, bewerten – persönlich und aus der Region.</p>
+    </div>
+    <div class="inside">
+      <h2>Treten Sie <span class="it">ein.</span></h2>
+      <p>So fühlt sich Ihre neue Homepage an: Besucher sehen Ihre Objekte, bevor sie die Tür öffnen.</p>
+    </div>
+    <div class="hint"><span>Scrollen</span><i></i></div>
+    <span class="tag">Beispielbild</span>
   </div>
-  <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 400 340">
-      <circle class="sun" cx="320" cy="70" r="28" fill="#f2c46b"/>
-      <g class="cloud" opacity=".9"><ellipse cx="60" cy="60" rx="38" ry="14" fill="#fff"/><ellipse cx="85" cy="52" rx="24" ry="14" fill="#fff"/></g>
-      <rect x="0" y="270" width="400" height="70" fill="#cfe1d9"/>
-      <g class="house">
-        <rect x="120" y="160" width="170" height="115" rx="6" fill="#fff" stroke="#1f4d45" stroke-width="3"/>
-        <path d="M105 168 L205 95 L305 168" fill="#1f4d45"/>
-        <rect x="190" y="215" width="34" height="60" rx="4" fill="#2f7a6c"/>
-        <rect x="140" y="185" width="34" height="28" rx="3" fill="#e9f1ee" stroke="#1f4d45" stroke-width="2"/>
-        <rect x="238" y="185" width="34" height="28" rx="3" fill="#e9f1ee" stroke="#1f4d45" stroke-width="2"/>
-        <rect x="250" y="112" width="16" height="34" fill="#1f4d45"/>
-      </g>
-      <circle cx="70" cy="255" r="26" fill="#8fbfae"/><rect x="66" y="255" width="8" height="22" fill="#6b5b45"/>
-      <circle cx="340" cy="250" r="22" fill="#8fbfae"/><rect x="336" y="250" width="8" height="24" fill="#6b5b45"/>
-    </svg>
-    <div class="tag-float t1"><b>Neu im Angebot</b>3-Zimmer-Wohnung, Kurpark-Nähe</div>
-    <div class="tag-float t2"><b>Bewertung</b>kostenlos &amp; unverbindlich</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="row" data-marquee><span>Verkauf</span><em>·</em><span>Vermietung</span><em>·</em><span>Wertermittlung</span><em>·</em><span>Verkauf</span><em>·</em><span>Vermietung</span><em>·</em><span>Wertermittlung</span><em>·</em><span>Verkauf</span><em>·</em><span>Vermietung</span></div></div>
+
+<!-- 2. SERVICES: horizontal scroll -->
+<section id="leistungen" class="scene" data-scene="services">
+  <div class="sticky" id="services">
+    <div class="track">
+      <div class="intro">
+        <div class="eyebrow">Leistungen</div>
+        <h2>Alles aus <span class="it" style="text-transform:none">einer</span> Hand.</h2>
+        <p>Vom ersten Gespräch bis zur Schlüsselübergabe – drei Leistungen, klar erklärt.</p>
+      </div>
+      <article class="panel"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/verkauf.webp);background-position:30% 60%"></div><div class="shade"></div><div class="txt"><div class="num">01</div><h3>Verkauf</h3><p>Marktgerechter Preis, Exposé mit Fotos, Besichtigungen und Begleitung bis zum Notar.</p></div><span class="tag">Beispielbild</span></article>
+      <article class="panel"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/vermietung.webp)"></div><div class="shade"></div><div class="txt"><div class="num">02</div><h3>Vermietung</h3><p>Passende Mieter, geprüfte Unterlagen, Mietvertrag und Übergabeprotokoll.</p></div><span class="tag">Beispielbild</span></article>
+      <article class="panel"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/wertermittlung.webp)"></div><div class="shade"></div><div class="txt"><div class="num">03</div><h3>Wert&shy;ermittlung</h3><p>Was ist Ihre Immobilie heute wert? Eine ehrliche Ersteinschätzung vor Ort.</p></div><span class="tag">Beispielbild</span></article>
+    </div>
   </div>
-</div>
-</div>
+</section>
 
-<section id="leistungen" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-<div class="wrap">
-  <h2 class="reveal">Leistungen</h2><p class="sub reveal" style="--i:1">Alles aus einer Hand – vom ersten Gespräch bis zur Schlüsselübergabe.</p>
-  <div class="grid3">
-    <div class="card reveal" style="--i:1"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4d45" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h3>Verkauf</h3><p class="sub" style="margin:0">Marktgerechter Preis, Exposé mit Fotos, Besichtigungen und Begleitung bis zum Notar.</p></div>
-    <div class="card reveal" style="--i:2"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4d45" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg></div><h3>Vermietung</h3><p class="sub" style="margin:0">Passende Mieter, geprüfte Unterlagen, Mietvertrag und Übergabeprotokoll.</p></div>
-    <div class="card reveal" style="--i:3"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4d45" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div><h3>Wertermittlung</h3><p class="sub" style="margin:0">Was ist Ihre Immobilie heute wert? Kostenlose Ersteinschätzung vor Ort.</p></div>
+<!-- 3. OFFERS -->
+<section id="angebote" class="block">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow">Aktuelle Angebote</div><h2 class="h2">Beispiel-<span class="it" style="text-transform:none">Objekte</span></h2><p class="lead">Diese Objekte sind Platzhalter. Später pflegen Sie diesen Bereich selbst – mit eigenen Fotos, Preisen und Exposés.</p></div>
+    <div class="offers">
+      <article class="obj reveal"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/objekt-1.webp)"></div><div class="shade"></div><span class="badge">Kauf · Beispiel</span><div class="body"><div class="price">298.000 €</div><b>Einfamilienhaus mit Garten</b><div class="meta"><span>5 Zi.</span><span>132 m²</span><span>Bad Oeynhausen</span></div></div></article>
+      <article class="obj reveal"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/objekt-2.webp)"></div><div class="shade"></div><span class="badge">Miete · Beispiel</span><div class="body"><div class="price">780 € kalt</div><b>3-Zimmer-Wohnung, Kurpark-Nähe</b><div class="meta"><span>3 Zi.</span><span>78 m²</span><span>Balkon</span></div></div></article>
+      <article class="obj reveal"><div class="ph" style="background-image:url(/sf/demos/immobilien-bad-oeynhausen/objekt-3.webp)"></div><div class="shade"></div><span class="badge">Kauf · Beispiel</span><div class="body"><div class="price">189.000 €</div><b>Doppelhaushälfte, ruhige Lage</b><div class="meta"><span>4 Zi.</span><span>104 m²</span><span>Löhne</span></div></div></article>
+    </div>
   </div>
-</div>
 </section>
 
-<section id="angebote">
-<div class="wrap">
-  <h2 class="reveal">Aktuelle Angebote</h2><p class="sub reveal" style="--i:1">Beispiel-Objekte – später pflegen Sie diesen Bereich selbst.</p>
-  <div class="grid3">
-    <article class="card obj reveal" style="--i:1"><div class="img"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#e3ece8"/><rect x="60" y="60" width="180" height="110" fill="#fff"/><path d="M50 66 L150 20 L250 66" fill="#2f7a6c"/><rect x="135" y="110" width="30" height="60" fill="#1f4d45"/></svg><span class="badge">Kauf</span></div><div class="body"><div class="price">298.000 €</div><b>Einfamilienhaus mit Garten</b><div class="meta"><span>5 Zi.</span><span>132 m²</span><span>Bad Oeynhausen</span></div></div></article>
-    <article class="card obj reveal" style="--i:2"><div class="img"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#f3ecdf"/><rect x="70" y="30" width="160" height="140" fill="#fff"/><g fill="#c8a25a"><rect x="90" y="50" width="28" height="22"/><rect x="136" y="50" width="28" height="22"/><rect x="182" y="50" width="28" height="22"/><rect x="90" y="92" width="28" height="22"/><rect x="136" y="92" width="28" height="22"/><rect x="182" y="92" width="28" height="22"/></g></svg><span class="badge">Miete</span></div><div class="body"><div class="price">780 € kalt</div><b>3-Zimmer-Wohnung, Kurpark-Nähe</b><div class="meta"><span>3 Zi.</span><span>78 m²</span><span>Balkon</span></div></div></article>
-    <article class="card obj reveal" style="--i:3"><div class="img"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#e6eef3"/><rect x="40" y="80" width="100" height="90" fill="#fff"/><rect x="160" y="80" width="100" height="90" fill="#fff"/><path d="M30 86 L90 50 L150 86 L210 50 L270 86" fill="none" stroke="#1f4d45" stroke-width="10"/></svg><span class="badge">Kauf</span></div><div class="body"><div class="price">189.000 €</div><b>Doppelhaushälfte, ruhige Lage</b><div class="meta"><span>4 Zi.</span><span>104 m²</span><span>Löhne</span></div></div></article>
+<!-- 4. SELF-EDIT -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap self">
+    <div class="reveal"><div class="eyebrow">Selbst pflegen</div><h2 class="h2">Neue Objekte in <span class="it" style="text-transform:none">2 Minuten.</span></h2><p class="lead">Titel, Preis, Fotos – speichern, fertig. Keine Technik-Kenntnisse nötig, das Angebot erscheint sofort auf Ihrer Seite.</p></div>
+    <div class="editor reveal" id="editor"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="row"><span>Titel</span><span class="typing">Reihenhaus mit Garage</span></div>
+      <div class="row"><span>Preis</span><span>245.000 €</span></div>
+      <div class="row"><span>Fotos</span><span>6 hochgeladen ✓</span></div>
+      <span class="pub">Veröffentlicht ✓</span>
+    </div>
   </div>
-</div>
 </section>
 
-<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-<div class="wrap self">
-  <div class="reveal"><h2>Neue Objekte in 2 Minuten selbst einstellen</h2><p class="sub">Titel, Preis, Fotos – speichern, fertig. Keine Technik-Kenntnisse nötig, das Angebot erscheint sofort auf der Seite.</p></div>
-  <div class="editor reveal" style="--i:1" aria-hidden="true">
-    <div class="row"><span>Titel</span><span class="typing">Reihenhaus mit Garage</span></div>
-    <div class="row"><span>Preis</span><span>245.000 €</span></div>
-    <div class="row"><span>Fotos</span><span>6 hochgeladen ✓</span></div>
-    <span class="pub">Veröffentlicht ✓</span>
+<!-- 5. ABOUT + STEPS -->
+<section id="ueber-mich" class="block">
+  <div class="wrap about">
+    <div class="portrait reveal"><div class="ini">E.S.</div><div>Platz für Ihr Foto</div></div>
+    <div class="reveal"><div class="eyebrow">Über mich</div><h2 class="h2">Persönlich. <span class="it" style="text-transform:none">Aus der Region.</span></h2><p class="lead">Platz für Ihre Geschichte: wer Sie sind, warum Sie sich im Immobilienbereich selbstständig machen und was Kunden bei Ihnen erwartet. Ein Foto von Ihnen schafft sofort Vertrauen.</p></div>
   </div>
-</div>
+  <div class="wrap steps">
+    <div class="step reveal"><div class="n">01</div><h3>Kennenlernen</h3><p>Kostenloses Erstgespräch – vor Ort oder per Video.</p></div>
+    <div class="step reveal"><div class="n">02</div><h3>Bewerten</h3><p>Eine ehrliche Einschätzung, was Ihre Immobilie wert ist.</p></div>
+    <div class="step reveal"><div class="n">03</div><h3>Vermarkten</h3><p>Exposé, Besichtigungen und Begleitung bis zum Abschluss.</p></div>
+  </div>
 </section>
 
-<section id="ueber">
-<div class="wrap about">
-  <div class="avatar reveal">ES</div>
-  <div class="reveal" style="--i:1"><h2>Über mich</h2><p class="sub">Platz für Ihre Geschichte: Wer Sie sind, warum Sie sich im Immobilienbereich selbstständig machen und was Kunden bei Ihnen erwartet. Ein Foto von Ihnen schafft sofort Vertrauen.</p>
-  <div class="steps" style="margin-top:8px">
-    <div class="card"><b>Kennenlernen</b><p class="sub" style="margin:4px 0 0">Kostenloses Erstgespräch</p></div>
-    <div class="card"><b>Bewerten</b><p class="sub" style="margin:4px 0 0">Ehrliche Einschätzung</p></div>
-    <div class="card"><b>Vermarkten</b><p class="sub" style="margin:4px 0 0">Bis zum Abschluss</p></div>
-  </div></div>
-</div>
+<!-- 6. BIG CTA -->
+<section id="cta" class="scene" data-scene="cta">
+  <div class="sticky">
+    <div class="ph" style="--keys:url(/sf/demos/immobilien-bad-oeynhausen/schluessel.webp)"></div>
+    <div class="q"><h2 data-words>Was ist Ihre <span class="it">Immobilie</span> wert?</h2><a href="#kontakt">Kostenlose Ersteinschätzung</a></div>
+    <span class="tag">Beispielbild</span>
+  </div>
 </section>
 
-<section id="kontakt" style="background:#fff;border-top:1px solid var(--line)">
-<div class="wrap">
-  <h2 class="reveal">Kontakt</h2><p class="sub reveal" style="--i:1">Rückmeldung innerhalb von 24 Stunden.</p>
-  <form class="reveal" style="--i:2" onsubmit="event.preventDefault();var t=document.getElementById('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)">
-    <input placeholder="Name" aria-label="Name"><input type="email" placeholder="E-Mail" aria-label="E-Mail">
-    <select aria-label="Anliegen"><option>Ich möchte verkaufen</option><option>Ich möchte vermieten</option><option>Wertermittlung</option><option>Frage zu einem Angebot</option></select>
-    <textarea rows="4" placeholder="Ihre Nachricht" aria-label="Nachricht"></textarea>
-    <button class="btn" style="border:0;cursor:pointer">Anfrage senden</button>
-  </form>
-</div>
+<!-- 7. CONTACT + WHAT IS THIS -->
+<section id="kontakt" class="block">
+  <div class="wrap contact">
+    <div class="reveal"><div class="eyebrow">Kontakt</div><h2 class="h2">Sprechen <span class="it" style="text-transform:none">wir.</span></h2><p class="lead">Ob Verkauf, Vermietung oder eine Frage zu einem Angebot – schreiben Sie kurz, worum es geht.</p></div>
+    <form class="reveal" onsubmit="event.preventDefault();var t=document.getElementById('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)">
+      <input placeholder="Ihr Name" aria-label="Ihr Name">
+      <input placeholder="E-Mail oder Telefon" aria-label="E-Mail oder Telefon">
+      <select aria-label="Anliegen"><option>Ich möchte verkaufen</option><option>Ich möchte vermieten</option><option>Wertermittlung</option><option>Frage zu einem Angebot</option></select>
+      <textarea rows="4" placeholder="Ihre Nachricht" aria-label="Ihre Nachricht"></textarea>
+      <button>Anfrage senden</button>
+    </form>
+  </div>
+  <div class="wrap">
+    <div class="whatis" id="was-ist-das">
+      <h2>Was ist das?</h2>
+      <p>Ein unverbindlicher Startseiten-Entwurf von Sam Foundation für Ihre Anfrage auf Kleinanzeigen. Name, Texte, Objekte und Preise sind Platzhalter, die Fotos sind lizenzfreie Beispielbilder – Logo, Farben und Inhalte passen wir an Sie an. Die fertige Seite läuft auf WordPress, damit Sie Angebote selbst pflegen können.</p>
+      <p class="price">Rahmen: ab 1.190 € Festpreis nach kurzem schriftlichem Check (kostenlos), live in ca. 3 Arbeitstagen ab vollständigen Inhalten. Kleinunternehmer, keine USt.</p>
+      <p>Sayed – Sam Foundation · <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a> · <a href="https://samfoundation.tech/">samfoundation.tech</a> · Stade</p>
+    </div>
+  </div>
 </section>
+<footer>Entwurf · Impressum und Datenschutz folgen auf der fertigen Seite · Beispielbilder: Unsplash-Lizenz – Arthur Baudry, Prydumano Design, Eli Chamoun, Francesca Tosolini, Max Böttinger, Stefan Szankowski, Cat Han, Brian Babb, Jakub Żerdzicki · Design &amp; Umsetzung: Sam Foundation</footer>
+<div class="toast" id="toast">Demo: Auf der fertigen Seite geht Ihre Anfrage direkt per E-Mail raus.</div>
 
-<section id="entwurf">
-<div class="wrap"><div class="note reveal">
-  <h2 style="font-size:22px">Was ist das?</h2>
-  <p style="margin:6px 0">Ein unverbindlicher Startseiten-Entwurf von <b>Sam Foundation</b> für Ihre Anfrage auf Kleinanzeigen. Name, Texte, Objekte und Preise sind Platzhalter – Logo, Farben und Inhalte passen wir an Sie an. Die fertige Seite läuft auf WordPress, damit Sie Angebote selbst pflegen können.</p>
-  <p style="margin:6px 0">Rahmen: ab 1.190 € Festpreis nach kurzem schriftlichem Check (kostenlos), live in ca. 3 Arbeitstagen ab vollständigen Inhalten. Kleinunternehmer, keine USt.</p>
-  <p style="margin:6px 0">Sayed – Sam Foundation · <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a> · <a href="https://samfoundation.tech">samfoundation.tech</a></p>
-</div></div>
-</section>
-
-<footer><div class="wrap">Entwurf · Impressum und Datenschutz folgen auf der fertigen Seite · Design &amp; Umsetzung: Sam Foundation</div></footer>
-<div class="toast" id="toast" role="status">Demo: In der fertigen Seite geht Ihre Anfrage direkt per E-Mail raus.</div>
 <script>
-(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})})();
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on view
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});var ed=document.getElementById('editor');ed&&ed.classList.add('go');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='editor')e.target.classList.add('go');io.unobserve(e.target)}})},{threshold:.18});
+  els.forEach(function(e){io.observe(e)});
+  // scroll scenes
+  var hero=document.getElementById('hero'),ext=hero.querySelector('.ext'),int=hero.querySelector('.int'),parts=hero.querySelectorAll('.big span'),intro=hero.querySelector('.intro'),inside=hero.querySelector('.inside'),hint=hero.querySelector('.hint');
+  var sv=document.getElementById('leistungen'),track=sv.querySelector('.track'),panels=sv.querySelectorAll('.panel .ph');
+  var cta=document.getElementById('cta'),ctaPh=cta.querySelector('.ph'),ctaH=cta.querySelector('h2');
+  var mq=document.querySelector('[data-marquee]');
+  var mobile=matchMedia('(max-width:820px)');
+  function prog(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/(h||1)))}
+  function clamp(v){return Math.min(1,Math.max(0,v))}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function frame(){
+    // hero: zoom into the house, cross-fade into the living room
+    var p=prog(hero),z=ease(clamp(p/.62));
+    ext.style.transform='scale('+(1+z*1.6)+')';ext.style.opacity=1-clamp((p-.42)/.2);
+    int.style.opacity=clamp((p-.42)/.2);int.style.transform='scale('+(1.25-.25*clamp((p-.42)/.5))+')';
+    parts[0].style.transform='translateX('+(-z*60)+'vw)';parts[2].style.transform='translateX('+(z*60)+'vw)';parts[1].style.transform='scale('+(1+z*3)+')';
+    parts.forEach(function(s){s.style.opacity=1-clamp((p-.2)/.25)});
+    intro.style.opacity=1-clamp(p/.18);intro.style.transform='translateY('+(-p*120)+'px)';
+    inside.style.opacity=clamp((p-.6)/.15);inside.style.transform='translateY('+(30-30*clamp((p-.6)/.15))+'px)';
+    hint.style.opacity=1-clamp(p/.08);
+    // services: horizontal track
+    if(!mobile.matches){var sp=prog(sv),max=track.scrollWidth-innerWidth;track.style.transform='translateX('+(-sp*max)+'px)';panels.forEach(function(ph,i){ph.style.transform='scale(1.08) translateX('+((sp*3-i)*-1.5)+'%)'})}else{track.style.transform='none'}
+    // marquee follows scroll
+    if(mq){var r=mq.getBoundingClientRect();mq.style.transform='translateX('+((r.top-innerHeight)*.35)+'px)'}
+    // cta: slow push in, words grow
+    var cp=prog(cta);ctaPh.style.transform='scale('+(1.25-.25*cp)+')';ctaH.style.transform='scale('+(.86+.14*ease(clamp(cp/.5)))+')';ctaH.style.opacity=clamp(cp/.25);
+    ticking=false;
+  }
+  var ticking=false;function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+})();
 </script>
 </body>
 </html>
