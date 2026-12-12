@@ -10,6 +10,7 @@
 <style>
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/fraunces-italic-400.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(/sf/demos/fonts/fraunces-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/sf/demos/fonts/inter-var.woff2) format('woff2')}
 :root{--night:#0b1222;--night2:#121c33;--red:#b3262d;--red2:#d8434a;--gold:#e3b85c;--gold2:#f3d79a;--snow:#f6f3ee;--muted:#9aa4b8;--line:rgba(255,255,255,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -36,7 +37,7 @@ nav .cta{background:var(--red);color:#fff;border-radius:99px;padding:9px 16px;fo
 #hero{height:340vh}
 #hero .dorf{background-image:linear-gradient(180deg,rgba(11,18,34,.55),rgba(11,18,34,.15) 45%,rgba(11,18,34,.85)),url(/sf/demos/nikolausdorf-schwerte/dorf-nacht.webp);transform-origin:52% 62%}
 #hero .ride{opacity:0;background-image:linear-gradient(180deg,rgba(11,18,34,.3),rgba(11,18,34,.75)),url(/sf/demos/nikolausdorf-schwerte/schlitten-rentier.webp);background-position:60% 50%}
-#hero .big{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font-weight:800;letter-spacing:-.04em;line-height:.85;font-size:clamp(48px,12.4vw,200px);text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+#hero .big{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.85;font-size:clamp(64px,17vw,280px);text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.35)}
 #hero .big span{display:inline-block;will-change:transform,opacity}
 #hero .intro{position:absolute;left:6vw;bottom:9vh;max-width:560px}
 .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
@@ -49,17 +50,18 @@ nav .cta{background:var(--red);color:#fff;border-radius:99px;padding:9px 16px;fo
 #hero .hint i{width:1px;height:38px;background:linear-gradient(var(--gold2),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .marquee{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--red)}
-.marquee .row{display:inline-block;font-weight:800;font-size:clamp(40px,7vw,104px);letter-spacing:-.03em;text-transform:uppercase;will-change:transform}
+.marquee .row{display:inline-block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(40px,7vw,104px);letter-spacing:-.03em;text-transform:uppercase;will-change:transform}
 .marquee .row span{-webkit-text-stroke:1.5px var(--snow);color:transparent;padding:0 .35em}
 .marquee .row em{font-style:normal;color:var(--gold2);padding:0 .3em}
 .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
 section.block{padding:120px 0}
-.h2{font-weight:800;font-size:clamp(40px,5.6vw,86px);letter-spacing:-.035em;line-height:.95;text-transform:uppercase;margin:14px 0 18px}
+.h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,112px);letter-spacing:-.005em;line-height:.92;text-transform:uppercase;margin:14px 0 18px}
 .lead{color:#c8cfdc;font-size:18px;line-height:1.6;max-width:640px}
 .ph-note{display:inline-block;background:rgba(227,184,92,.14);border:1px dashed var(--gold);color:var(--gold2);border-radius:8px;padding:2px 8px;font-size:.85em;font-weight:600}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 /* letters */
+#briefe{overflow-x:clip}
 .letter{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .env{position:relative;background:var(--snow);color:var(--night);border-radius:14px;padding:38px 36px 34px;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(-2deg)}
 .env::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(179,38,45,.35);border-radius:8px;pointer-events:none}
@@ -77,14 +79,14 @@ section.block{padding:120px 0}
 #bereiche{height:340vh}
 #areas .track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
 #areas .intro{flex:0 0 44vw;display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
-#areas .intro h2{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+#areas .intro h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(52px,7.4vw,120px);line-height:.92;letter-spacing:0;text-transform:uppercase}
 #areas .intro p{color:#d6dbe6;margin-top:18px;max-width:420px;line-height:1.6}
 .panel{flex:0 0 min(78vw,980px);height:100%;position:relative;margin-right:3vw;overflow:hidden}
 .panel .ph{transform:scale(1.08)}
 .panel .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,34,.88),rgba(11,18,34,.15) 65%)}
 .panel .txt{position:absolute;left:5vw;bottom:12vh;max-width:470px}
 .panel .num{font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--gold2);font-size:26px}
-.panel h3{font-weight:800;font-size:clamp(40px,5vw,80px);text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:8px 0 14px}
+.panel h3{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(48px,6.4vw,104px);text-transform:uppercase;letter-spacing:0;line-height:.95;margin:8px 0 14px}
 .panel p{color:#e2e6ee;line-height:1.6;font-size:17px}
 /* facts */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
@@ -111,12 +113,30 @@ section.block{padding:120px 0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .chips span{border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:14px;color:#dde2ec}
 .chips span.now{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:700}
-/* cta */
-#cta{height:220vh}
-#cta .ph{background-image:linear-gradient(180deg,rgba(11,18,34,.35),rgba(11,18,34,.85)),url(/sf/demos/nikolausdorf-schwerte/nikolaus.webp);background-position:40% 30%}
-#cta .q{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
-#cta .q h2{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(44px,8.5vw,140px)}
-#cta .q a{margin-top:30px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:16px 28px;font-size:17px}
+/* scroll film: Santa reads the letter */
+.disp{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+#post{height:460vh;background:#120d0b}
+#post canvas,#cta canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#post .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(18,13,11,0) 35%,rgba(18,13,11,.8) 100%),linear-gradient(180deg,rgba(18,13,11,.55),rgba(18,13,11,0) 30%,rgba(18,13,11,0) 60%,rgba(18,13,11,.85))}
+#post .w1,#post .w2{position:absolute;left:5vw;right:5vw;font-size:clamp(70px,15vw,250px);will-change:transform,opacity}
+#post .w1{top:13vh;color:var(--snow)}
+#post .w2{bottom:9vh;text-align:right;color:var(--gold2);opacity:0}
+#post .sub{position:absolute;left:5vw;top:18vh;max-width:430px;opacity:0}
+#post .sub p{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.25;color:var(--snow)}
+#post .flow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:10px;opacity:0}
+#post .flow span{border:1px solid rgba(255,255,255,.35);background:rgba(18,13,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+#post .flow span.on{background:var(--gold);color:var(--night);border-color:var(--gold)}
+#post .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0}
+/* cta: the gift comes to you */
+#cta{height:320vh;background:var(--red)}
+#cta .sticky{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:0 5vw}
+#cta .q{position:relative;z-index:2}
+#cta .q h2{font-size:clamp(64px,9.6vw,170px);line-height:.92;color:var(--snow)}
+#cta .q h2 .g{color:var(--gold2)}
+#cta .q p{margin-top:22px;font-size:18px;line-height:1.55;color:#fbe9e6;max-width:460px}
+#cta .q a{display:inline-block;margin-top:28px;background:var(--night);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:16px 28px;font-size:17px}
+#cta .card{position:relative;height:min(82vh,860px);aspect-ratio:9/16;justify-self:center;border-radius:28px;overflow:hidden;box-shadow:0 50px 120px rgba(60,0,0,.55);background:#2a1512;will-change:transform}
+#cta .card .tag{z-index:3}
 .whatis{background:var(--snow);color:var(--night);border-radius:24px;padding:40px;margin-top:40px}
 .whatis h2{font-family:'Fraunces',Georgia,serif;font-size:34px;margin-bottom:12px}
 .whatis p{line-height:1.65;margin-bottom:10px;max-width:860px}
@@ -130,11 +150,15 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
  #areas .intro{flex:auto;padding:90px 6vw 30px}.panel{flex:auto;height:78vh;margin:0 0 14px}.panel h3{font-size:36px}.panel .txt{right:6vw}
  .letter,.steps,.duo{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}
+ #post .w1{top:15vh}#post .flow{flex-direction:column;align-items:flex-start;left:5vw;transform:translateY(-50%)}
+ #cta .sticky{display:block;padding:0}#cta .card{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+ #cta .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,14,20,.15) 30%,rgba(120,14,20,.92) 75%)}
+ #cta .q{position:absolute;left:6vw;right:6vw;bottom:8vh}#cta .q h2{font-size:clamp(56px,16vw,110px)}
 }
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}#snow{display:none}
  .reveal{opacity:1;transform:none}.env .stamp{opacity:.92;transform:rotate(12deg)}
- #hero,#cta{height:auto}#hero .sticky,#cta .sticky{position:relative}#hero .ride,#hero .letters{opacity:1}#hero .dorf,#hero .big{display:none}
+ #hero,#cta,#post{height:auto}#hero .sticky,#cta .sticky,#post .sticky{position:relative}#post .w2,#post .sub{opacity:1}#hero .ride,#hero .letters{opacity:1}#hero .dorf,#hero .big{display:none}
 }
 </style>
 </head>
@@ -170,6 +194,20 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="row" data-marquee><span>Weihnachtspost</span><em>✦</em><span>Sonderstempel</span><em>✦</em><span>Briefe an den Nikolaus</span><em>✦</em><span>Weihnachtspost</span><em>✦</em><span>Sonderstempel</span><em>✦</em></div></div>
+
+<!-- 1b. SCROLL FILM: the Nikolaus reads the letter -->
+<section id="post" class="scene" data-scrub-scene>
+  <div class="sticky">
+    <canvas data-scrub data-src="/sf/demos/nikolausdorf-schwerte/seq-brief/d/" data-count="136" data-src-m="/sf/demos/nikolausdorf-schwerte/seq-brief/m/" data-count-m="136" aria-label="Der Nikolaus öffnet einen Kinderbrief"></canvas>
+    <div class="vig"></div>
+    <div class="w1 disp">Jeder Brief</div>
+    <div class="flow" aria-hidden="true"><span>✉ Brief angekommen</span><span>✦ Gelesen</span><span>✎ Beantwortet</span></div>
+    <div class="sub"><p>Vom Nikolaus persönlich – jedes Jahr, Brief für Brief.</p></div>
+    <div class="w2 disp">wird gelesen.</div>
+    <div class="bar"></div>
+    <span class="tag">Beispielvideo</span>
+  </div>
+</section>
 
 <!-- 2. LETTERS -->
 <section id="briefe" class="block">
@@ -253,11 +291,10 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
 </section>
 
 <!-- 7. CTA with Santa -->
-<section id="cta" class="scene">
+<section id="cta" class="scene" data-scrub-scene>
   <div class="sticky">
-    <div class="ph"></div>
-    <div class="q"><h2>Hast du deinen <span class="it">Brief</span> schon geschrieben?</h2><a href="#briefe">Zur Adresse</a></div>
-    <span class="tag">Beispielbild</span>
+    <div class="q"><h2 class="disp">Deine Antwort<br><span class="g">ist unterwegs.</span></h2><p>Brief bis zum Einsendeschluss schicken – der Nikolaus schreibt zurück, mit Sonderstempel aus Schwerte.</p><a href="#briefe">Zur Adresse</a></div>
+    <div class="card"><canvas data-scrub data-src="/sf/demos/nikolausdorf-schwerte/seq-geschenk/" data-count="121" data-from="0" data-to=".85" aria-label="Der Nikolaus überreicht ein Geschenk"></canvas><span class="tag">Beispielvideo</span></div>
   </div>
 </section>
 
@@ -265,14 +302,14 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
   <div class="wrap">
     <div class="whatis" id="was-ist-das">
       <h2>Was ist das?</h2>
-      <p>Ein unverbindlicher Weihnachts-Entwurf von Sam Foundation für Ihre Anfrage auf Kleinanzeigen. Texte, Zahlen, Termine und Bilder sind Platzhalter bzw. lizenzfreie Beispielbilder – Logo, Farben und Inhalte passen wir an das Nikolausdorf an. Das Nikolausdorf ist keine Einrichtung der Deutschen Post; die fertige Seite ist mehrsprachig, mobil, mit SSL und von Ihnen selbst pflegbar.</p>
+      <p>Ein unverbindlicher Weihnachts-Entwurf von Sam Foundation für Ihre Anfrage auf Kleinanzeigen. Texte, Zahlen, Termine und Bilder sind Platzhalter bzw. lizenzfreie Beispielbilder und -videos – Logo, Farben und Inhalte passen wir an das Nikolausdorf an. Das Nikolausdorf ist keine Einrichtung der Deutschen Post; die fertige Seite ist mehrsprachig, mobil, mit SSL und von Ihnen selbst pflegbar.</p>
       <p>Vorschlag: Diese Saison starten wir mit Startseite, „Briefe an den Nikolaus“ und Einsendeschluss – die übrigen Bereiche folgen danach.</p>
       <p class="price">Rahmen: ab 1.890 € (ca. 5 Tage ab Inhalten); mit allen 13 Bereichen und zweiter Sprache eher ab 2.490 € – Festpreis nach kurzem schriftlichem Check (kostenlos). Jährliches Update als Festpreis oder Wartung 99 €/Monat. Impressum/Datenschutz werden eingebunden (Texte z. B. von Händlerbund oder IT-Recht Kanzlei). Kleinunternehmer, keine USt.</p>
       <p>Sayed – Sam Foundation · <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a> · <a href="https://samfoundation.tech/">samfoundation.tech</a> · Stade</p>
     </div>
   </div>
 </section>
-<footer>Entwurf · Impressum und Datenschutz folgen auf der fertigen Seite · Beispielbilder: Unsplash-Lizenz – Livia, Norman Tsui, Tim Mossholder, Srikanta H. U, Eugenia Pan'kiv, Mel Poole, Laura Gomez, Vlad Namashko, Daniels Joffe, Daniel Scicchitano, T · Design &amp; Umsetzung: Sam Foundation</footer>
+<footer>Entwurf · Impressum und Datenschutz folgen auf der fertigen Seite · Beispielbilder: Unsplash-Lizenz – Livia, Norman Tsui, Tim Mossholder, Srikanta H. U, Eugenia Pan'kiv, Mel Poole, Laura Gomez, Vlad Namashko, Daniels Joffe, Daniel Scicchitano, T · Beispielvideos: Mixkit-Lizenz · Design &amp; Umsetzung: Sam Foundation</footer>
 
 <script>
 (function(){
@@ -292,7 +329,8 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
   // scenes
   var hero=document.getElementById('hero'),dorf=hero.querySelector('.dorf'),ride=hero.querySelector('.ride'),parts=hero.querySelectorAll('.big span'),intro=hero.querySelector('.intro'),letters=hero.querySelector('.letters'),hint=hero.querySelector('.hint');
   var sv=document.getElementById('bereiche'),track=sv.querySelector('.track'),panels=sv.querySelectorAll('.panel .ph');
-  var cta=document.getElementById('cta'),ctaPh=cta.querySelector('.ph'),ctaH=cta.querySelector('h2');
+  var cta=document.getElementById('cta'),ctaCard=cta.querySelector('.card'),ctaQ=cta.querySelector('.q');
+  var post=document.getElementById('post'),w1=post.querySelector('.w1'),w2=post.querySelector('.w2'),sub=post.querySelector('.sub'),flow=post.querySelector('.flow'),fl=flow.querySelectorAll('span'),bar=post.querySelector('.bar');
   var mq=document.querySelector('[data-marquee]'),mobile=matchMedia('(max-width:820px)'),lastY=scrollY;
   function prog(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/(h||1)))}
   function cl(v){return Math.min(1,Math.max(0,v))}
@@ -309,12 +347,19 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
     hint.style.opacity=1-cl(p/.08);
     if(!mobile.matches){var sp=prog(sv),max=track.scrollWidth-innerWidth;track.style.transform='translateX('+(-sp*max)+'px)';panels.forEach(function(ph,i){ph.style.transform='scale(1.08) translateX('+((sp*3-i)*-1.5)+'%)'})}else{track.style.transform='none'}
     if(mq){var b=mq.getBoundingClientRect();mq.style.transform='translateX('+((b.top-innerHeight)*.35)+'px)'}
-    var cp=prog(cta);ctaPh.style.transform='scale('+(1.25-.25*cp)+')';ctaH.style.transform='scale('+(.86+.14*ease(cl(cp/.5)))+')';ctaH.style.opacity=cl(cp/.25);
+    var pp=prog(post);
+    w1.style.transform='translateY('+(-pp*30)+'vh) scale('+(1+pp*.25)+')';w1.style.opacity=1-cl((pp-.22)/.14);
+    flow.style.opacity=cl((pp-.3)/.08)*(1-cl((pp-.62)/.08));fl.forEach(function(e,i){e.classList.toggle('on',pp>.34+i*.09)});
+    w2.style.opacity=cl((pp-.66)/.1);w2.style.transform='translateY('+(40-40*ease(cl((pp-.66)/.2)))+'px)';
+    sub.style.opacity=cl((pp-.72)/.1)*(mobile.matches?0:1);bar.style.width=(pp*100)+'%';
+    var cp=prog(cta);if(!mobile.matches){ctaCard.style.transform='translateY('+(18-18*ease(cl(cp/.5)))+'vh) rotate('+(4-4*ease(cl(cp/.6)))+'deg)'}else{ctaCard.style.transform='none'}
+    ctaQ.style.opacity=mobile.matches?cl((cp-.55)/.15):cl(cp/.2);ctaQ.style.transform='translateY('+(30-30*cl(cp/.3))+'px)';
     ticking=false;
   }
   var ticking=false;function on(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',on,{passive:true});addEventListener('resize',on);frame();
 })();
 </script>
+<script src="/sf/demos/scrub.js" defer></script>
 </body>
 </html>
