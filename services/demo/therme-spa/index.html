@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beispiel-Website Therme &amp; Spa – Stil „Übergang beim Scrollen“ – Sam Foundation</title>
+<meta name="description" content="Beispiel-Website von Sam Foundation für eine Therme: die Kamera fährt beim Scrollen durch das Tor ins Thermalbad. Fiktives Unternehmen, Platzhalter-Inhalte.">
+<link rel="stylesheet" href="/sf/demos/demo-base.css">
+<style>
+:root{--bg:#0a1418;--bg2:#10222a;--fg:#f3efe6;--muted:#a9bcc0;--acc:#d9b26a;--acc2:#f0d9a6;--teal:#5fd3cf;--line:rgba(255,255,255,.13);--ink:#0a1418}
+#hero{height:480vh;background:#06090b}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(6,9,11,0) 40%,rgba(6,9,11,.75)),linear-gradient(180deg,rgba(6,9,11,.55),rgba(6,9,11,0) 35%,rgba(6,9,11,0) 65%,rgba(6,9,11,.8))}
+#hero .w{position:absolute;left:0;right:0;text-align:center;font-size:clamp(72px,17vw,280px);color:var(--fg);will-change:transform,opacity;pointer-events:none}
+#hero .w1{top:50%;transform:translateY(-50%)}
+#hero .w2,#hero .w3{top:50%;transform:translateY(-50%);opacity:0}
+#hero .w3{color:var(--acc2)}
+#hero .intro{position:absolute;left:6vw;bottom:10vh;max-width:520px}
+#hero .intro h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.04;margin:12px 0 12px}
+#hero .intro p{color:#d6e2e3;font-size:17px;line-height:1.55}
+#hero .end{position:absolute;left:6vw;right:6vw;bottom:9vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;opacity:0}
+#hero .end p{max-width:440px;color:#e2ecec;font-size:18px;line-height:1.55}
+#hero .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#hero .chips span{border:1px solid rgba(255,255,255,.35);background:rgba(6,9,11,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:9px 14px;font-size:14px;font-weight:600}
+#hero .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}
+#hero .hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#cfdcdc}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hours{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hours div{display:flex;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.hours div:last-child{border:0}.hours b{color:var(--acc2)}
+.gift{margin-top:40px;border-radius:26px;padding:56px 44px;background:linear-gradient(135deg,var(--acc),#b8893e);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.gift h2{font-size:clamp(44px,6vw,96px)}
+.gift p{max-width:420px;line-height:1.55;font-weight:500}
+.gift .btn{background:var(--ink);color:var(--fg)}
+@media (max-width:820px){.split{grid-template-columns:1fr}.gift{flex-direction:column;align-items:flex-start;padding:34px 26px}#hero .end{flex-direction:column;align-items:flex-start}#hero .chips{justify-content:flex-start}#hero .hint{display:none}}
+@media (prefers-reduced-motion:reduce){#hero{height:auto}#hero .sticky{position:relative}#hero .w{display:none}#hero .end{opacity:1;position:relative;padding:40vh 6vw 9vh;left:0;right:0;bottom:auto}#hero .intro{display:none}}
+</style>
+</head>
+<body>
+<div class="draft"><span class="long">Beispiel-Website von Sam Foundation · Stil „Übergang beim Scrollen“ · fiktive Therme, Platzhalter-Inhalte.</span><span class="short">Beispiel von Sam Foundation · fiktiv.</span> <a href="#was-ist-das">Was ist das?</a></div>
+<nav class="top">
+  <div class="logo">Lumen <b>Therme</b></div>
+  <div class="links"><a href="#angebote">Angebote</a><a href="#zeiten">Öffnungszeiten</a><a href="#gutschein">Gutscheine</a></div>
+  <a class="cta" href="#gutschein">Tagesticket</a>
+</nav>
+
+<section id="hero" class="scene" data-scrub-scene>
+  <div class="sticky">
+    <canvas data-scrub data-src="/sf/demos/therme/seq/d/" data-count="124" data-src-m="/sf/demos/therme/seq/m/" data-count-m="124" data-from="0" data-to=".82" aria-label="Die Kamera fährt durch das Tor in die Thermalhalle"></canvas>
+    <div class="shade"></div>
+    <div class="w w1 disp">Ankommen.</div>
+    <div class="w w2 disp">Abschalten.</div>
+    <div class="w w3 disp">Eintauchen.</div>
+    <div class="intro">
+      <div class="kicker">Thermalbad · Sauna · Massage</div>
+      <h1>Ein Tag, der sich wie <span class="it">Urlaub</span> anfühlt.</h1>
+      <p>Warmes Thermalwasser, Ruhe und Zeit für sich. Scrollen Sie hinein.</p>
+    </div>
+    <div class="end">
+      <p>34 °C warmes Wasser, Dampf, Licht und Stille. <span class="bsp">Beispieltext</span></p>
+      <div class="chips"><span>Täglich 9–22 Uhr</span><span>Sauna inklusive</span><a class="btn" href="#gutschein">Tagesticket sichern</a></div>
+    </div>
+    <div class="hint">Scrollen</div>
+    <div class="bar"></div>
+    <span class="tag">Beispielvideo (KI)</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="row"><span>Thermalbecken</span><em>✦</em><span>Saunalandschaft</span><em>✦</em><span>Massagen</span><em>✦</em><span>Ruheraum</span><em>✦</em><span>Thermalbecken</span><em>✦</em><span>Saunalandschaft</span><em>✦</em><span>Massagen</span><em>✦</em><span>Ruheraum</span><em>✦</em></div></div>
+
+<section id="angebote" class="block">
+  <div class="wrap reveal">
+    <div class="kicker">Angebote</div>
+    <h2 class="h2">Wählen Sie Ihre <span class="it">Auszeit.</span></h2>
+    <p class="lead">Jedes Angebot hat eine eigene Seite mit Bildern, Preisen und Online-Buchung. Hier drei Beispiele.</p>
+    <div class="cards">
+      <div class="card"><h3>Tageskarte</h3><p>Thermalbecken, Außenbecken und Ruheräume, so lange Sie möchten.</p><div class="price">ab 24 € <span class="bsp">Beispielpreis</span></div></div>
+      <div class="card"><h3>Sauna-Welt</h3><p>Finnische Sauna, Dampfbad und Kräutersauna mit stündlichen Aufgüssen.</p><div class="price">ab 32 € <span class="bsp">Beispielpreis</span></div></div>
+      <div class="card"><h3>Massage</h3><p>Klassisch, Hot Stone oder Aroma, 30 bis 60 Minuten, online buchbar.</p><div class="price">ab 45 € <span class="bsp">Beispielpreis</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="zeiten" class="block" style="padding-top:20px">
+  <div class="wrap split reveal">
+    <div>
+      <div class="kicker">Öffnungszeiten</div>
+      <h2 class="h2">Heute <span class="it">geöffnet.</span></h2>
+      <p class="lead">Aktuelle Zeiten, Auslastung und Feiertage pflegen Sie selbst, ohne Programmierer.</p>
+    </div>
+    <div class="hours">
+      <div><span>Montag – Donnerstag</span><b>9 – 22 Uhr</b></div>
+      <div><span>Freitag – Samstag</span><b>9 – 23 Uhr</b></div>
+      <div><span>Sonntag &amp; Feiertage</span><b>9 – 21 Uhr</b></div>
+      <div><span>Heiligabend</span><b>9 – 14 Uhr</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="gutschein" class="block" style="padding-top:20px">
+  <div class="wrap reveal">
+    <div class="gift">
+      <div><h2 class="disp">Zeit schenken.</h2><p>Gutscheine online kaufen, sofort als PDF erhalten. Ideal zu Weihnachten.</p></div>
+      <a class="btn" href="#was-ist-das">Gutschein kaufen</a>
+    </div>
+    <div class="whatis" id="was-ist-das">
+      <h2>Was ist das?</h2>
+      <p>Eine Beispiel-Website von Sam Foundation im Stil <b>„Übergang beim Scrollen“</b>: Beim Scrollen fährt die Kamera durch das Tor in die Thermalhalle, wie ein Film, den der Besucher selbst steuert. Die Therme ist fiktiv, Texte und Preise sind Platzhalter, das Video ist mit KI erstellt.</p>
+      <p>Passt für Thermen, Spas, Hotels, Restaurants und alle, deren Ort man erleben soll, bevor man bucht. Wir erstellen das Video für Ihren Ort und bauen die Seite in Ihrem Design.</p>
+      <p class="price">Rahmen: ab 1.190 € Festpreis nach kurzem schriftlichem Check (kostenlos). Kleinunternehmer, keine USt.</p>
+      <p>Sayed – Sam Foundation · <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a> · <a href="https://samfoundation.tech/services/websites/">samfoundation.tech</a></p>
+    </div>
+  </div>
+</section>
+<footer>Beispiel-Website · fiktives Unternehmen · Video: KI-generiert (AITOPIA) · Design &amp; Umsetzung: Sam Foundation</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+  if(reduce)return;
+  var hero=document.getElementById('hero'),w=hero.querySelectorAll('.w'),intro=hero.querySelector('.intro'),end=hero.querySelector('.end'),bar=hero.querySelector('.bar'),hint=hero.querySelector('.hint'),cv=hero.querySelector('canvas');
+  function prog(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/(h||1)))}
+  function cl(v){return Math.min(1,Math.max(0,v))}
+  function word(el,a,b){var t=cl((p-a)/(b-a)),o=t<.25?t/.25:t>.75?(1-t)/.25:1;el.style.opacity=o;el.style.transform='translateY(-50%) scale('+(.9+t*.35)+')';el.style.letterSpacing=(t*.06)+'em'}
+  var p=0;
+  function frame(){
+    p=prog(hero);
+    word(w[0],-.12,.26);word(w[1],.24,.5);word(w[2],.48,.74);
+    intro.style.opacity=1-cl(p/.1);intro.style.transform='translateY('+(-p*200)+'px)';
+    end.style.opacity=cl((p-.8)/.1);end.style.transform='translateY('+(30-30*cl((p-.8)/.1))+'px)';
+    cv.style.transform='scale('+(1+cl((p-.82)/.18)*.08)+')';
+    bar.style.width=(p*100)+'%';hint.style.opacity=1-cl(p/.05);
+    ticking=false;
+  }
+  var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+})();
+</script>
+<script src="/sf/demos/scrub.js" defer></script>
+</body>
+</html>
