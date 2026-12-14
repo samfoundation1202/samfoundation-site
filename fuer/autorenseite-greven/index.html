@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf: Autoren-Seite „Architekt am eigenen Körper“ – Sam Foundation</title>
+<meta name="description" content="Unverbindlicher Entwurf von Sam Foundation: Hörprobe, Blog aus CSV, Digistore24-Kauf, mehrsprachig. Platzhalter-Inhalte.">
+<link rel="canonical" href="https://samfoundation.tech/fuer/autorenseite-greven/">
+<style>
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/fraunces-italic-400.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(/sf/demos/fonts/fraunces-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/sf/demos/fonts/inter-var.woff2) format('woff2')}
+:root{--ink:#0d1b2a;--ink2:#14273b;--blue:#5aa9e6;--blue2:#9fd0f5;--paper:#f4efe6;--copper:#d08c4f;--copper2:#f0b27a;--muted:#95a6b8;--line:rgba(159,208,245,.18)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.it{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;color:var(--copper2)}
+.draft{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--copper);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:7px 12px}
+.draft a{font-weight:800}
+nav{position:fixed;top:34px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border-radius:99px;background:rgba(13,27,42,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);width:min(960px,calc(100% - 24px))}
+nav .logo{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:15px;white-space:nowrap}
+nav .links{display:flex;gap:16px;margin-left:auto;font-size:14px;color:#cdd9e5}
+nav .links a{text-decoration:none}
+nav .lang{display:flex;gap:2px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:3px}
+nav .lang button{all:unset;padding:4px 8px;border-radius:99px;cursor:pointer}
+nav .lang button.on{background:var(--paper);color:var(--ink)}
+nav .cta{background:var(--copper);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+/* hero */
+#hero{height:260vh;position:relative}
+#hero .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+#grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+#plan{position:absolute;inset:0;width:100%;height:100%}
+#plan path,#plan circle,#plan line{fill:none;stroke:var(--blue2);stroke-width:1.4;stroke-linecap:round}
+#plan .c{stroke:var(--copper2)}
+.hero-in{position:relative;z-index:3;padding-top:90px;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center;width:min(1180px,calc(100% - 40px))}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue2)}
+.hero-in h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.4vw,100px);line-height:.88;margin:14px 0 18px}
+.hero-in h1 .it{text-transform:none;font-size:.62em;display:block;margin-top:.15em}
+.hero-in p{color:#cdd9e5;font-size:18px;line-height:1.6;max-width:520px}
+.btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:700;text-decoration:none;font-size:15px;cursor:pointer;border:0}
+.btn.a{background:var(--copper);color:var(--ink)}
+.btn.b{border:1px solid var(--line);color:var(--paper);background:transparent}
+.book{perspective:1400px;justify-self:center}
+.cover{width:min(300px,62vw);aspect-ratio:2/3;border-radius:4px 10px 10px 4px;position:relative;transform:rotateY(-24deg) rotateX(6deg);transform-style:preserve-3d;box-shadow:30px 40px 80px rgba(0,0,0,.55);background:linear-gradient(160deg,#1d3a57,#0b1726 70%);overflow:hidden;will-change:transform}
+.cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent)}
+.cover svg{position:absolute;inset:12% 10% auto;width:80%;opacity:.9}
+.cover svg *{fill:none;stroke:var(--blue2);stroke-width:1.2}
+.cover .t{position:absolute;left:10%;right:10%;bottom:12%}
+.cover .t b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(24px,3vw,34px);line-height:.95}
+.cover .t i{display:block;font-family:'Fraunces',serif;color:var(--copper2);margin-top:8px;font-size:14px}
+.cover .badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;letter-spacing:.12em;background:var(--copper);color:var(--ink);padding:4px 8px;border-radius:99px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+section.block{padding:110px 0;border-top:1px solid var(--line)}
+.h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(42px,6vw,92px);line-height:.92;margin:12px 0 16px}
+.lead{color:#cdd9e5;font-size:18px;line-height:1.6;max-width:640px}
+.ph{display:inline-block;background:rgba(208,140,79,.14);border:1px dashed var(--copper);color:var(--copper2);border-radius:8px;padding:2px 8px;font-size:.85em;font-weight:600}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* player */
+.player{margin-top:40px;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.play{width:64px;height:64px;border-radius:50%;background:var(--copper);border:0;cursor:pointer;display:grid;place-items:center}
+.play svg{width:24px;height:24px;fill:var(--ink)}
+.wave{display:flex;align-items:center;gap:3px;height:64px}
+.wave i{flex:1;background:var(--blue);border-radius:2px;opacity:.35;transition:opacity .2s}
+.wave i.on{opacity:1}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.player small{grid-column:1/-1;color:var(--muted);font-size:13px}
+/* blog */
+.blogtop{display:flex;gap:30px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.count{font-family:'Anton',Impact,sans-serif;font-size:clamp(90px,14vw,190px);line-height:.85;color:var(--blue2)}
+.count small{display:block;font-family:'Inter';font-size:14px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.search{margin:34px 0 22px;width:100%;max-width:520px;background:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:14px 20px;color:var(--paper);font-size:16px;outline:none}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s,border-color .3s}
+.post:hover{transform:translateY(-4px);border-color:var(--blue)}
+.post .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper2)}
+.post h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:10px 0 8px;line-height:1.25}
+.post p{color:var(--muted);font-size:14px;line-height:1.5}
+.csv{margin-top:20px;font-size:14px;color:var(--muted)}
+.csv code{background:var(--ink2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;color:var(--blue2)}
+/* buy */
+.buy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card.hi{background:var(--copper)}
+.card h3{font-family:'Fraunces',serif;font-weight:600;font-size:26px}
+.card ul{list-style:none;font-size:15px;line-height:1.8;flex:1}
+.card ul li:before{content:"— "}
+.card .price{font-family:'Anton',Impact,sans-serif;font-size:40px}
+.card .btn{background:var(--ink);color:var(--paper);text-align:center}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.langs span{border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:700}
+.langs span.on{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.langs span.soon{opacity:.55;border-style:dashed}
+.what{background:var(--ink2);border:1px dashed var(--copper);border-radius:22px;padding:30px;margin-top:10px}
+.what h3{font-family:'Fraunces',serif;font-size:24px;margin-bottom:10px}
+.what p,.what li{color:#cdd9e5;line-height:1.65}
+.what ul{margin:10px 0 0 18px}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:none;margin-right:14px}
+@media (max-width:860px){
+ nav .links,nav .cta{display:none}
+ nav .logo{font-size:13px;white-space:normal}
+ #hero{height:auto}
+ #hero .sticky{position:relative;height:auto;min-height:100vh;padding:130px 0 60px}
+ .hero-in{padding-top:0}
+ .hero-in{grid-template-columns:1fr;gap:34px;text-align:left}
+ .book{justify-self:start}
+ .posts,.buy{grid-template-columns:1fr}
+ .player{grid-template-columns:auto 1fr}
+ .time{display:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="draft">Unverbindlicher Entwurf von Sam Foundation · Platzhalter-Inhalte · <a href="#was">Was ist das?</a></div>
+
+<nav>
+  <span class="logo">Architekt am eigenen Körper</span>
+  <span class="links"><a href="#hoerprobe" data-de="Hörprobe" data-en="Audio sample">Hörprobe</a><a href="#blog">Blog</a><a href="#kaufen" data-de="Kaufen" data-en="Buy">Kaufen</a></span>
+  <span class="lang"><button class="on" data-l="de">DE</button><button data-l="en">EN</button></span>
+  <a class="cta" href="#kaufen" data-de="Jetzt lesen" data-en="Read now">Jetzt lesen</a>
+</nav>
+
+<section id="hero">
+  <div class="sticky">
+    <div id="grid"></div>
+    <svg id="plan" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M80 700 H1120"/><path d="M140 700 V160 H560 V700"/><path d="M140 300 H560"/><path d="M140 440 H560"/><path d="M140 570 H560"/>
+      <path d="M350 160 V700"/><path d="M640 700 V260 L880 120 L1120 260 V700"/><path d="M700 420 H1060 M700 560 H1060"/>
+      <circle class="c" cx="880" cy="300" r="70"/><path class="c" d="M880 230 V370 M810 300 H950"/>
+      <line x1="60" y1="740" x2="560" y2="740"/><line x1="60" y1="730" x2="60" y2="750"/><line x1="560" y1="730" x2="560" y2="750"/>
+    </svg>
+    <div class="hero-in">
+      <div>
+        <div class="kicker" data-de="E-Book · Hörbuch · Blog" data-en="E-book · Audiobook · Blog">E-Book · Hörbuch · Blog</div>
+        <h1>Architekt am eigenen Körper<span class="it" data-de="Bauen Sie sich neu – Stein für Stein." data-en="Rebuild yourself – brick by brick.">Bauen Sie sich neu – Stein für Stein.</span></h1>
+        <p><span data-de="Ihr Untertitel und Ihre Verkaufstexte kommen hierher – direkt aus Ihrer fertigen Seite." data-en="Your subtitle and sales copy go here – taken straight from your finished page.">Ihr Untertitel und Ihre Verkaufstexte kommen hierher – direkt aus Ihrer fertigen Seite.</span> <span class="ph">Platzhalter</span></p>
+        <div class="btns"><a class="btn a" href="#kaufen" data-de="Buch holen" data-en="Get the book">Buch holen</a><a class="btn b" href="#hoerprobe" data-de="▶ Hörprobe" data-en="▶ Listen">▶ Hörprobe</a></div>
+      </div>
+      <div class="book"><div class="cover" id="cover">
+        <span class="badge" data-de="NEU" data-en="NEW">NEU</span>
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="60" r="26"/><path d="M100 86 V150 M60 110 H140 M100 150 L70 190 M100 150 L130 190"/><path d="M20 20 H180 V180 H20 Z" stroke-dasharray="4 6"/></svg>
+        <div class="t"><b>Architekt am eigenen Körper</b><i>Autorenname <span style="opacity:.7">(Platzhalter)</span></i></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="hoerprobe"><div class="wrap reveal">
+  <div class="kicker" data-de="Hörprobe" data-en="Audio sample">Hörprobe</div>
+  <h2 class="h2" data-de="Erst hören, dann kaufen" data-en="Listen first, then buy">Erst hören, dann kaufen</h2>
+  <p class="lead" data-de="Eigener Player im Design der Seite – lädt schnell, funktioniert auf dem Handy, ohne Fremd-Plugin." data-en="A custom player in your page design – fast, mobile-friendly, no third-party plugin.">Eigener Player im Design der Seite – lädt schnell, funktioniert auf dem Handy, ohne Fremd-Plugin.</p>
+  <div class="player">
+    <button class="play" id="play" aria-label="Abspielen"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <div class="wave" id="wave"></div>
+    <span class="time" id="time">0:00 / 2:30</span>
+    <small>Demo ohne Ton – hier kommt Ihre MP3-Hörprobe aus dem Hörbuch hinein. <span class="ph">Platzhalter</span></small>
+  </div>
+</div></section>
+
+<section class="block" id="blog"><div class="wrap reveal">
+  <div class="blogtop">
+    <div><div class="kicker">Blog</div><h2 class="h2" data-de="Alle Beiträge, ein Klick" data-en="Every post, one click">Alle Beiträge, ein Klick</h2>
+    <p class="lead" data-de="Ihre Beiträge kommen per CSV-Import – mit Suche, Kategorien und eigener Seite pro Beitrag. Kein WordPress, keine Plugin-Updates." data-en="Your posts arrive by CSV import – with search, categories and a page per post. No WordPress, no plugin updates.">Ihre Beiträge kommen per CSV-Import – mit Suche, Kategorien und eigener Seite pro Beitrag. Kein WordPress, keine Plugin-Updates.</p></div>
+    <div class="count"><span id="cnt">0</span><small data-de="Beiträge geplant" data-en="posts planned">Beiträge geplant</small></div>
+  </div>
+  <input class="search" id="q" placeholder="Beiträge durchsuchen …" aria-label="Suche">
+  <div class="posts" id="posts"></div>
+  <p class="csv">Import: <code>titel; kategorie; datum; text</code> → 1 Datei, 112 Seiten. Die Beispiel-Titel unten sind Platzhalter.</p>
+</div></section>
+
+<section class="block" id="kaufen"><div class="wrap reveal">
+  <div class="kicker" data-de="Kaufen" data-en="Buy">Kaufen</div>
+  <h2 class="h2" data-de="Kauf &amp; Download über Digistore24" data-en="Purchase &amp; download via Digistore24">Kauf &amp; Download über Digistore24</h2>
+  <p class="lead" data-de="Jeder Button führt auf Ihr Digistore24-Bestellformular. Nach dem Kauf: sofortiger Download (PDF, EPUB, Hörbuch). Preise legen Sie selbst fest." data-en="Each button opens your Digistore24 order form. After purchase: instant download (PDF, EPUB, audiobook). You set the prices.">Jeder Button führt auf Ihr Digistore24-Bestellformular. Nach dem Kauf: sofortiger Download (PDF, EPUB, Hörbuch). Preise legen Sie selbst fest.</p>
+  <div class="buy">
+    <div class="card"><h3>E-Book</h3><ul><li>PDF + EPUB</li><li>Sofort-Download</li></ul><div class="price">— €</div><a class="btn" href="#kaufen" onclick="return demo()">Zu Digistore24</a></div>
+    <div class="card hi"><h3>Bundle</h3><ul><li>E-Book + Hörbuch</li><li>Sofort-Download</li><li>Bonus nach Wahl</li></ul><div class="price">— €</div><a class="btn" href="#kaufen" onclick="return demo()">Zu Digistore24</a></div>
+    <div class="card"><h3>Hörbuch</h3><ul><li>MP3-Paket</li><li>Sofort-Download</li></ul><div class="price">— €</div><a class="btn" href="#kaufen" onclick="return demo()">Zu Digistore24</a></div>
+  </div>
+  <div class="langs"><span class="on">DE · .de</span><span class="on">EN · .com</span><span class="soon">+ Sprache 3</span><span class="soon">+ Sprache 4</span><span class="soon">+ Sprache 5</span></div>
+</div></section>
+
+<section class="block" id="was"><div class="wrap">
+  <div class="what">
+    <h3>Was ist das?</h3>
+    <p>Ein kleiner, unverbindlicher Entwurf von <b>Sam Foundation</b> (Stade) zu Ihrer Kleinanzeige – damit Sie sehen, wie sich Ihre fertige Seite mit Hörprobe, Blog und Digistore24 anfühlen kann. Ihr eigenes Design und Ihre Texte bleiben; das hier zeigt nur die Funktionen.</p>
+    <ul>
+      <li>Alle Inhalte sind Platzhalter (Titel, Autorenname, Beispiel-Beiträge, Preise).</li>
+      <li>Kein echter Kauf, kein Ton, nicht bei Google gelistet.</li>
+      <li>Rechtstexte (Impressum, Datenschutz, AGB, Widerruf) bindet Sam Foundation ein, schreibt sie aber nicht.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap row">
+  <div><a href="#was">Impressum</a><a href="#was">Datenschutz</a><a href="#was">AGB</a><a href="#was">Widerruf</a></div>
+  <div>Entwurf: <a href="https://samfoundation.tech">Sam Foundation</a> · Sayed · sayed@samfoundation.tech</div>
+</div></footer>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// blueprint drawing + book on scroll
+var paths=[].slice.call(document.querySelectorAll('#plan path,#plan circle,#plan line'));
+paths.forEach(function(p){var l=p.getTotalLength?p.getTotalLength():800;p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.dataset.l=l});
+var hero=document.getElementById('hero'),cover=document.getElementById('cover');
+function onScroll(){
+  var r=hero.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-innerHeight)));
+  if(rm)t=1;
+  paths.forEach(function(p,i){var s=Math.min(1,Math.max(0,t*1.6-i*0.05));p.style.strokeDashoffset=p.dataset.l*(1-s)});
+  cover.style.transform='rotateY('+(-24+24*t)+'deg) rotateX('+(6-6*t)+'deg) translateY('+(-20*t)+'px)';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('#cnt'))count()}})},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var counted=false;function count(){if(counted)return;counted=true;var n=0,el=document.getElementById('cnt');var iv=setInterval(function(){n+=4;if(n>=112){n=112;clearInterval(iv)}el.textContent=n},18)}
+// player
+var wave=document.getElementById('wave'),bars=[];
+for(var i=0;i<56;i++){var b=document.createElement('i');b.style.height=(20+Math.abs(Math.sin(i*.7)*60+Math.sin(i*1.9)*20))+'%';wave.appendChild(b);bars.push(b)}
+var playing=false,pos=0,tm,timeEl=document.getElementById('time'),ico=document.getElementById('ico');
+document.getElementById('play').onclick=function(){
+  playing=!playing;ico.innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';
+  if(playing){tm=setInterval(function(){pos++;if(pos>150)pos=0;var k=Math.round(pos/150*bars.length);bars.forEach(function(b,j){b.classList.toggle('on',j<k)});timeEl.textContent=Math.floor(pos/60)+':'+('0'+pos%60).slice(-2)+' / 2:30'},1000)}else clearInterval(tm)};
+// posts
+var posts=[["Grundlagen","Beispiel-Beitrag: Das Fundament","Kurzer Anreißer aus Ihrer CSV – Platzhalter."],["Haltung","Beispiel-Beitrag: Statik im Alltag","Kurzer Anreißer aus Ihrer CSV – Platzhalter."],["Energie","Beispiel-Beitrag: Baustoffe für den Körper","Kurzer Anreißer aus Ihrer CSV – Platzhalter."],["Gewohnheiten","Beispiel-Beitrag: Der Bauplan für 30 Tage","Kurzer Anreißer aus Ihrer CSV – Platzhalter."],["Zitate","Beispiel-Beitrag: Zitat der Woche","Kurzer Anreißer aus Ihrer CSV – Platzhalter."],["Über mich","Beispiel-Beitrag: Warum ich dieses Buch schrieb","Kurzer Anreißer aus Ihrer CSV – Platzhalter."]];
+var box=document.getElementById('posts');
+function render(q){q=(q||'').toLowerCase();box.innerHTML=posts.filter(function(p){return (p[0]+p[1]).toLowerCase().indexOf(q)>-1}).map(function(p){return '<article class="post"><div class="cat">'+p[0]+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></article>'}).join('')||'<p class="csv">Kein Treffer – im echten Blog wird über alle 112 Beiträge gesucht.</p>'}
+render();document.getElementById('q').oninput=function(e){render(e.target.value)};
+// language toggle (demo)
+document.querySelectorAll('.lang button').forEach(function(btn){btn.onclick=function(){var l=btn.dataset.l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(function(x){x.classList.toggle('on',x===btn)});document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)})}});
+window.demo=function(){alert('Demo: Hier öffnet sich später Ihr Digistore24-Bestellformular.');return false};
+})();
+</script>
+</body>
+</html>
