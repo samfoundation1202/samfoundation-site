@@ -46,6 +46,49 @@ nav .cta{background:var(--y);color:#111;border-radius:99px;padding:9px 16px;font
 .marquee .row span{padding:0 .4em}
 .marquee .row em{font-style:normal;-webkit-text-stroke:1.5px #111;color:transparent;padding:0 .3em}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* schnitt scene */
+#schnitt{height:560vh;position:relative;border-top:1px solid var(--line)}
+#schnitt .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;gap:0 4vw;padding:112px 4vw 28px;align-items:center}
+#schnitt .stage{align-self:center}
+#schnitt .num2{font-family:'Anton',Impact,sans-serif;font-size:clamp(70px,9vw,150px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--y)}
+#schnitt .word{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(44px,5.4vw,92px);line-height:.9;margin:8px 0 14px;min-height:1.8em}
+#schnitt .word span{display:block}
+#schnitt .desc{color:#d0d0d8;font-size:17px;line-height:1.55;max-width:380px;min-height:5em}
+#schnitt .list{list-style:none;display:grid;gap:10px;justify-self:end;align-self:center}
+#schnitt .list li{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#6c6c76;display:flex;align-items:center;gap:10px;transition:color .3s}
+#schnitt .list li:before{content:"";width:22px;height:2px;background:currentColor;transition:width .3s}
+#schnitt .list li.on{color:var(--y)}#schnitt .list li.on:before{width:44px}
+#schnitt .list li.done{color:#d8d8de}
+.ph2{height:min(66vh,620px);aspect-ratio:9/16;border-radius:34px;background:#000;border:8px solid #1d1d22;overflow:hidden;position:relative;box-shadow:0 40px 120px rgba(255,201,60,.16),0 30px 80px rgba(0,0,0,.6)}
+.ph2 canvas{width:100%;height:100%;display:block;will-change:filter}
+.ph2 .badge{position:absolute;top:14px;left:14px;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:99px;background:#3a3a42;transition:background .3s,color .3s}
+.ph2 .badge.final{background:var(--y);color:#111}
+.ph2 .safe{position:absolute;inset:9% 7% 16%;border:1px dashed rgba(255,255,255,.35);border-radius:12px;pointer-events:none;transition:opacity .4s}
+.ph2 small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9px;color:#ddd;opacity:.75}
+.tl{grid-column:1/-1;background:rgba(20,20,24,.85);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin-top:18px;position:relative;font-size:11px}
+.tl .head{display:flex;justify-content:space-between;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.tl .head b{color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.tr{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px;margin-top:6px}
+.tr>span{color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.lane{height:20px;border-radius:6px;background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:4px;opacity:0;transform:translateY(8px) scaleX(.6);transform-origin:left;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.clip.on{opacity:1;transform:none}
+.clip.v{background:linear-gradient(90deg,#55555f,#77777f)}.clip.v.c{background:linear-gradient(90deg,#c58f1d,#ffc93c)}
+.clip.t{background:var(--y2)}.clip.m{background:repeating-linear-gradient(90deg,#ffc93c 0 2px,transparent 2px 5px)}.clip.f{background:var(--red)}
+.lanes{position:relative}
+.play{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;box-shadow:0 0 12px #fff;left:0}
+@media (max-width:860px){
+ #schnitt{height:600vh}
+ #schnitt .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:122px 16px 14px;gap:8px;justify-items:center;text-align:center}
+ .tl .head span{display:none}.tl .head{justify-content:flex-end}.tl{font-size:9px}
+ #schnitt .list{display:none}
+ #schnitt .num2{display:none}
+ #schnitt .word{font-size:clamp(34px,10vw,52px);min-height:1.8em;margin:0}
+ #schnitt .desc{font-size:14px;min-height:4.4em;margin:0 auto}
+ .ph2{height:min(44vh,420px);border-width:6px;border-radius:24px}
+ .tl{margin-top:8px;padding:8px 10px;width:100%}
+ .tr{grid-template-columns:68px 1fr;margin-top:4px;text-align:left}.lane{height:14px}
+}
 section.block{padding:110px 0}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;counter-reset:s}
@@ -85,7 +128,7 @@ section.block{padding:110px 0}
 .what h3{font-family:'Fraunces',serif;font-style:italic;font-size:26px;margin-bottom:10px;color:var(--y2)}
 .what p,.what li{color:#d0d0d8;line-height:1.65}
 .what ul{margin:10px 0 0 18px}
-.end{text-align:center;padding:110px 0;border-top:1px solid var(--line)}
+.end{text-align:center;padding:130px 0;background:var(--y);color:#111}.end .kicker{color:#111}.end .lead{color:#2a2a2a}.end .btn.a{background:#111;color:var(--y)}.end .btn.b{border-color:rgba(0,0,0,.3)}.end .h2{font-size:clamp(44px,7vw,120px)}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -103,7 +146,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="draft">Unverbindlicher Entwurf von Sam Foundation für Amen Management · <a href="#was">Was ist das?</a></div>
 <nav>
   <span class="logo">SAM <b>×</b> AMEN</span>
-  <span class="links"><a href="#ablauf">Ablauf</a><a href="#stile">Untertitel</a><a href="#hooks">Hooks</a></span>
+  <span class="links"><a href="#schnitt">Schnitt</a><a href="#ablauf">Ablauf</a><a href="#stile">Untertitel</a><a href="#hooks">Hooks</a></span>
   <a class="cta" href="#test">Gratis-Test</a>
 </nav>
 
@@ -124,6 +167,34 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 </div>
 
 <div class="marquee"><div class="row"><span>Hook</span><em>Untertitel</em><span>Sounddesign</span><em>Color Grading</em><span>Übergänge</span><em>Thumbnails</em><span>Hook</span><em>Untertitel</em><span>Sounddesign</span><em>Color Grading</em><span>Übergänge</span><em>Thumbnails</em></div></div>
+
+
+<section id="schnitt" data-scrub-scene>
+ <div class="sticky">
+  <div class="stage">
+   <div class="num2" id="sn">01</div>
+   <div class="word" id="sw"></div>
+   <p class="desc" id="sd"></p>
+  </div>
+  <div class="ph2">
+   <canvas data-scrub data-src="/sf/demos/amen/reel/" data-count="120" data-fit="cover"></canvas>
+   <div class="safe" id="safe"></div>
+   <span class="badge" id="sb">ROHMATERIAL</span>
+   <small>Eigenes Beispiel-Reel · Clip: nora.sewsxd auf YouTube</small>
+  </div>
+  <ol class="list" id="sl"></ol>
+  <div class="tl" aria-hidden="true">
+   <div class="head"><span>Schnitt · 9:16 · vereinfachte Darstellung</span><b id="tc">00:00 / 00:12</b></div>
+   <div class="lanes">
+    <div class="tr"><span>Video</span><div class="lane"><i class="clip v" data-at="0" style="left:0;width:16%"></i><i class="clip v" data-at="0" style="left:17%;width:30%"></i><i class="clip v" data-at="0" style="left:48%;width:24%"></i><i class="clip v" data-at="0" style="left:73%;width:27%"></i></div></div>
+    <div class="tr"><span>Untertitel</span><div class="lane"><i class="clip t" data-at="2" style="left:1%;width:12%"></i><i class="clip t" data-at="2" style="left:18%;width:9%"></i><i class="clip t" data-at="2" style="left:29%;width:15%"></i><i class="clip t" data-at="2" style="left:49%;width:11%"></i><i class="clip t" data-at="2" style="left:62%;width:9%"></i><i class="clip t" data-at="2" style="left:75%;width:20%"></i></div></div>
+    <div class="tr"><span>Musik</span><div class="lane"><i class="clip m" data-at="3" style="left:0;width:100%"></i></div></div>
+    <div class="tr"><span>SFX</span><div class="lane"><i class="clip f" data-at="3" style="left:16%;width:2%"></i><i class="clip f" data-at="3" style="left:47%;width:2%"></i><i class="clip f" data-at="3" style="left:72%;width:2%"></i></div></div>
+    <i class="play" id="pl"></i>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section class="block" id="ablauf"><div class="wrap reveal">
   <div class="kicker">Ablauf</div>
@@ -201,6 +272,31 @@ var i2=0;function l2(){c2.innerHTML='<span class="w">'+lines[1][i2]+'</span>';i2
 c3.innerHTML=lines[2].map(function(x){return '<span>'+x+'</span>'}).join(' ');var sp=c3.querySelectorAll('span'),i3=0;
 function l3(){sp.forEach(function(s,j){s.classList.toggle('on',j===i3)});i3=(i3+1)%sp.length}
 if(rm){c1.textContent=lines[0].join(' ');c2.textContent=lines[1].join(' ');}else{setInterval(l1,650);setInterval(l2,1100);setInterval(l3,420)}
+// schnitt scene
+var S=[["Roh&shy;material","Ihr Dreh, so wie er reinkommt: flach, lang, ohne Ton-Plan."],
+["Hook in 2 Sek.","Die stärkste Stelle nach vorn. Wer nach 2 Sekunden bleibt, schaut weiter."],
+["Unter&shy;titel","Wort für Wort im Takt, im Stil Ihres Kunden – damit das Reel auch ohne Ton funktioniert."],
+["Musik &amp; Sound","Trend-Sound oder lizenzfreie Musik, Akzente auf jedem Schnitt."],
+["Color Grading","Ein Look für alle Reels eines Kunden. Fertig in 9:16."]];
+var badges=["ROHMATERIAL","HOOK","UNTERTITEL","SOUND","FINAL"];
+var scene=document.getElementById('schnitt'),sw=document.getElementById('sw'),sd=document.getElementById('sd'),sn=document.getElementById('sn'),sb=document.getElementById('sb'),sl=document.getElementById('sl'),tc=document.getElementById('tc'),pl=document.getElementById('pl'),safe=document.getElementById('safe');
+var cv=scene.querySelector('canvas'),clips=scene.querySelectorAll('.clip');
+sl.innerHTML=S.map(function(x){return '<li>'+x[0].replace('&shy;','')+'</li>'}).join('');var lis=sl.querySelectorAll('li');
+var cur=-1;
+function stage(i){if(i===cur)return;cur=i;sw.innerHTML='<span class="w">'+S[i][0]+'</span>';sd.textContent=S[i][1].replace(/&amp;/g,'&');sn.textContent='0'+(i+1);sb.textContent=badges[i];sb.classList.toggle('final',i===4);
+lis.forEach(function(l,j){l.classList.toggle('on',j===i);l.classList.toggle('done',j<i)});
+clips.forEach(function(c){var a=+c.dataset.at;c.classList.toggle('on',i>=a);c.classList.toggle('c',c.classList.contains('v')&&i>=4)})}
+function tick(){var r=scene.getBoundingClientRect(),h=scene.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/(h||1)));
+var i=Math.min(4,Math.floor(p*5));stage(i);
+var g=Math.min(1,Math.max(0,(p-.78)/.18));
+cv.style.filter='grayscale('+(1-g).toFixed(2)+') contrast('+(.82+.24*g).toFixed(2)+') brightness('+(.8+.22*g).toFixed(2)+') saturate('+(1+.15*g).toFixed(2)+')';
+safe.style.opacity=i>=4?0:1;
+var t=Math.round(p*12);tc.textContent='00:'+(t<10?'0':'')+t+' / 00:12';
+var lane=scene.querySelector('.lane');pl.style.left=(lane.offsetLeft+lane.offsetWidth*p)+'px'}
+addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+// count up
+var nums=document.querySelectorAll('.num b');var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||rm)return;cio.unobserve(e.target);var el=e.target,txt=el.textContent,m=txt.match(/[\d.,]+/);if(!m)return;var raw=m[0],val=parseFloat(raw.replace(/\./g,'').replace(',','.')),dec=(raw.split(',')[1]||'').length,t0=performance.now();
+function f(t){var k=Math.min(1,(t-t0)/1400),e2=1-Math.pow(1-k,3),v=val*e2;var o=dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('de-DE');el.textContent=txt.replace(raw,o);if(k<1)requestAnimationFrame(f);else el.textContent=txt}requestAnimationFrame(f)})},{threshold:.5});nums.forEach(function(n){cio.observe(n)});
 // hooks
 var H=[[["„Dieser eine Fehler kostet Sie jeden Monat Kunden.“","Problem-Hook – danach Lösung in 3 Schritten"],["„So sieht ein Arbeitstag bei uns wirklich aus.“","Behind the Scenes – Vertrauen"],["„3 Fragen, die uns jeder Kunde stellt.“","FAQ-Serie, spart Zeit im Verkauf"]],
 [["„Was passiert eigentlich beim ersten Termin?“","Angst nehmen – ohne Heilversprechen"],["„Unser Team stellt sich vor – in 20 Sekunden.“","Gesichter der Praxis"],["„Darum dauert es manchmal länger im Wartezimmer.“","Ehrlicher Einblick, weniger Beschwerden"]],
@@ -209,5 +305,6 @@ var hk=document.getElementById('hk');function show(t){hk.innerHTML=H[t].map(func
 show(0);document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});show(+b.dataset.t)}});
 })();
 </script>
+<script src="/sf/demos/scrub.js" defer></script>
 </body>
 </html>
