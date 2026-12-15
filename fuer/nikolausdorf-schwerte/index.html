@@ -160,6 +160,23 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
  .reveal{opacity:1;transform:none}.env .stamp{opacity:.92;transform:rotate(12deg)}
  #hero,#cta,#post{height:auto}#hero .sticky,#cta .sticky,#post .sticky{position:relative}#post .w2,#post .sub{opacity:1}#hero .ride,#hero .letters{opacity:1}#hero .dorf,#hero .big{display:none}
 }
+#fenster{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#0b1222;touch-action:pan-y}
+#fenster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fenster canvas{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+#fenster .frame{position:absolute;inset:0;pointer-events:none;border:clamp(14px,2.4vw,30px) solid #3a2418;box-shadow:inset 0 0 0 4px #5a3826,inset 0 0 60px rgba(0,0,0,.5)}
+#fenster .frame:before,#fenster .frame:after{content:"";position:absolute;background:#3a2418;box-shadow:0 0 0 3px #5a3826}
+#fenster .frame:before{left:50%;top:0;bottom:0;width:clamp(10px,1.4vw,18px);transform:translateX(-50%)}
+#fenster .frame:after{top:46%;left:0;right:0;height:clamp(10px,1.4vw,18px)}
+#fenster .txt{position:absolute;left:0;right:0;top:clamp(90px,14vh,140px);text-align:center;pointer-events:none;padding:0 20px;transition:opacity .6s}
+#fenster .txt .h2{color:#0b1222;text-shadow:0 2px 20px rgba(255,255,255,.6);margin:8px 0}
+#fenster .txt .kicker{color:#7a1d22}
+#fenster .txt p{color:#22304a;font-weight:600}
+#fenster.clear .txt{opacity:0}
+#fenster .meter{white-space:nowrap;position:absolute;left:50%;bottom:clamp(36px,6vh,60px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(11,18,34,.75);backdrop-filter:blur(8px);color:var(--snow);border-radius:99px;padding:8px 8px 8px 18px;font-size:14px;font-weight:700}
+#fenster .meter b{color:var(--gold2);font-variant-numeric:tabular-nums}
+#fenster .meter button{all:unset;cursor:pointer;background:var(--gold);color:#0b1222;border-radius:99px;padding:8px 14px;font-weight:800}
+#fenster .brush{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border:2px solid rgba(255,255,255,.8);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s}
+#fenster .tag{position:absolute;right:clamp(22px,3vw,40px);bottom:clamp(22px,3vw,40px);font-size:11px;background:rgba(0,0,0,.45);color:#ddd;padding:4px 9px;border-radius:99px}
 </style>
 </head>
 <body>
@@ -168,7 +185,7 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
 
 <nav>
   <div class="logo">NIKOLAUS<b>DORF</b> SCHWERTE</div>
-  <div class="links"><a href="#briefe">Briefe</a><a href="#bereiche">Weihnachtspost</a><a href="#galerie">Galerie</a><a href="#kinder">Kinder</a></div>
+  <div class="links"><a href="#briefe">Briefe</a><a href="#bereiche">Weihnachtspost</a><a href="#fenster">Fenster</a><a href="#galerie">Galerie</a><a href="#kinder">Kinder</a></div>
   <div class="lang" title="Mehrsprachig – Beispiel"><span class="on">DE</span><span>EN</span><span>NL</span></div>
   <a class="cta" href="#briefe">Brief schreiben</a>
 </nav>
@@ -264,6 +281,15 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
 </section>
 
 <!-- 5. GALLERY -->
+<section id="fenster" aria-label="Beschlagenes Fenster: wischen, um das Nikolausdorf zu sehen">
+  <img src="/sf/demos/nikolausdorf-schwerte/dorf-licht.webp" alt="Beleuchtetes Dorf im Winter (Beispielbild)" loading="lazy" decoding="async">
+  <canvas id="frost"></canvas>
+  <div class="frame"></div>
+  <div class="txt"><div class="kicker">Mitmachen</div><h2 class="h2">Wisch das Fenster frei.</h2><p>Mit Maus oder Finger über das Eis – dahinter wartet das Nikolausdorf.</p></div>
+  <div class="brush" id="fbrush"></div>
+  <div class="meter"><span>Frei: <b id="fpct">0 %</b></span><button id="fall" type="button">Alles freiwischen</button></div>
+  <span class="tag">Beispielbild</span>
+</section>
 <section id="galerie" class="block" style="padding-top:20px">
   <div class="wrap">
     <div class="reveal"><div class="kicker">Galerie</div><h2 class="h2">Winter im <span class="it">Nikolausdorf.</span></h2></div>
@@ -361,5 +387,39 @@ footer{padding:40px 20px 60px;color:var(--muted);font-size:13px;text-align:cente
 })();
 </script>
 <script src="/sf/demos/scrub.js" defer></script>
+<script>
+(function(){
+var sec=document.getElementById('fenster'),cv=document.getElementById('frost'),cx=cv.getContext('2d'),br=document.getElementById('fbrush'),pct=document.getElementById('fpct');
+var W,H,frost=document.createElement('canvas'),fx=frost.getContext('2d'),mask=document.createElement('canvas'),mx=mask.getContext('2d'),R,last=0,all=false,img=sec.querySelector('img');
+function makeFrost(){frost.width=W;frost.height=H;
+ try{fx.filter='blur(14px) brightness(1.25) saturate(.6)';}catch(e){}
+ var ir=img.naturalWidth/img.naturalHeight,cr=W/H,sw,sh,sx,sy;if(ir>cr){sh=img.naturalHeight;sw=sh*cr;sx=(img.naturalWidth-sw)/2;sy=0}else{sw=img.naturalWidth;sh=sw/cr;sx=0;sy=(img.naturalHeight-sh)/2}
+ if(img.naturalWidth)fx.drawImage(img,sx,sy,sw,sh,0,0,W,H);fx.filter='none';
+ fx.fillStyle='rgba(220,232,245,.72)';fx.fillRect(0,0,W,H);
+ var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ fx.strokeStyle='rgba(255,255,255,.55)';fx.lineCap='round';
+ for(var i=0;i<Math.round(W*H/9000);i++){var x=rnd()*W,y=rnd()*H,l=8+rnd()*40,a=rnd()*6.283;fx.lineWidth=.6+rnd()*1.4;fx.beginPath();
+  for(var k=0;k<6;k++){var b=a+k*1.047;fx.moveTo(x,y);fx.lineTo(x+Math.cos(b)*l,y+Math.sin(b)*l)}fx.stroke()}
+ var g=fx.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.55)');fx.fillStyle=g;fx.fillRect(0,0,W,H)}
+function size(){var r=sec.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);mask.width=W;mask.height=H;R=Math.max(W,H)*.06;makeFrost();draw()}
+function draw(){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.drawImage(frost,0,0);cx.globalCompositeOperation='destination-out';cx.drawImage(mask,0,0)}
+var lp=null;function wipe(x,y){mx.globalCompositeOperation='source-over';var steps=lp?Math.max(1,Math.ceil(Math.hypot(x-lp[0],y-lp[1])/(R/3))):1;
+ for(var i=1;i<=steps;i++){var px=lp?lp[0]+(x-lp[0])*i/steps:x,py=lp?lp[1]+(y-lp[1])*i/steps:y;var g=mx.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(px,py,R,0,6.283);mx.fill()}
+ lp=[x,y];last=performance.now();draw()}
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height,e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointermove',function(e){var p=pos(e);br.style.left=p[2]+'px';br.style.top=p[3]+'px';br.style.opacity=e.pointerType==='mouse'?1:0;if(e.pointerType==='mouse'||e.buttons)wipe(p[0],p[1])});
+cv.addEventListener('pointerdown',function(e){lp=null;var p=pos(e);wipe(p[0],p[1])});
+cv.addEventListener('pointerleave',function(){br.style.opacity=0;lp=null});
+document.getElementById('fall').onclick=function(){all=!all;this.textContent=all?'Wieder beschlagen':'Alles freiwischen';last=performance.now()};
+function measure(){var d=mx.getImageData(0,0,W,H).data,c=0,n=0;for(var i=3;i<d.length;i+=4*97){n++;if(d[i]>128)c++}return n?c/n:0}
+var t=0;function loop(now){if(!W){requestAnimationFrame(loop);return}
+ if(all){mx.globalCompositeOperation='source-over';mx.fillStyle='rgba(0,0,0,.08)';mx.fillRect(0,0,W,H);draw()}
+ else if(now-last>1800){mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.01)';mx.fillRect(0,0,W,H);draw()}
+ if(++t%15===0){var v=measure();pct.textContent=Math.round(v*100)+' %';sec.classList.toggle('clear',v>.35)}
+ requestAnimationFrame(loop)}
+var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();if(img.complete)size();else img.onload=size;img.loading='eager';requestAnimationFrame(loop)}},{rootMargin:'200px'});io.observe(sec);
+addEventListener('resize',function(){if(W)size()});
+})();
+</script>
 </body>
 </html>

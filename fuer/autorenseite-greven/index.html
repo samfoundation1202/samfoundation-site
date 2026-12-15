@@ -115,6 +115,12 @@ footer a{text-decoration:none;margin-right:14px}
  .time{display:none}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.book{position:relative}
+#book3d{position:absolute;left:50%;top:50%;width:min(520px,92vw);aspect-ratio:1/1;transform:translate(-50%,-50%);cursor:grab;touch-action:pan-y;display:none}
+#book3d.on{display:block}#book3d:active{cursor:grabbing}
+.book.three .cover{visibility:hidden}
+.drag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue2);white-space:nowrap;opacity:0;transition:opacity .6s}
+.book.three .drag{opacity:.8}
 </style>
 </head>
 <body>
@@ -143,7 +149,7 @@ footer a{text-decoration:none;margin-right:14px}
         <p><span data-de="Ihr Untertitel und Ihre Verkaufstexte kommen hierher – direkt aus Ihrer fertigen Seite." data-en="Your subtitle and sales copy go here – taken straight from your finished page.">Ihr Untertitel und Ihre Verkaufstexte kommen hierher – direkt aus Ihrer fertigen Seite.</span> <span class="ph">Platzhalter</span></p>
         <div class="btns"><a class="btn a" href="#kaufen" data-de="Buch holen" data-en="Get the book">Buch holen</a><a class="btn b" href="#hoerprobe" data-de="▶ Hörprobe" data-en="▶ Listen">▶ Hörprobe</a></div>
       </div>
-      <div class="book"><div class="cover" id="cover">
+      <div class="book" id="book"><canvas id="book3d" aria-label="3D-Buch zum Drehen" role="img"></canvas><span class="drag" data-de="↻ Ziehen zum Drehen" data-en="↻ Drag to rotate">↻ Ziehen zum Drehen</span><div class="cover" id="cover">
         <span class="badge" data-de="NEU" data-en="NEW">NEU</span>
         <svg viewBox="0 0 200 200"><circle cx="100" cy="60" r="26"/><path d="M100 86 V150 M60 110 H140 M100 150 L70 190 M100 150 L130 190"/><path d="M20 20 H180 V180 H20 Z" stroke-dasharray="4 6"/></svg>
         <div class="t"><b>Architekt am eigenen Körper</b><i>Autorenname <span style="opacity:.7">(Platzhalter)</span></i></div>
@@ -238,6 +244,51 @@ render();document.getElementById('q').oninput=function(e){render(e.target.value)
 document.querySelectorAll('.lang button').forEach(function(btn){btn.onclick=function(){var l=btn.dataset.l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(function(x){x.classList.toggle('on',x===btn)});document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)})}});
 window.demo=function(){alert('Demo: Hier öffnet sich später Ihr Digistore24-Bestellformular.');return false};
 })();
+</script>
+<script type="importmap">{"imports":{"three":"/sf/demos/vendor/three-0.160.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '/sf/demos/vendor/room-environment-0.160.js';
+const cv=document.getElementById('book3d'),wrap=document.getElementById('book'),hero=document.getElementById('hero');
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,8);
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+await document.fonts.ready;
+const front=tex(1024,1536,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w*.6,h);gr.addColorStop(0,'#1d3a57');gr.addColorStop(.7,'#0b1726');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ g.strokeStyle='rgba(159,208,245,.16)';g.lineWidth=2;for(let x=0;x<w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ g.strokeStyle='#9fd0f5';g.lineWidth=5;g.lineCap='round';const cx=w/2;g.beginPath();g.arc(cx,330,95,0,7);g.stroke();g.beginPath();g.moveTo(cx,425);g.lineTo(cx,700);g.moveTo(cx-170,520);g.lineTo(cx+170,520);g.moveTo(cx,700);g.lineTo(cx-120,880);g.moveTo(cx,700);g.lineTo(cx+120,880);g.stroke();
+ g.setLineDash([16,22]);g.strokeRect(110,110,w-220,860);g.setLineDash([]);
+ g.fillStyle='#f4efe6';g.font='400 118px Anton, Impact, sans-serif';g.textBaseline='top';['ARCHITEKT AM','EIGENEN KÖRPER'].forEach((l,i)=>g.fillText(l,100,1060+i*122));
+ g.fillStyle='#f0b27a';g.font='italic 400 48px Fraunces, Georgia, serif';g.fillText('Autorenname (Platzhalter)',104,1330);
+ g.fillStyle='#d08c4f';g.beginPath();g.roundRect(w-240,60,170,60,30);g.fill();g.fillStyle='#0d1b2a';g.font='800 30px Inter, sans-serif';g.fillText('NEU',w-188,74)});
+const spine=tex(160,1536,(g,w,h)=>{g.fillStyle='#0e2133';g.fillRect(0,0,w,h);g.save();g.translate(w/2+22,h-90);g.rotate(-Math.PI/2);g.fillStyle='#f4efe6';g.font='400 64px Anton, Impact, sans-serif';g.fillText('ARCHITEKT AM EIGENEN KÖRPER',0,0);g.restore();g.fillStyle='#d08c4f';g.fillRect(0,40,w,8);g.fillRect(0,h-48,w,8)});
+const pages=tex(64,1536,(g,w,h)=>{g.fillStyle='#efe6d4';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=3){g.fillStyle='rgba(120,100,70,'+(.08+Math.random()*.1)+')';g.fillRect(x,0,1,h)}});
+const pagesH=tex(1024,64,(g,w,h)=>{g.fillStyle='#efe6d4';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle='rgba(120,100,70,'+(.08+Math.random()*.1)+')';g.fillRect(0,y,w,1)}});
+const back=tex(1024,1536,(g,w,h)=>{g.fillStyle='#0b1726';g.fillRect(0,0,w,h);g.fillStyle='rgba(244,239,230,.75)';g.font='400 40px Inter, sans-serif';['Klappentext kommt hierher –','direkt aus Ihrem Buch.','(Platzhalter)'].forEach((l,i)=>g.fillText(l,110,300+i*62))});
+const M=(map,r=.55,m=0)=>new THREE.MeshStandardMaterial({map,roughness:r,metalness:m});
+const W=2,H=3,D=.34;
+const book=new THREE.Mesh(new THREE.BoxGeometry(W,H,D),[M(pages,.9),M(spine,.5),M(pagesH,.9),M(pagesH,.9),M(front,.42),M(back,.5)]);
+// box face order: +x,-x,+y,-y,+z,-z -> spine on -x
+scene.add(book);
+const sh=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.85;sh.scale.set(1,.45,1);scene.add(sh);
+const key=new THREE.DirectionalLight(0xfff1dd,1.6);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fd0f5,1.1);rim.position.set(-4,1,-3);scene.add(rim);
+let ry=-.45,rx=.1,vy=0,drag=false,lx=0,ly=0,idle=0;
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vy=dx*.008;ry+=vy;rx=Math.max(-.5,Math.min(.5,rx+(e.clientY-ly)*.004));ly=e.clientY;idle=0});
+addEventListener('pointerup',()=>drag=false);
+function size(){const r=cv.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+addEventListener('resize',size);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function prog(){const r=hero.getBoundingClientRect(),h=hero.offsetHeight-innerHeight;return h>50?Math.max(0,Math.min(1,-r.top/h)):0}
+let t0=performance.now();
+function loop(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;
+ if(!drag){vy*=.94;ry+=vy;idle+=dt;if(idle>2&&!rm)ry+=dt*.35}
+ const p=prog();book.rotation.set(rx*(1-p)+.05,ry+p*1.2,0);book.position.y=Math.sin(t/1400)*.06-p*.2;
+ renderer.render(scene,cam);requestAnimationFrame(loop)}
+cv.classList.add('on');size();wrap.classList.add('three');requestAnimationFrame(loop);
 </script>
 </body>
 </html>
