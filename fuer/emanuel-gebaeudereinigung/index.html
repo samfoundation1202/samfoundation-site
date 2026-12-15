@@ -158,6 +158,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 .price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;max-width:820px}
 .price .num small{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
 .stock{display:inline-block;margin-top:14px;font-size:13px;color:var(--y2);border:1px solid rgba(255,201,60,.35);border-radius:99px;padding:6px 12px}
+.hero .h1{margin-top:24px}
 @media (max-width:860px){.vn{grid-template-columns:1fr;justify-items:center}.price{grid-template-columns:1fr}}
 </style>
 </head>
@@ -165,7 +166,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="draft">Unverbindlicher Entwurf von Sam Foundation für Emanuel Gebäudereinigung · <a href="#was">Was ist das?</a></div>
 <nav>
   <span class="logo">SAM <b>×</b> <span class="logo-ph">EUER LOGO</span></span>
-  <span class="links"><a href="#schnitt">Schnitt</a><a href="#vorher">Vorher/Nachher</a><a href="#ablauf">Ablauf</a><a href="#preis">Preis</a></span>
+  <span class="links"><a href="#vorher">Vorher/Nachher</a><a href="#ablauf">Ablauf</a><a href="#preis">Preis</a></span>
   <a class="cta" href="#probe">Gratis-Probe</a>
 </nav>
 
@@ -178,59 +179,26 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
       <span class="stock">Beispiel mit Stock-Material – mit euren Rohvideos sieht es genauso aus</span>
       <div class="btns"><a class="btn a" href="#probe">Gratis-Probe aus 2–3 Rohvideos</a><a class="btn b" href="#ablauf">So läuft's</a></div>
     </div>
-    <figure class="phone es-sample" data-branche="Gebäudereinigung" data-stil="Vorher/Nachher · Hook zuerst">
+    <figure class="phone es-sample" data-branche="Gebäudereinigung" data-stil="Clean · Vorher/Nachher">
       <span class="rec">BEISPIEL</span>
       <video src="/sf/demos/emanuel/reel.mp4" poster="/sf/demos/emanuel/poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Beispiel-Reel Polster- und Teppichreinigung"></video>
-      <small>Beispiel-Reel · Stock: Mixkit · Musik: „Last Summer“ – Aylex</small>
+      <small>Beispiel-Reel · Footage: Mixkit · Musik: „Last Summer“ – Aylex · Opener via @9starplus</small>
     </figure>
   </header>
 </div>
 
-<div class="marquee"><div class="row"><span>Hook</span><em>Logo</em><span>Text</span><em>Musik</em><span>Untertitel</span><em>Vorher/Nachher</em><span>Hook</span><em>Logo</em><span>Text</span><em>Musik</em><span>Untertitel</span><em>Vorher/Nachher</em></div></div>
-
-<section id="schnitt" data-scrub-scene>
- <div class="sticky">
-  <div class="stage">
-   <div class="num2" id="sn">01</div>
-   <div class="word" id="sw"></div>
-   <p class="desc" id="sd"></p>
-  </div>
-  <div class="ph2">
-   <canvas data-scrub data-src="/sf/demos/emanuel/reel/" data-count="120" data-fit="cover"></canvas>
-   <div class="safe" id="safe"></div>
-   <span class="badge" id="sb">ROHVIDEO</span>
-   <small>Beispiel mit Stock-Material (Mixkit)</small>
-  </div>
-  <ol class="list" id="sl"></ol>
-  <div class="tl" aria-hidden="true">
-   <div class="head"><span>Schnitt · 9:16 · vereinfachte Darstellung</span><b id="tc">00:00 / 00:30</b></div>
-   <div class="lanes">
-    <div class="tr"><span>Video</span><div class="lane"><i class="clip v" data-at="0" style="left:0;width:10%"></i><i class="clip v" data-at="0" style="left:11%;width:22%"></i><i class="clip v" data-at="0" style="left:34%;width:20%"></i><i class="clip v" data-at="0" style="left:55%;width:24%"></i><i class="clip v" data-at="0" style="left:80%;width:20%"></i></div></div>
-    <div class="tr"><span>Logo/Text</span><div class="lane"><i class="clip t" data-at="2" style="left:0;width:10%"></i><i class="clip t" data-at="2" style="left:36%;width:14%"></i><i class="clip t" data-at="2" style="left:82%;width:18%"></i></div></div>
-    <div class="tr"><span>Musik</span><div class="lane"><i class="clip m" data-at="3" style="left:0;width:100%"></i></div></div>
-    <div class="tr"><span>Untertitel</span><div class="lane"><i class="clip f" data-at="3" style="left:2%;width:8%"></i><i class="clip f" data-at="3" style="left:14%;width:16%"></i><i class="clip f" data-at="3" style="left:57%;width:18%"></i></div></div>
-    <i class="play" id="pl"></i>
-   </div>
-  </div>
- </div>
-</section>
+<div class="marquee"><div class="row"><span>Schnitt</span><em>Logo</em><span>Text</span><em>Musik</em><span>Untertitel</span><em>Vorher/Nachher</em><span>Schnitt</span><em>Logo</em><span>Text</span><em>Musik</em><span>Untertitel</span><em>Vorher/Nachher</em></div></div>
 
 <section class="block" id="vorher" style="border-top:1px solid var(--line)"><div class="wrap reveal">
   <div class="kicker">Vorher / Nachher</div>
   <h2 class="h2">Rohvideo rein, <span class="it">Reel raus</span></h2>
-  <p class="lead">Zieh den Regler: links das Rohvideo, rechts das fertige Reel aus genau diesem Material.</p>
+  <p class="lead">Zieh den Regler: links die Szene als Rohvideo, rechts dieselbe Szene im fertigen Reel.</p>
   <div class="vn">
     <div class="es-cmp" id="cmp" role="slider" aria-label="Vorher/Nachher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-      <img src="/sf/demos/emanuel/vorher.webp" alt="Rohvideo: Polsterreinigung, ungeschnitten" loading="lazy">
-      <img class="es-after" src="/sf/demos/emanuel/nachher.webp" alt="Fertiges Reel: gleiche Szene mit Text und Logo" loading="lazy">
+      <img src="/sf/demos/emanuel/vorher.webp" alt="Rohvideo: Polsterreinigung, Düse in Nahaufnahme" loading="lazy">
+      <img class="es-after" src="/sf/demos/emanuel/nachher.webp" alt="Fertiges Reel: gleiche Szene mit Text-Einblendung" loading="lazy">
       <span class="es-bar"></span><span class="es-knob" aria-hidden="true">↔</span>
       <span class="es-l a">ROHVIDEO</span><span class="es-l b">REEL</span>
-    </div>
-    <div class="hk2">
-      <div class="kicker">Hook in den ersten 2 Sekunden</div>
-      <div class="sec"><b>0–2 s</b><p>Das Ergebnis zuerst: der saubere Streifen im dreckigen Polster. Wer das sieht, scrollt nicht weiter.</p></div>
-      <div class="sec"><b>2–20 s</b><p>Der Weg dahin, schnell geschnitten: Sprühextraktion, Absaugen, Nahaufnahme vom Schmutzwasser – mit kurzen Texten.</p></div>
-      <div class="sec"><b>Ende</b><p>Euer Logo, Leistung und Ort, z. B. „Polsterreinigung im Main-Tauber-Kreis – jetzt anfragen“.</p></div>
     </div>
   </div>
 </div></section>
@@ -241,7 +209,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
   <p class="lead">Komplett remote. Ihr filmt einfach mit dem Handy weiter wie bisher.</p>
   <div class="steps">
     <div class="step"><h3>Ihr schickt Rohvideos</h3><p>Per WhatsApp oder Google Drive – gern unsortiert, mit einem Satz dazu (z. B. „Sofa, Kunde in Tauberbischofsheim“).</p></div>
-    <div class="step"><h3>Wir schneiden</h3><p>Hook, euer Logo, Text, Musik und Untertitel – im gleichen Look für jedes Reel.</p></div>
+    <div class="step"><h3>Wir schneiden</h3><p>Euer Logo, Text, Musik und Untertitel – im gleichen Look für jedes Reel.</p></div>
     <div class="step"><h3>In 48 Stunden</h3><p>Ihr bekommt das fertige Reel in 9:16 als Datei, fertig zum Posten auf Instagram.</p></div>
     <div class="step"><h3>Korrekturrunde</h3><p>Etwas soll anders sein? Ihr sagt es kurz per Nachricht, wir passen es an.</p></div>
   </div>
@@ -264,7 +232,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
     <ul>
       <li>Das Beispiel-Reel ist aus Stock-Material (Mixkit), nicht aus euren Videos. Mit euren Rohvideos sieht es genauso aus.</li>
       <li>„EUER LOGO“ ist ein Platzhalter – im echten Reel steht dort euer Logo.</li>
-      <li>Musik: „Last Summer“ – Aylex (Free To Use). Footage: Mixkit.</li>
+      <li>Footage: Mixkit. Musik: „Last Summer“ – Aylex (Free To Use). Opener via @9starplus.</li>
       <li>Nicht bei Google gelistet.</li>
     </ul>
   </div>
@@ -284,28 +252,6 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-// schnitt scene
-var S=[["Roh&shy;video","So kommt es von euch: Handy-Clips vom Einsatz, lang und ungeschnitten."],
-["Hook in 2 Sek.","Das Ergebnis nach vorn: der saubere Streifen im Polster. Wer das sieht, bleibt dran."],
-["Logo &amp; Text","Euer Logo und kurze Texte – Leistung, Ort, Ergebnis."],
-["Musik &amp; Unter&shy;titel","Passende Musik im Takt der Schnitte, Untertitel für alle, die ohne Ton schauen."],
-["Fertig","Ein Look für alle eure Reels. 9:16, bereit für Instagram."]];
-var badges=["ROHVIDEO","HOOK","LOGO + TEXT","MUSIK","FINAL"];
-var scene=document.getElementById('schnitt'),sw=document.getElementById('sw'),sd=document.getElementById('sd'),sn=document.getElementById('sn'),sb=document.getElementById('sb'),sl=document.getElementById('sl'),tc=document.getElementById('tc'),pl=document.getElementById('pl'),safe=document.getElementById('safe');
-var cv=scene.querySelector('canvas'),clips=scene.querySelectorAll('.clip');
-sl.innerHTML=S.map(function(x){return '<li>'+x[0].replace(/&shy;/g,'')+'</li>'}).join('');var lis=sl.querySelectorAll('li');
-var cur=-1;
-function stage(i){if(i===cur)return;cur=i;sw.innerHTML='<span class="w">'+S[i][0]+'</span>';sd.textContent=S[i][1];sn.textContent='0'+(i+1);sb.textContent=badges[i];sb.classList.toggle('final',i===4);
-lis.forEach(function(l,j){l.classList.toggle('on',j===i);l.classList.toggle('done',j<i)});
-clips.forEach(function(c){var a=+c.dataset.at;c.classList.toggle('on',i>=a);c.classList.toggle('c',c.classList.contains('v')&&i>=4)})}
-function tick(){var r=scene.getBoundingClientRect(),h=scene.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/(h||1)));
-var i=Math.min(4,Math.floor(p*5));stage(i);
-var g=Math.min(1,Math.max(0,(p-.78)/.18));
-cv.style.filter='grayscale('+(1-g).toFixed(2)+') contrast('+(.82+.24*g).toFixed(2)+') brightness('+(.8+.22*g).toFixed(2)+') saturate('+(1+.15*g).toFixed(2)+')';
-safe.style.opacity=i>=4?0:1;
-var t=Math.round(p*30);tc.textContent='00:'+(t<10?'0':'')+t+' / 00:30';
-var lane=scene.querySelector('.lane');pl.style.left=(lane.offsetLeft+lane.offsetWidth*p)+'px'}
-addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
 // vorher/nachher slider
 var cmp=document.getElementById('cmp');
 function setX(v){v=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',v+'%');cmp.setAttribute('aria-valuenow',Math.round(v))}
@@ -319,6 +265,5 @@ cmp.addEventListener('keydown',function(e){var v=parseFloat(cmp.style.getPropert
 if(!rm){var cio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;cio.disconnect();var t0=performance.now();(function a(t){var k=Math.min(1,(t-t0)/1800);if(drag)return;setX(50+Math.sin(k*Math.PI*2)*22);if(k<1)requestAnimationFrame(a);else setX(50)})(t0)},{threshold:.6});cio.observe(cmp)}
 })();
 </script>
-<script src="/sf/demos/scrub.js" defer></script>
 </body>
 </html>
