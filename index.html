@@ -75,6 +75,19 @@ section[id]{scroll-margin-top:72px}
 
 /* ---------- Hero ---------- */
 .hero{padding:clamp(40px,8vw,96px) 0 clamp(48px,8vw,96px)}
+.hero-scene{position:relative;height:270vh}
+.hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.hero-sticky>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;will-change:opacity,transform}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,9,8,.92) 0%,rgba(13,9,8,.6) 45%,rgba(13,9,8,.25) 100%),linear-gradient(0deg,var(--sf-bg,#0d0908) 0%,transparent 25%)}
+.hero-sticky .hero{position:relative;width:100%;will-change:opacity,transform}
+.hero-claim{position:absolute;left:0;right:0;bottom:12vh;text-align:center;pointer-events:none;padding:0 16px}
+.hero-claim p{font-weight:800;font-size:clamp(34px,6vw,88px);line-height:1;letter-spacing:-.02em;opacity:0;transform:translateY(30px)}
+.hero-claim p+p{margin-top:.12em}
+.hero-claim small{display:block;margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sf-muted);opacity:0}
+@media (max-width:860px){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto;display:block}.hero-claim{display:none}.hero-sticky>canvas{opacity:.6;top:auto;height:110vh;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%);mask-image:linear-gradient(180deg,transparent 0,#000 35%)}.hero-shade{background:linear-gradient(180deg,rgba(13,9,8,.6) 0%,rgba(13,9,8,.2) 70%,var(--sf-bg,#0d0908) 100%)}.hero-claim{bottom:9vh}}
+@media (max-height:700px) and (min-width:861px){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto}}
+@media (prefers-reduced-motion:reduce){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto}.hero-claim{display:none}}
+
 .hero .sf-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 /* Hero headline: line 1 fixed, line 2 types and deletes (like a live cursor) */
@@ -495,6 +508,10 @@ a.res:hover .go svg{transform:translateX(4px)}
 .final{text-align:center;border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);padding:clamp(32px,6vw,64px) 20px;background:radial-gradient(600px 300px at 50% 0%,rgba(254,199,2,.07),transparent),var(--sf-card)}
 .final .sf-lead{margin-left:auto;margin-right:auto}
 .final .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.final.built{padding:clamp(80px,14vw,170px) 20px;background:linear-gradient(180deg,rgba(13,9,8,.55),rgba(13,9,8,.82)),url(/sf/home/hero/d/124.webp) center 40%/cover,var(--sf-card)}
+.final.built .kick{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--sf-accent);margin-bottom:12px}
+@media (max-width:860px){.final.built{background:linear-gradient(180deg,rgba(13,9,8,.5),rgba(13,9,8,.85)),url(/sf/home/hero/m/124.webp) center/cover,var(--sf-card)}}
+
 .final{position:relative;overflow:hidden;isolation:isolate}
 .final::before{content:"";position:absolute;left:50%;top:-40%;width:min(640px,120%);aspect-ratio:2/1;margin-left:calc(min(640px,120%)/-2);background:radial-gradient(closest-side,rgba(254,199,2,.16),transparent);opacity:.45;z-index:-1;pointer-events:none;animation:finalGlow 5s ease-in-out infinite alternate}
 @keyframes finalGlow{to{opacity:1;transform:translateY(12%)}}
@@ -750,7 +767,11 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
 
 <main id="main" tabindex="-1">
   <!-- Hero -->
-  <section class="hero">
+  <div class="hero-scene" data-scrub-scene id="hero-scene">
+  <div class="hero-sticky">
+  <canvas data-scrub data-src="/sf/home/hero/d/" data-count="124" data-src-m="/sf/home/hero/m/" data-count-m="124" data-from=".08" data-to=".9" data-fit="cover" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <section class="hero" id="hero-main">
     <div class="sf-wrap">
       <div>
         <p class="sf-eyebrow rise"><i></i>13 years of team experience</p>
@@ -788,6 +809,9 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
       </div>
     </div>
   </section>
+  <div class="hero-claim" aria-hidden="true"><p>Foundation first.</p><p class="sf-grad-text">Then floor by floor.</p><small>How we build your business</small></div>
+  </div>
+  </div>
 
   <!-- Proof -->
   <section class="sf-wrap" aria-label="In numbers">
@@ -1234,7 +1258,8 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
   <!-- Final CTA -->
   <section class="sf-section" style="padding-top:0">
     <div class="sf-wrap">
-      <div class="final sf-reveal">
+      <div class="final built sf-reveal">
+        <span class="kick">Every building starts with a foundation</span>
         <h2 class="sf-h2">Not sure where to start?</h2>
         <p class="sf-lead">Send us <b style="color:var(--sf-accent)">AUDIT</b> on Facebook. We'll look at your page and tell you the first thing to fix, for free.</p>
         <div class="cta">
@@ -1263,6 +1288,15 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
     <span>&copy; 2026 Sam Foundation</span>
   </div>
 </footer>
+<script src="/sf/demos/scrub.js" defer></script>
+<script>(function(){var sc=document.getElementById("hero-scene");if(!sc||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var h=document.getElementById("hero-main"),cv=sc.querySelector("canvas"),cl=sc.querySelectorAll(".hero-claim p"),sm=sc.querySelector(".hero-claim small");
+function c(v){return Math.max(0,Math.min(1,v))}
+var st=sc.querySelector(".hero-sticky");function t(){if(getComputedStyle(st).position!=="sticky"){h.style.opacity="";h.style.transform="";cv.style.opacity="";cv.style.transform="";return}var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50){return}var p=c(-r.top/H);
+var o=1-c((p-.12)/.2);h.style.opacity=o;h.style.transform="translateY("+(-60*(1-o))+"px)";h.style.pointerEvents=o<.3?"none":"";
+cv.style.opacity=(.5+.5*c((p-.12)/.25)).toFixed(3);cv.style.transform="scale("+(1+.08*p).toFixed(3)+")";
+var a=c((p-.45)/.15),b=c((p-.6)/.15),e=1-c((p-.9)/.1);
+cl[0].style.opacity=a*e;cl[0].style.transform="translateY("+(30*(1-a))+"px)";cl[1].style.opacity=b*e;cl[1].style.transform="translateY("+(30*(1-b))+"px)";sm.style.opacity=b*e}
+addEventListener("scroll",function(){requestAnimationFrame(t)},{passive:true});addEventListener("resize",t);t()})();</script>
 <script>(function(){var a=document.getElementById("totop");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();var r=matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});var m=document.getElementById("main");if(m)m.focus({preventScroll:true})})})();</script>
 <div class="ck" id="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" tabindex="-1">
   <h2 id="ck-t">Your cookie choices</h2>
