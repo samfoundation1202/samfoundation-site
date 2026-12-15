@@ -1,0 +1,200 @@
+{
+ "updated": "2026-12-15",
+ "page": "Sam Foundation (Facebook)",
+ "range": [
+  "2026-11-16",
+  "2026-12-13"
+ ],
+ "source": "Meta Business Suite insights of our own page + our own comment tracking (real numbers, nothing estimated)",
+ "totals_28d": {
+  "follows": 10029,
+  "visits": 37317
+ },
+ "totals_7d": {
+  "follows": 2135,
+  "visits": 9109
+ },
+ "best_day": {
+  "date": "2026-12-06",
+  "follows": 788,
+  "visits": 3207
+ },
+ "daily": [
+  {
+   "date": "2026-11-16",
+   "follows": 99,
+   "visits": 346
+  },
+  {
+   "date": "2026-11-17",
+   "follows": 158,
+   "visits": 430
+  },
+  {
+   "date": "2026-11-18",
+   "follows": 137,
+   "visits": 292
+  },
+  {
+   "date": "2026-11-19",
+   "follows": 113,
+   "visits": 205
+  },
+  {
+   "date": "2026-11-20",
+   "follows": 122,
+   "visits": 206
+  },
+  {
+   "date": "2026-11-21",
+   "follows": 142,
+   "visits": 291
+  },
+  {
+   "date": "2026-11-22",
+   "follows": 702,
+   "visits": 1590
+  },
+  {
+   "date": "2026-11-23",
+   "follows": 717,
+   "visits": 1967
+  },
+  {
+   "date": "2026-11-24",
+   "follows": 328,
+   "visits": 982
+  },
+  {
+   "date": "2026-11-25",
+   "follows": 250,
+   "visits": 839
+  },
+  {
+   "date": "2026-11-26",
+   "follows": 226,
+   "visits": 687
+  },
+  {
+   "date": "2026-11-27",
+   "follows": 264,
+   "visits": 886
+  },
+  {
+   "date": "2026-11-28",
+   "follows": 262,
+   "visits": 888
+  },
+  {
+   "date": "2026-11-29",
+   "follows": 180,
+   "visits": 637
+  },
+  {
+   "date": "2026-11-30",
+   "follows": 380,
+   "visits": 1552
+  },
+  {
+   "date": "2026-12-01",
+   "follows": 603,
+   "visits": 2593
+  },
+  {
+   "date": "2026-12-02",
+   "follows": 642,
+   "visits": 3520
+  },
+  {
+   "date": "2026-12-03",
+   "follows": 679,
+   "visits": 2690
+  },
+  {
+   "date": "2026-12-04",
+   "follows": 513,
+   "visits": 2056
+  },
+  {
+   "date": "2026-12-05",
+   "follows": 589,
+   "visits": 2344
+  },
+  {
+   "date": "2026-12-06",
+   "follows": 788,
+   "visits": 3207
+  },
+  {
+   "date": "2026-12-07",
+   "follows": 439,
+   "visits": 1758
+  },
+  {
+   "date": "2026-12-08",
+   "follows": 293,
+   "visits": 1365
+  },
+  {
+   "date": "2026-12-09",
+   "follows": 316,
+   "visits": 1287
+  },
+  {
+   "date": "2026-12-10",
+   "follows": 328,
+   "visits": 1343
+  },
+  {
+   "date": "2026-12-11",
+   "follows": 263,
+   "visits": 1370
+  },
+  {
+   "date": "2026-12-12",
+   "follows": 284,
+   "visits": 1183
+  },
+  {
+   "date": "2026-12-13",
+   "follows": 212,
+   "visits": 803
+  }
+ ],
+ "comments_7d": {
+  "stats_date": "2026-12-14",
+  "by_platform": {
+   "facebook": {
+    "comments": 30,
+    "likes": 7,
+    "replies": 1,
+    "best_comment_likes": 3
+   },
+   "instagram": {
+    "comments": 30,
+    "likes": 63,
+    "replies": 1,
+    "best_comment_likes": 42
+   },
+   "tiktok": {
+    "comments": 26,
+    "likes": 178,
+    "replies": 2,
+    "best_comment_likes": 175
+   },
+   "youtube": {
+    "comments": 17,
+    "likes": 6,
+    "replies": 0,
+    "best_comment_likes": 2
+   }
+  },
+  "likes_total": 254,
+  "comments_total": 103
+ },
+ "new_followers_last_read": {
+  "date": "2026-12-14",
+  "count": 178
+ },
+ "privacy": "aggregates only; never show names or profile links of followers or commenters"
+}
