@@ -76,18 +76,85 @@ section[id]{scroll-margin-top:72px}
 
 /* ---------- Hero ---------- */
 .hero{padding:clamp(40px,8vw,96px) 0 clamp(48px,8vw,96px)}
-.hero-scene{position:relative;height:270vh}
-.hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.hero-sticky>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;will-change:opacity,transform}
-.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,9,8,.92) 0%,rgba(13,9,8,.6) 45%,rgba(13,9,8,.25) 100%),linear-gradient(0deg,var(--sf-bg,#0d0908) 0%,transparent 25%)}
-.hero-sticky .hero{position:relative;width:100%;will-change:opacity,transform}
-.hero-claim{position:absolute;left:0;right:0;bottom:12vh;text-align:center;pointer-events:none;padding:0 16px}
-.hero-claim p{font-weight:800;font-size:clamp(34px,6vw,88px);line-height:1;letter-spacing:-.02em;opacity:0;transform:translateY(30px)}
-.hero-claim p+p{margin-top:.12em}
-.hero-claim small{display:block;margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sf-muted);opacity:0}
-@media (max-width:860px){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto;display:block}.hero-claim{display:none}.hero-sticky>canvas{opacity:.6;top:auto;height:110vh;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%);mask-image:linear-gradient(180deg,transparent 0,#000 35%)}.hero-shade{background:linear-gradient(180deg,rgba(13,9,8,.6) 0%,rgba(13,9,8,.2) 70%,var(--sf-bg,#0d0908) 100%)}.hero-claim{bottom:9vh}}
-@media (max-height:700px) and (min-width:861px){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto}}
-@media (prefers-reduced-motion:reduce){.hero-scene{height:auto}.hero-sticky{position:relative;height:auto}.hero-claim{display:none}}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.hx{position:relative;height:400vh;background:var(--sf-bg,#0d0908)}
+.hx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hx-wall{position:absolute;inset:-20% -30%;display:flex;flex-direction:column;justify-content:center;gap:2.2vw;transform:rotate(-8deg);opacity:.34;will-change:opacity}
+.hx-row{display:flex;gap:2.2vw;will-change:transform}
+.hx-row img{width:30vw;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08);flex:none;filter:saturate(.75)}
+.hx-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 42%,rgba(13,9,8,.25),rgba(13,9,8,.85)),linear-gradient(0deg,rgba(13,9,8,.95) 0%,rgba(13,9,8,0) 45%)}
+.hx-big{position:absolute;left:0;right:0;top:33%;transform:translateY(-50%);text-align:center;z-index:4;pointer-events:none}
+.hx-big span{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:min(22vw,34svh);line-height:.86;color:#f4efe7;letter-spacing:.005em;transform-origin:50% 50%;will-change:transform,opacity}
+.hx-big span b{color:var(--sf-accent);font-weight:400}
+.hx-copy{position:absolute;left:clamp(16px,6vw,88px);bottom:clamp(28px,7vh,72px);max-width:600px;z-index:3;will-change:opacity,transform}
+.hx-eye{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sf-accent);margin-bottom:14px;font-weight:600}
+.hx-h1{font-size:clamp(30px,3.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;color:#fff}
+.hx-h1 em{font-style:normal;color:var(--sf-accent)}
+.hx-lead{margin-top:14px;color:rgba(255,255,255,.78);font-size:clamp(15px,1.15vw,18px);line-height:1.55;max-width:540px}
+.hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hx-scroll{position:absolute;right:clamp(16px,6vw,88px);bottom:clamp(28px,7vh,72px);font-size:11px;letter-spacing:.3em;color:var(--sf-muted);z-index:3;writing-mode:vertical-rl}
+.hx-phone{position:absolute;left:50%;top:50%;width:min(330px,calc(80svh * .48));aspect-ratio:9/18.5;margin-left:calc(min(330px,calc(80svh * .48)) / -2);transform:translateY(-50%);z-index:2;border-radius:38px;background:#0b0b0c;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 7px #19171a;overflow:hidden;font-size:13px;color:#e8e6e3;visibility:hidden}
+.hx-phone .scr{position:absolute;inset:0;padding:44px 14px 14px;display:flex;flex-direction:column}
+.hx-ph-top{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.hx-ph-top small{display:block;font-weight:500;color:#8b8680;font-size:11px}
+.hx-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;background:#2a2622;color:#fff}
+.hx-av.sf{background:var(--sf-accent);color:#0d0908}
+.hx-post img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:10px}
+.hx-post p{margin:9px 0 12px;line-height:1.4;font-size:12.5px}
+.hx-post p b{color:var(--sf-accent)}
+.hx-cmt{display:flex;gap:8px;margin-top:9px;align-items:flex-start}
+.hx-cmt div{background:#1c1a19;border-radius:14px;padding:7px 11px;line-height:1.3}
+.hx-cmt b{display:block;font-size:11.5px}
+.hx-target{font-family:'Anton',Impact,sans-serif;font-size:22px;letter-spacing:.02em;color:#f4efe7;opacity:0;display:inline-block}
+.hx-dm{opacity:0}
+.hx-b{max-width:84%;padding:9px 12px;border-radius:16px;line-height:1.4;margin-top:8px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.hx-b.on{opacity:1;transform:none}
+.hx-b.hx-in{background:#1f1c1a;border-bottom-left-radius:5px}
+.hx-b.hx-out{background:var(--sf-accent);color:#0d0908;margin-left:auto;border-bottom-right-radius:5px;font-weight:600}
+.hx-chk{border:1px dashed rgba(254,199,2,.35);border-radius:14px;padding:6px 10px;margin-top:8px;opacity:0;transition:opacity .35s}
+.hx-chk.on{opacity:1}
+.hx-chk div{display:flex;gap:8px;align-items:center;padding:4px 0;color:#8b8680;transition:color .3s}
+.hx-chk div i{width:15px;height:15px;border-radius:50%;border:2px solid #4a4540;flex:none;transition:background .3s,border-color .3s}
+.hx-chk div.ok{color:#e8e6e3}
+.hx-chk div.ok i{background:var(--sf-accent);border-color:var(--sf-accent)}
+.hx-voice{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hx-voice .pl{width:26px;height:26px;border-radius:50%;background:var(--sf-accent);display:grid;place-items:center;flex:none}
+.hx-voice .pl:before{content:"";border-left:8px solid #0d0908;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.hx-wave{display:flex;gap:2px;align-items:center;height:22px}
+.hx-wave i{width:3px;border-radius:2px;background:#5a544e;transition:background .2s}
+.hx-wave i.f{background:var(--sf-accent)}
+.hx-voice small{color:#8b8680;font-variant-numeric:tabular-nums}
+.hx-caps{position:absolute;left:clamp(16px,6vw,88px);top:50%;transform:translateY(-50%);z-index:3;width:min(300px,26vw)}
+.hx-cap{position:absolute;left:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}
+.hx-cap.on{opacity:1;transform:none}
+.hx-cap span{font-family:'Anton',Impact,sans-serif;font-size:64px;line-height:1;color:var(--sf-accent);display:block}
+.hx-cap b{display:block;font-size:24px;line-height:1.15;margin-top:8px;color:#fff;letter-spacing:-.01em}
+.hx-cap p{color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5}
+.hx-end{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;opacity:0;visibility:hidden}
+.hx-end small{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.hx-end h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(54px,9vw,150px);line-height:.92;color:#f4efe7;margin:14px 0 26px}
+.hx-end h2 b{color:var(--sf-accent);font-weight:400}
+.hx-tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hx-tiles a{display:block;min-width:170px;padding:16px 20px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(13,9,8,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:left;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.hx-tiles a:hover,.hx-tiles a:focus-visible{border-color:var(--sf-accent);transform:translateY(-2px)}
+.hx-tiles a span{display:block;color:var(--sf-muted);font-size:13px;margin-top:3px}
+@media (max-width:860px){
+.hx{height:420vh}
+.hx-row img{width:62vw}
+.hx-wall{gap:4vw}.hx-row{gap:4vw}
+.hx-big{top:30%}
+.hx-big span{font-size:31vw}
+.hx-copy{right:16px;bottom:26px}
+.hx-scroll{display:none}
+.hx-phone{top:auto;bottom:16px;transform:none;width:min(300px,calc(66svh * .48));margin-left:calc(min(300px,calc(66svh * .48)) / -2)}
+.hx-caps{left:16px;right:16px;top:78px;transform:none;width:auto;text-align:center}
+.hx-cap{right:0}
+.hx-cap span{font-size:34px;display:inline}
+.hx-cap b{display:inline;font-size:19px;margin-left:8px}
+.hx-cap p{display:none}
+.hx-tiles a{min-width:0;flex:1 1 calc(50% - 6px);padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.hx{height:auto}.hx-stage{position:relative;height:100svh}.hx-phone,.hx-caps,.hx-end,.hx-scroll{display:none}}
 
 .hero .sf-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -768,49 +835,54 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
 
 <main id="main" tabindex="-1">
   <!-- Hero -->
-  <div class="hero-scene" data-scrub-scene id="hero-scene">
-  <div class="hero-sticky">
-  <canvas data-scrub data-src="/sf/home/hero/d/" data-count="124" data-src-m="/sf/home/hero/m/" data-count-m="124" data-from=".08" data-to=".9" data-fit="cover" aria-hidden="true"></canvas>
-  <div class="hero-shade"></div>
-  <section class="hero" id="hero-main">
-    <div class="sf-wrap">
-      <div>
-        <p class="sf-eyebrow rise"><i></i>13 years of team experience</p>
-        <h1 class="sf-h1 rise hero-h1" style="--i:1"><span class="tw-sr">We grow businesses with AI agents, DM automation, websites that sell and Reels that hook, as one system.</span><span aria-hidden="true">We grow businesses with <span class="tw-line"><span class="tw sf-grad-text" data-words='["AI agents", "DM automation", "websites that sell", "Reels that hook", "one system"]'>AI agents</span><span class="tw-caret"></span></span></span></h1>
-        <p class="sf-lead rise" style="--i:2">Sam Foundation builds the systems that bring you attention, leads and clients: AI agents that do the busy work, automations that answer every comment and DM, websites that convert, and content that people actually stop for.</p>
-        <div class="cta rise" style="--i:3">
-          <a class="sf-btn" href="#audit">Get a free audit <svg><use href="#i-arrow"/></svg></a>
-          <a class="sf-btn sf-btn--ghost" href="#resources">Free resources</a>
-        </div>
-        <p class="note rise" style="--i:4">Or just comment or DM <b>AUDIT</b> on any of our <a href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">posts</a>.</p>
+  <div class="hx" id="hx">
+  <div class="hx-stage">
+    <div class="hx-wall" aria-hidden="true">
+      <div class="hx-row"><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""></div>
+      <div class="hx-row"><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""></div>
+      <div class="hx-row"><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""></div>
+    </div>
+    <div class="hx-shade"></div>
+    <div class="hx-phone" aria-hidden="true">
+      <div class="scr hx-post">
+        <div class="hx-ph-top"><span class="hx-av sf">SF</span><div>Sam Foundation<small>Facebook post</small></div></div>
+        <img src="/sf/demos/shots/baeckerei.webp" alt="">
+        <p>Want to know what your page is missing? Comment <b>AUDIT</b> and we send you a free 60-second voice note.</p>
+        <div class="hx-cmt"><span class="hx-av">M</span><div><b>Mia</b>How fast can you build one?</div></div>
+        <div class="hx-cmt"><span class="hx-av">A</span><div><b>Alex</b><span class="hx-target">AUDIT</span></div></div>
       </div>
-
-      <div class="demo-wrap rise" style="--i:3">
-        <div class="chat demo" role="img" aria-label="Example of a free audit: someone comments AUDIT, sends their page, and gets a voice-note audit" data-loop>
-          <div class="chat-top"><span class="mark">SF</span><div>Sam Foundation<small>Facebook Messenger</small></div><span class="live-dot">Live</span></div>
-          <div class="bubbles">
-            <div class="item cmt" style="--t:300ms"><span class="av">A</span><div><b>Alex</b> commented on your post<p>AUDIT</p></div></div>
-            <div class="item bub sf" style="--t:1300ms">Thanks for asking for an audit! Send me your page link or @ and we'll take a look.</div>
-            <div class="item bub me" style="--t:2600ms">facebook.com/alexgarage</div>
-            <div class="item work" style="--t:3600ms">
-              <div class="st" style="--t:3600ms;--d:4500ms"><span class="ic"><i class="spin"></i><span class="ok"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#0d0908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>Reading your page</div>
-              <div class="st" style="--t:4600ms;--d:5500ms"><span class="ic"><i class="spin"></i><span class="ok"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#0d0908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>Checking bio, posts and offer</div>
-              <div class="st" style="--t:5600ms;--d:6700ms"><span class="ic"><i class="spin"></i><span class="ok"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" fill="none" stroke="#0d0908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>Recording your 60-second voice note</div>
-            </div>
-            <div class="item bub sf" style="--t:7000ms">Your audit is ready. Here's what to fix first:
-              <div class="voice"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></span><small>0:60</small></div>
-            </div>
-          </div>
-        </div>
-        <div class="toast item" style="--t:8000ms">
-          <span class="mark">SF</span>
-          <div><b>Here's your free audit</b><span>60-second voice note + the first fix</span></div>
-          <a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Get mine</a>
-        </div>
+      <div class="scr hx-dm">
+        <div class="hx-ph-top"><span class="hx-av sf">SF</span><div>Sam Foundation<small>Messenger, to Alex</small></div></div>
+        <div class="hx-b hx-in" data-at=".37">Thanks for asking for an audit! Send me your page link and we'll take a look.</div>
+        <div class="hx-b hx-out" data-at=".44">facebook.com/alexgarage</div>
+        <div class="hx-chk" data-at=".5"><div data-at=".52"><i></i>Reading your page</div><div data-at=".56"><i></i>Checking bio, posts and offer</div><div data-at=".6"><i></i>Recording your voice note</div></div>
+        <div class="hx-b hx-in" data-at=".64">Your audit is ready. Here's what to fix first:<div class="hx-voice"><span class="pl"></span><span class="hx-wave"></span><small>0:00</small></div></div>
       </div>
     </div>
-  </section>
-  <div class="hero-claim" aria-hidden="true"><p>Foundation first.</p><p class="sf-grad-text">Then floor by floor.</p><small>How we build your business</small></div>
+    <div class="hx-big" aria-hidden="true"><span>AUDIT</span></div>
+    <div class="hx-caps" aria-hidden="true">
+      <div class="hx-cap"><span>01</span><b>Someone comments AUDIT.</b><p>On any of our posts, or on yours once we set it up.</p></div>
+      <div class="hx-cap"><span>02</span><b>The bot answers in the DMs.</b><p>Within seconds, day and night. No copy-paste replies.</p></div>
+      <div class="hx-cap"><span>03</span><b>It reads the page.</b><p>Bio, posts, offer, the first impression a new visitor gets.</p></div>
+      <div class="hx-cap"><span>04</span><b>A 60-second voice note.</b><p>What to fix first. Free, no call needed.</p></div>
+    </div>
+    <div class="hx-copy">
+      <p class="hx-eye">Sam Foundation · Websites · Reels · DM bots</p>
+      <h1 class="hx-h1">Comment one word. <em>See what your page is missing.</em></h1>
+      <p class="hx-lead">Comment AUDIT on any of our posts. Our bot answers in your DMs, reads your page and sends you a 60-second voice note. Then we build the websites, Reels and DM bots that fix it.</p>
+      <div class="hx-cta"><a class="sf-btn" href="#audit">Get a free audit <svg><use href="#i-arrow"/></svg></a><a class="sf-btn sf-btn--ghost" href="#what">What we build</a></div>
+    </div>
+    <p class="hx-scroll" aria-hidden="true">SCROLL</p>
+    <div class="hx-end">
+      <small>That was the free audit</small>
+      <h2>Then we <b>build it.</b></h2>
+      <div class="hx-tiles">
+        <a href="#what">Websites<span>that turn visitors into calls</span></a>
+        <a href="#what">Reels<span>that stop the scroll</span></a>
+        <a href="#bot">DM bots<span>that answer every comment</span></a>
+        <a href="https://m.me/1322082717660422" target="_blank" rel="noopener">Get my audit<span>free, in Messenger</span></a>
+      </div>
+    </div>
   </div>
   </div>
 
@@ -1293,16 +1365,29 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
     <span>&copy; 2026 Sam Foundation</span>
   </div>
 </footer>
-<script src="/sf/demos/scrub.js" defer></script>
 <script src="/sf/proof/stats.js?v=2" defer></script>
-<script>(function(){var sc=document.getElementById("hero-scene");if(!sc||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var h=document.getElementById("hero-main"),cv=sc.querySelector("canvas"),cl=sc.querySelectorAll(".hero-claim p"),sm=sc.querySelector(".hero-claim small");
-function c(v){return Math.max(0,Math.min(1,v))}
-var st=sc.querySelector(".hero-sticky");function t(){if(getComputedStyle(st).position!=="sticky"){h.style.opacity="";h.style.transform="";cv.style.opacity="";cv.style.transform="";return}var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50){return}var p=c(-r.top/H);
-var o=1-c((p-.12)/.2);h.style.opacity=o;h.style.transform="translateY("+(-60*(1-o))+"px)";h.style.pointerEvents=o<.3?"none":"";
-cv.style.opacity=(.5+.5*c((p-.12)/.25)).toFixed(3);cv.style.transform="scale("+(1+.08*p).toFixed(3)+")";
-var a=c((p-.45)/.15),b=c((p-.6)/.15),e=1-c((p-.9)/.1);
-cl[0].style.opacity=a*e;cl[0].style.transform="translateY("+(30*(1-a))+"px)";cl[1].style.opacity=b*e;cl[1].style.transform="translateY("+(30*(1-b))+"px)";sm.style.opacity=b*e}
-addEventListener("scroll",function(){requestAnimationFrame(t)},{passive:true});addEventListener("resize",t);t()})();</script>
+<script>(function(){var sc=document.getElementById("hx");if(!sc)return;var rm=matchMedia("(prefers-reduced-motion:reduce)");if(rm.matches)return;
+var st=sc.querySelector(".hx-stage"),big=sc.querySelector(".hx-big span"),tg=sc.querySelector(".hx-target"),ph=sc.querySelector(".hx-phone"),post=sc.querySelector(".hx-post"),dm=sc.querySelector(".hx-dm"),cp=sc.querySelector(".hx-copy"),scr=sc.querySelector(".hx-scroll"),wall=sc.querySelector(".hx-wall"),rows=sc.querySelectorAll(".hx-row"),caps=sc.querySelectorAll(".hx-cap"),end=sc.querySelector(".hx-end"),at=sc.querySelectorAll("[data-at]"),wv=sc.querySelector(".hx-wave"),wt=sc.querySelector(".hx-voice small");
+var N=26,bars=[];for(var i=0;i<N;i++){var b=document.createElement("i");b.style.height=(5+Math.round(17*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+"px";wv.appendChild(b);bars.push(b)}
+function c(v){return v<0?0:v>1?1:v}function s(a,b,p){return c((p-a)/(b-a))}function e(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+var M={dx:0,dy:0,k:.1};
+function measure(){var a=big.style.transform,b=ph.style.transform;big.style.transform="none";ph.style.transform="";ph.style.visibility="hidden";var br=big.getBoundingClientRect(),tr=tg.getBoundingClientRect();M.k=tr.height/br.height;M.dx=(tr.left+tr.width/2)-(br.left+br.width/2);M.dy=(tr.top+tr.height/2)-(br.top+br.height/2);big.style.transform=a;ph.style.transform=b;tick()}
+var mob=matchMedia("(max-width:860px)");
+function tick(){var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50)return;var p=c(-r.top/H);
+rows.forEach(function(w,i){w.style.transform="translateX("+((i%2?-1:1)*(p*18)-(i%2?0:9))+"vw)"});
+wall.style.opacity=(.34-.24*s(.06,.25,p)+.2*s(.86,.97,p)).toFixed(3);
+var co=1-s(.03,.13,p);cp.style.opacity=co;cp.style.transform="translateY("+(-40*(1-co))+"px)";cp.style.visibility=co<.02?"hidden":"";scr.style.opacity=co;
+var pin=e(s(.05,.24,p)),pout=s(.84,.93,p);ph.style.visibility=pin>0&&pout<1?"visible":"hidden";
+var base=mob.matches?"":"translateY(-50%) ";ph.style.transform=base+"translateY("+((1-pin)*110)+"vh) scale("+(1-.08*pout)+")";ph.style.opacity=1-pout;
+var t=e(s(.09,.28,p));big.style.transform="translate("+(M.dx*t)+"px,"+(M.dy*t)+"px) scale("+(1+(M.k-1)*t)+")";big.style.opacity=t>.97?0:1;tg.style.opacity=t>.97?1:0;
+var x=s(.31,.35,p);post.style.opacity=1-x;dm.style.opacity=x;
+at.forEach(function(el){el.classList.toggle(el.tagName==="DIV"&&el.parentNode.classList.contains("hx-chk")?"ok":"on",p>=+el.dataset.at)});
+var v=s(.66,.83,p),f=Math.round(v*N);bars.forEach(function(b,i){b.classList.toggle("f",i<f)});var sec=Math.round(v*60);wt.textContent="0:"+(sec<10?"0":"")+sec;
+var k=p<.12?-1:p<.33?0:p<.47?1:p<.63?2:p<.85?3:-1;caps.forEach(function(el,i){el.classList.toggle("on",i===k)});
+var eo=s(.88,.96,p);end.style.opacity=eo;end.style.visibility=eo>.02?"visible":"hidden";end.style.transform="translateY("+(30*(1-eo))+"px)"}
+var q=0;function on(){if(!q){q=1;requestAnimationFrame(function(){q=0;tick()})}}
+addEventListener("scroll",on,{passive:true});addEventListener("resize",function(){measure()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);addEventListener("load",measure);measure()})();</script>
 <script>(function(){var a=document.getElementById("totop");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();var r=matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});var m=document.getElementById("main");if(m)m.focus({preventScroll:true})})})();</script>
 <div class="ck" id="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" tabindex="-1">
   <h2 id="ck-t">Your cookie choices</h2>
