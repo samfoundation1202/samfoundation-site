@@ -18,7 +18,8 @@
 
   function n(v, lang) { return Number(v).toLocaleString(lang === "de" ? "de-DE" : "en-US"); }
   function d(iso, lang) { var t = new Date(iso + "T12:00:00Z"); return t.toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); }
-  function both(en, de) { return '<span class="l-en">' + en + '</span><span class="l-de" lang="de">' + de + "</span>"; }
+  var only = null; // "en" on pages without the EN/DE switch (home)
+  function both(en, de) { if (only === "en") return en; if (only === "de") return de; return '<span class="l-en">' + en + '</span><span class="l-de" lang="de">' + de + "</span>"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function chart(daily, best) {
     var W = 560, H = 150, gap = 3, bw = (W - gap * (daily.length - 1)) / daily.length;
@@ -31,6 +32,7 @@
   }
   function render(el, s) {
     var show = (el.getAttribute("data-sf-stats") || "page").split(",");
+    only = el.getAttribute("data-only");
     var r0 = s.range[0], r1 = s.range[1], days = (s.daily || []).length, h = '<div class="sfs">';
     if (show.indexOf("page") > -1 && s.totals_28d) {
       h += '<p class="sfs-range">' + both("Facebook page “Sam Foundation” · " + d(r0, "en") + " – " + d(r1, "en") + " (" + days + " days)", "Facebook-Seite „Sam Foundation“ · " + d(r0, "de") + " – " + d(r1, "de") + " (" + days + " Tage)") + "</p>";

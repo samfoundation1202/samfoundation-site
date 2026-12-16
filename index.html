@@ -824,6 +824,10 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
       <div class="sf-reveal" style="--i:3"><b class="sf-grad-text"><span data-count="60">60</span>s</b><span>voice-note page audit</span></div>
     </div>
   </div></div>
+      <div class="live-nums sf-reveal" style="margin-top:40px">
+      <p class="sf-tag" style="margin-bottom:14px">Live from our own page, updated daily</p>
+      <div data-sf-stats="page,comments" data-only="en" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- Tools we build with (moving logo strip) -->
@@ -1290,6 +1294,7 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
   </div>
 </footer>
 <script src="/sf/demos/scrub.js" defer></script>
+<script src="/sf/proof/stats.js?v=2" defer></script>
 <script>(function(){var sc=document.getElementById("hero-scene");if(!sc||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var h=document.getElementById("hero-main"),cv=sc.querySelector("canvas"),cl=sc.querySelectorAll(".hero-claim p"),sm=sc.querySelector(".hero-claim small");
 function c(v){return Math.max(0,Math.min(1,v))}
 var st=sc.querySelector(".hero-sticky");function t(){if(getComputedStyle(st).position!=="sticky"){h.style.opacity="";h.style.transform="";cv.style.opacity="";cv.style.transform="";return}var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50){return}var p=c(-r.top/H);
