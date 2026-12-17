@@ -184,6 +184,45 @@ section[id]{scroll-margin-top:72px}
 .px-src{position:absolute;left:0;right:0;bottom:0;z-index:2;font-size:12px;color:rgba(255,255,255,.7);padding:22px clamp(16px,6vw,88px) 14px;background:linear-gradient(0deg,rgba(13,9,8,.95) 40%,rgba(13,9,8,0))}
 @media (max-width:860px){.px{height:320vh}.px-bars{height:48%;gap:3px}.px-day{display:none}.px-plat{grid-template-columns:repeat(2,minmax(0,1fr))}.px-num{height:clamp(110px,34vw,170px)}.px-v b{font-size:26vw}}
 @media (prefers-reduced-motion:reduce){.px{height:auto}.px-stage{position:relative;height:auto;min-height:100svh;padding-bottom:60px}.px-bars i{transform:none}.px-v{transition:none}}
+.pj{position:relative;height:460vh;background:var(--sf-bg,#0d0908)}
+.pj-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pj-hud{position:absolute;left:clamp(16px,6vw,88px);right:clamp(16px,6vw,88px);top:clamp(80px,11vh,110px);z-index:6;display:flex;align-items:center;gap:18px}
+.pj-hud h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sf-accent);font-weight:600;white-space:nowrap}
+.pj-hud .pj-bar{flex:1;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.pj-hud .pj-bar i{display:block;height:100%;width:100%;background:var(--sf-accent);transform:scaleX(0);transform-origin:0 50%}
+.pj-hud .pj-k{font-family:var(--sf-font-mono,monospace);font-size:13px;color:var(--sf-muted);white-space:nowrap}
+.pj-hud .pj-k b{color:#fff;font-size:18px}
+.pj-s{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(130px,17vh,170px) clamp(16px,6vw,88px) clamp(24px,5vh,56px);background:var(--sf-bg,#0d0908);will-change:clip-path}
+.pj-s:before{content:attr(data-n);position:absolute;right:-2vw;bottom:-6vw;font-family:'Anton',Impact,sans-serif;font-size:42vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.1);pointer-events:none}
+.pj-txt{position:relative;z-index:1;will-change:opacity,transform}
+.pj-txt h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,7.2vw,124px);line-height:.92;color:#f4efe7;letter-spacing:.005em}
+.pj-txt h3 em{font-style:normal;color:var(--sf-accent)}
+.pj-txt p{color:rgba(255,255,255,.75);margin-top:16px;max-width:480px;font-size:clamp(15px,1.15vw,17px);line-height:1.55}
+.pj-txt ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 22px;padding:0}
+.pj-txt li{font-size:12.5px;padding:5px 11px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.85)}
+.pj-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3ccf7a;margin-bottom:14px}
+.pj-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 4px rgba(60,207,122,.18)}
+.pj-frame{position:relative;z-index:1;justify-self:center;width:min(520px,100%);height:min(70svh,700px);border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#111;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column}
+.pj-top{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);background:#18181a;flex:none}
+.pj-top i{width:10px;height:10px;border-radius:50%;background:#3a3a3d}
+.pj-top span{margin-left:10px;flex:1;font-size:11.5px;color:#9b968f;background:#0f0f10;border-radius:7px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-view{flex:1;overflow:hidden;position:relative}
+.pj-view img{width:100%;height:auto;display:block;will-change:transform}
+.pj-after{padding-top:clamp(40px,6vw,72px)}
+.pj-after .head{margin-bottom:22px}
+@media (max-width:860px){
+.pj{height:440vh}
+.pj-hud{top:78px;gap:10px}.pj-hud .pj-bar{display:none}.pj-hud h2{font-size:10.5px;letter-spacing:.14em;flex:1;overflow:hidden;text-overflow:ellipsis}
+.pj-s{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:16px;padding:120px 16px 16px}
+.pj-txt h3{font-size:12.5vw}
+.pj-txt p{display:none}
+.pj-txt ul{margin:12px 0 0}
+.pj-txt .sf-btn{display:none}
+.pj-live{margin-bottom:8px}
+.pj-frame{height:100%;width:100%;max-width:440px;min-height:0}
+.pj-s:before{font-size:70vw;bottom:-10vw}
+}
+@media (prefers-reduced-motion:reduce){.pj{height:auto}.pj-stage{position:relative;height:auto}.pj-s{position:relative;min-height:100svh}.pj-hud{position:relative;top:auto;padding-top:90px}}
 
 .hero .sf-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -944,67 +983,31 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
     </div>
   </section>
 
-  <!-- Projects: real work, live now -->
-  <section class="sf-section" id="projects">
+  <!-- Projects: one real project per screen, its live site scrolls inside the frame (screenshots of the live pages) -->
+  <section class="pj" id="projects" aria-label="Our work">
+  <div class="pj-stage">
+    <div class="pj-hud"><h2>Real projects. Live right now.</h2><span class="pj-bar" aria-hidden="true"><i></i></span><span class="pj-k" aria-hidden="true"><b>01</b> / 04</span></div>
+    <article class="pj-s" data-n="01">
+      <div class="pj-txt"><span class="pj-live">Live</span><h3>Coaching <em>brand site</em></h3><p>A full personal-brand website for a coach in Germany: programs, courses, booking for 1:1 sessions, a shop and a client area.</p><ul><li>26 pages</li><li>WooCommerce</li><li>Booking</li><li>Client area</li><li>DE / EN</li></ul><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="pj-frame" aria-hidden="true"><div class="pj-top"><i></i><i></i><i></i><span>portfolio.samfoundation.tech/lady-nicole</span></div><div class="pj-view"><img src="/sf/work/coaching.jpg" alt="" loading="lazy" width="560" height="1400"></div></div>
+    </article>
+    <article class="pj-s" data-n="02">
+      <div class="pj-txt"><span class="pj-live">Live</span><h3>Online <em>shop</em></h3><p>A custom WooCommerce shop for programs, courses, books and events, with cart, checkout, client area and the full German legal page set.</p><ul><li>96 pages</li><li>Custom theme</li><li>Cart + checkout</li><li>DE / EN</li></ul><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-shop/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="pj-frame" aria-hidden="true"><div class="pj-top"><i></i><i></i><i></i><span>portfolio.samfoundation.tech/lady-nicole-shop</span></div><div class="pj-view"><img src="/sf/work/shop.jpg" alt="" loading="lazy" width="560" height="1400"></div></div>
+    </article>
+    <article class="pj-s" data-n="03">
+      <div class="pj-txt"><span class="pj-live">Live</span><h3>Event <em>landing page</em></h3><p>A one-page event funnel: agenda, speakers, online registration with booking, and cookie consent. Running on our own server.</p><ul><li>Event funnel</li><li>Online registration</li><li>Cookie consent</li></ul><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-foundation/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="pj-frame" aria-hidden="true"><div class="pj-top"><i></i><i></i><i></i><span>portfolio.samfoundation.tech/lady-nicole-foundation</span></div><div class="pj-view"><img src="/sf/work/event.jpg" alt="" loading="lazy" width="560" height="1400"></div></div>
+    </article>
+    <article class="pj-s" data-n="04">
+      <div class="pj-txt"><span class="pj-live">Live</span><h3>Local page, <em>built in 1 day</em></h3><p>A German page for businesses in Stade and Buxtehude, with a live demo of our comment-to-message automation.</p><ul><li>Built in 1 day</li><li>Live demo</li><li>German</li></ul><a class="sf-btn sf-btn--ghost" href="/stade/">Open the page <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="pj-frame" aria-hidden="true"><div class="pj-top"><i></i><i></i><i></i><span>samfoundation.tech/stade</span></div><div class="pj-view"><img src="/sf/work/local.jpg" alt="" loading="lazy" width="560" height="1400"></div></div>
+    </article>
+  </div>
+  </section>
+  <section class="sf-section pj-after" aria-label="Ongoing work">
     <div class="sf-wrap">
-      <div class="head">
-        <span class="sf-tag sf-reveal">Our work</span>
-        <h2 class="sf-h2 sf-reveal" style="--i:1">Real projects. Live right now.</h2>
-        <p class="sf-lead sf-reveal" style="--i:2">Client websites we built, sites we host and care for every week, and our own AI systems that run every day. Open any of them and look for yourself.</p>
-      </div>
-      <div class="now sf-reveal" style="--i:3" data-loop>
-        <span class="now-dot" aria-hidden="true"></span>
-        <span class="now-label">Working on now</span>
-        <div class="now-roll" aria-label="What we are working on now">
-          <ul>
-            <li>Weekly reels for a medical practice</li>
-            <li>Hosting and care for 2 client websites</li>
-            <li>DM bot answering comments on Facebook</li>
-            <li>Daily AI reels for our own page</li>
-            <li>A new online shop, from ready design to live</li>
-            <li aria-hidden="true">Weekly reels for a medical practice</li>
-          </ul>
-        </div>
-        <span class="now-date">Updated 21 Nov 2026</span>
-      </div>
-      <ul class="tally sf-reveal" style="--i:4">
-        <li><b data-count="3">3</b>client websites</li>
-        <li><b data-count="2">2</b>hosted sites under care</li>
-        <li><b data-count="1">1</b>local landing page</li>
-        <li><b data-count="2">2</b>own AI systems running daily</li>
-      </ul>
-      <div class="sx-scene" data-sx="cases"><div class="sx-stage"><div class="sx-hud" aria-hidden="true"><span>PROJECT <b>01</b>/ 04</span><span class="sx-bar"><i></i></span><span>Scroll</span></div><div class="sx-clip" style="overflow:hidden">
-      <div class="cases" data-loop>
-        <article class="sf-card sf-card--hover case sf-reveal">
-          <div class="shot"><img src="/sf/work/coaching.jpg" alt="Scrolling view of the coaching brand website" loading="lazy" width="560" height="1400"></div>
-          <div class="case-top"><h3 class="sf-h3">Coaching brand site</h3><span class="status">Live</span></div>
-          <p>A full personal-brand website for a coach in Germany: programs, courses, booking for 1:1 sessions, a shop and a client area.</p>
-          <ul class="chips"><li>26 pages</li><li>WooCommerce</li><li>Booking</li><li>Client area</li><li>DE / EN</li></ul>
-          <a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="sf-card sf-card--hover case sf-reveal" style="--i:1">
-          <div class="shot"><img src="/sf/work/shop.jpg" alt="Scrolling view of the online shop" loading="lazy" width="560" height="1400"></div>
-          <div class="case-top"><h3 class="sf-h3">Online shop</h3><span class="status">Live</span></div>
-          <p>A custom WooCommerce shop for programs, courses, books and events, with cart, checkout, client area and the full German legal page set.</p>
-          <ul class="chips"><li>96 pages</li><li>Custom theme</li><li>Cart + checkout</li><li>DE / EN</li></ul>
-          <a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-shop/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="sf-card sf-card--hover case sf-reveal">
-          <div class="shot"><img src="/sf/work/event.jpg" alt="Scrolling view of the event landing page" loading="lazy" width="560" height="1400"></div>
-          <div class="case-top"><h3 class="sf-h3">Event landing page</h3><span class="status">Live</span></div>
-          <p>A one-page event funnel: agenda, speakers, online registration with booking, and cookie consent. Running on our own server.</p>
-          <ul class="chips"><li>Event funnel</li><li>Online registration</li><li>Cookie consent</li></ul>
-          <a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-foundation/" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="sf-card sf-card--hover case sf-reveal" style="--i:1">
-          <div class="shot"><img src="/sf/work/local.jpg" alt="Scrolling view of the Stade landing page" loading="lazy" width="560" height="1400"></div>
-          <div class="case-top"><h3 class="sf-h3">Local landing page</h3><span class="status">Live</span></div>
-          <p>A German page for businesses in Stade and Buxtehude, with a live demo of our comment-to-message automation. Built and live in one day.</p>
-          <ul class="chips"><li>Built in 1 day</li><li>Live demo</li><li>German</li></ul>
-          <a class="sf-btn sf-btn--ghost" href="/stade/">Open the page <svg><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
-      </div></div></div>
+      <div class="head"><span class="sf-tag sf-reveal">And every week</span></div>
       <div class="ongoing" data-loop>
         <article class="sf-card ongo sf-reveal">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span>
@@ -1398,6 +1401,16 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
     <span>&copy; 2026 Sam Foundation</span>
   </div>
 </footer>
+<script>(function(){var sc=document.querySelector(".pj");if(!sc||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var S=[].slice.call(sc.querySelectorAll(".pj-s")),N=S.length,bar=sc.querySelector(".pj-bar i"),k=sc.querySelector(".pj-k b");
+function c(v){return v<0?0:v>1?1:v}function e(t){return 1-Math.pow(1-t,3)}
+S.forEach(function(s,i){s.style.zIndex=i+1;s.querySelector("img").loading="eager"});
+function tick(){var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50)return;var p=c(-r.top/H),x=p*N;
+S.forEach(function(s,i){var en=i===0?1:e(c((x-i+.08)/.22));s.style.clipPath=en>=1?"none":"inset("+((1-en)*100).toFixed(2)+"% 0 0 0)";s.style.visibility=en<=0?"hidden":"";
+var t=s.querySelector(".pj-txt");t.style.opacity=i===0?1:c((x-i+.02)/.18);t.style.transform="translateY("+(i===0?0:(1-c((x-i+.02)/.18))*40)+"px)";
+var v=s.querySelector(".pj-view"),im=v.firstElementChild,d=Math.max(0,im.offsetHeight-v.clientHeight);im.style.transform="translateY("+(-d*.82*c((x-i-.05)/.85)).toFixed(1)+"px)"});
+bar.style.transform="scaleX("+p.toFixed(3)+")";k.textContent="0"+Math.min(N,Math.floor(x+.1)+1)}
+var q=0;addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(function(){q=0;tick()})}},{passive:true});addEventListener("resize",tick);addEventListener("load",tick);tick()})();</script>
 <script>(function(){var sc=document.getElementById("px");if(!sc)return;
 var st=sc.querySelector(".px-stage"),barsEl=sc.querySelector(".px-bars"),tip=sc.querySelector(".px-tip"),vs=sc.querySelectorAll(".px-v"),day=sc.querySelector(".px-day"),plat=sc.querySelector(".px-plat"),src=sc.querySelector(".px-src");
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
