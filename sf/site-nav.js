@@ -31,6 +31,15 @@
       { href: "/#audit", en: "Free page audit", de: "Gratis Seiten-Check", sub_en: "60-second voice note", sub_de: "60-Sekunden-Sprachnachricht" },
       { href: "/Hooks/", en: "51 Viral Hooks", de: "51 Viral Hooks" },
       { href: "/guides/comment-to-dm/", en: "Comment-to-DM guide", de: "Kommentar-zu-DM-Guide" },
+      { href: "/club/", en: "Sam Foundation Club", de: "Sam Foundation Club", sub_en: "Weekly hooks, scripts, AI templates", sub_de: "Wöchentlich Hooks, Skripte, KI-Vorlagen" },
+      { head_en: "AI guides & tools", head_de: "KI-Guides & Tools" },
+      { href: "/FDE/", en: "FDE Opportunity Vault", de: "FDE Opportunity Vault", sub_en: "90-day AI agent plan", sub_de: "90-Tage-Plan für KI-Agenten" },
+      { href: "/FOUR/", en: "Level 4 AI Roadmap", de: "Level 4 AI Roadmap" },
+      { href: "/Claude-eyes/", en: "Claude Eyes for Instagram", de: "Claude Eyes für Instagram" },
+      { href: "/youtube-agent/", en: "YouTube Agent for Claude", de: "YouTube-Agent für Claude" },
+      { href: "/mcp-guide/", en: "MCP integration guide", de: "MCP-Integrations-Guide" },
+      { head_en: "Trading", head_de: "Trading" },
+      { href: "/trade/", en: "Trade with Sam", de: "Trade with Sam", sub_en: "First Candle Rule, free guide", sub_de: "First Candle Rule, gratis Guide" },
       { href: "/#resources", en: "All free resources", de: "Alle Gratis-Ressourcen" }
     ]},
     { en: "About", de: "Über uns", items: [
