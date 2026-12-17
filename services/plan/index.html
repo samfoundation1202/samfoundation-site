@@ -78,9 +78,6 @@ h1 em{font-style:normal;color:var(--acc)}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 2px}
 .price .now{font-size:clamp(48px,7vw,68px);font-weight:900;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
 .price .now span{color:var(--acc);font-size:.55em;margin-right:2px;vertical-align:.45em}
-.price s{color:var(--mut);font-size:20px;font-weight:600}
-.save{display:inline-block;font-size:12.5px;font-weight:800;color:#111;background:var(--acc);padding:2px 10px;border-radius:99px}
-.save[hidden]{display:none}
 .per{color:var(--mut);font-size:14px}
 .gift{display:flex;align-items:center;gap:12px;margin:18px 0;padding:14px;border-radius:14px;border:1px dashed rgba(254,199,2,.45);background:rgba(254,199,2,.06)}
 .gift svg{width:28px;height:28px;color:var(--acc);flex:none}
@@ -106,7 +103,6 @@ section.plans .lead{text-align:center;margin-bottom:24px}
 .plan h3{font-size:17px;font-weight:800}
 .plan .spec{color:var(--mut);font-size:13.5px}
 .plan .pp{margin-top:auto;padding-top:10px;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
-.plan .pp s{font-size:15px;color:var(--mut);font-weight:600;margin-right:8px}
 .plan .g{font-size:12.5px;color:var(--acc)}
 .plan .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:#111;background:var(--acc);padding:2px 9px;border-radius:99px}
 .plan.custom{border-style:dashed;justify-content:center}
@@ -154,6 +150,7 @@ footer a{color:var(--mut)}
     <div class="step">
       <h2><b>1</b>Platforms</h2>
       <p class="hint">At least one. Only the number of platforms changes the price.</p>
+      <p class="hint" id="xp" style="margin-top:-8px"></p>
       <div class="chips" id="plats" role="group" aria-label="Platforms"></div>
     </div>
     <div class="step">
@@ -173,7 +170,8 @@ footer a{color:var(--mut)}
 
   <aside class="card res" id="res" aria-live="polite">
     <p class="lbl">Monthly price</p>
-    <div class="price"><div class="now" id="now"><span>$</span><b>0</b></div><s id="list" hidden></s><span class="save" id="save" hidden></span></div>
+    <div class="price"><div class="now" id="now"><span>€</span><b>0</b></div></div>
+    <p class="per">per month · no VAT (small business, §19 UStG)</p>
     <p class="per" id="per"></p>
     <div class="gift"><svg><use href="#i-gift"/></svg><div>Gift: <b id="gift"></b> in project brain tokens<br><small style="color:var(--mut)">for your project's AI tools</small></div></div>
     <ul class="inc" id="inc"></ul>
@@ -194,7 +192,7 @@ footer a{color:var(--mut)}
 <footer class="wrap"><p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy-policy/">Privacy</a></p></footer>
 
 <script>
-/* ===== CONFIG: Sam, change prices here (dollars per month) ===== */
+/* ===== CONFIG: Sam, change prices here (euro per month, no VAT: §19 UStG) ===== */
 var CONFIG = {
   contact: "https://m.me/1322082717660422",
   platforms: [
@@ -202,17 +200,18 @@ var CONFIG = {
     { id: "yt", name: "YouTube Shorts" }, { id: "tg", name: "Telegram" }, { id: "th", name: "Threads" }
   ],
   videoSteps: [8, 12, 16, 20, 30],          // slider positions; 30 = "every day"
-  video: { 8: 89, 12: 119, 16: 149, 20: 189, 30: 298 },
+  video: { 8: 79, 12: 119, 16: 149, 20: 189, 30: 298 },
   storySteps: [8, 16],
-  story: { 0: 0, 8: 100, 16: 180 },
-  extraPlatform: 0.63,                      // each extra platform: +63% of the one-platform price
-  gift: { noStory: 5, story: 10, video30: 20 }, // brain-project token gift in $, times the number of platforms
-  plans: [ // platforms, videos, stories, price, list price (null = no strike-through), gift
-    { n: 1, p: 1, v: 16, s: 0,  price: 149, list: null, gift: 5 },
-    { n: 2, p: 1, v: 16, s: 8,  price: 249, list: null, gift: 10 },
-    { n: 3, p: 2, v: 16, s: 8,  price: 298, list: null, gift: 20 },
-    { n: 4, p: 1, v: 30, s: 8,  price: 398, list: 498,  gift: 20 },
-    { n: 5, p: 2, v: 30, s: 8,  price: 648, list: 796,  gift: 40, tag: "Most growth" }
+  story: { 0: 0, 8: 100, 16: 180 },          // counted once, not per platform
+  extraPlatform: 0.33,                      // each extra platform: +33% of the VIDEO price
+  giftShare: 0.05,                          // brain-project token gift: 5% of the monthly price, rounded down to 5 €, at least 5 €
+  // ready plans: the price always comes from the formula above (no fixed or strike-through prices)
+  plans: [
+    { n: 1, p: 1, v: 16, s: 0 },
+    { n: 2, p: 1, v: 16, s: 8 },
+    { n: 3, p: 2, v: 16, s: 8 },
+    { n: 4, p: 1, v: 30, s: 8 },
+    { n: 5, p: 2, v: 30, s: 8, tag: "Most growth" }
   ]
 };
 /* ================================================================ */
@@ -226,17 +225,15 @@ var CONFIG = {
     var b = Math.floor(x / 10) * 10, c = [b - 2, b - 1, b + 8, b + 9];
     return c.reduce(function (a, y) { return Math.abs(y - x) < Math.abs(a - x) ? y : a; });
   }
+  function price(p, v, s) { return nice(C.video[v] + C.story[s] + C.video[v] * C.extraPlatform * (p - 1)); }
+  function gift(pr) { return Math.max(5, Math.floor(pr * C.giftShare / 5) * 5); }
+  function extra(v) { return Math.round(C.video[v] * C.extraPlatform); }
   function calc() {
-    var p = st.plats.length, v = C.videoSteps[st.v], s = st.story ? st.s : 0;
-    var p1 = C.video[v] + C.story[s];
-    var price = p === 1 ? p1 : nice(p1 * (1 + C.extraPlatform * (p - 1)));
-    var list = p1 * p;
-    var g = (v === 30 ? C.gift.video30 : s ? C.gift.story : C.gift.noStory) * p;
-    var plan = null;
+    var p = st.plats.length, v = C.videoSteps[st.v], s = st.story ? st.s : 0, pr = price(p, v, s), plan = null;
     C.plans.forEach(function (x) { if (x.p === p && x.v === v && x.s === s) plan = x; });
-    if (plan) { price = plan.price; list = plan.list || price; g = plan.gift; }
-    return { p: p, v: v, s: s, price: price, list: list > price ? list : 0, gift: g, plan: plan };
+    return { p: p, v: v, s: s, price: pr, gift: gift(pr), plan: plan };
   }
+
 
   // build controls
   $("plats").innerHTML = C.platforms.map(function (x) {
@@ -252,8 +249,8 @@ var CONFIG = {
     return '<button type="button" class="plan" data-i="' + i + '">' + (x.tag ? '<span class="tag">' + x.tag + "</span>" : "") +
       '<span class="n">Plan ' + fa(x.n) + "</span><h3>" + fa(x.p) + (x.p > 1 ? " platforms, " : " platform, ") + fa(x.v) + " videos</h3>" +
       '<span class="spec">' + (x.s ? fa(x.s) + " targeted stories" : "No stories") + "</span>" +
-      '<span class="pp">' + (x.list ? "<s>$" + fa(x.list) + "</s>" : "") + "$" + fa(x.price) + "</span>" +
-      '<span class="g">+ $' + fa(x.gift) + " token gift</span></button>";
+      '<span class="pp">€' + fa(price(x.p, x.v, x.s)) + "</span>" +
+      '<span class="g">+ €' + fa(gift(price(x.p, x.v, x.s))) + " token gift</span></button>";
   }).join("") + '<div class="plan custom"><span class="n">Custom</span><h3>Need something else?</h3><span class="spec">Long videos, more output or a full content team.</span><a href="' + C.contact + '" target="_blank" rel="noopener">Talk to us</a></div>';
 
   var shown = 0, raf = 0, lastInc = "";
@@ -276,10 +273,9 @@ var CONFIG = {
     $("st").setAttribute("aria-checked", st.story); $("stn").hidden = !st.story;
     [].forEach.call($("stn").children, function (b) { b.setAttribute("aria-pressed", +b.dataset.s === st.s); });
     tween(r.price);
-    $("list").hidden = !r.list; $("list").textContent = r.list ? "$" + fa(r.list) : "";
-    $("save").hidden = !r.list; $("save").textContent = r.list ? fa(Math.round((1 - r.price / r.list) * 100)) + "% off" : "";
-    $("per").textContent = "per month, " + sum(r) + (r.plan ? ", plan " + r.plan.n : "");
-    $("gift").textContent = "$" + fa(r.gift);
+    $("xp").textContent = "Each extra platform: +33% of the video price (e.g. +€" + fa(extra(r.v)) + " with " + r.v + " videos)";
+    $("per").textContent = sum(r) + (r.plan ? ", plan " + r.plan.n : "");
+    $("gift").textContent = "€" + fa(r.gift);
     var names = st.plats.map(function (id) { return C.platforms.filter(function (x) { return x.id === id; })[0].name; });
     var inc = [
       fa(r.v) + " videos a month for " + names.join(", "),
@@ -287,14 +283,14 @@ var CONFIG = {
       "Every video: a comment warm-up task for the page",
     ];
     if (r.s) { inc.push(fa(r.s) + " targeted stories a month"); inc.push("Story scripts and filming setup by our system"); }
-    inc.push("Gift: $" + fa(r.gift) + " in project brain tokens");
+    inc.push("Gift: €" + fa(r.gift) + " in project brain tokens");
     var html = inc.map(function (t) { return "<li" + (lastInc && lastInc.indexOf(t) < 0 ? ' class="new"' : "") + ">" + t + "</li>"; }).join("");
     lastInc = inc.join("|"); $("inc").innerHTML = html;
     [].forEach.call($("plans").querySelectorAll(".plan[data-i]"), function (b) { b.classList.toggle("on", r.plan && +b.dataset.i === C.plans.indexOf(r.plan)); });
-    var msg = "Hi! I want this plan: " + names.join(", ") + ", " + r.v + " videos" + (r.s ? ", " + r.s + " stories" : "") + ", $" + r.price + " per month";
+    var msg = "Hi! I want this plan: " + names.join(", ") + ", " + r.v + " videos" + (r.s ? ", " + r.s + " stories" : "") + ", €" + r.price + " per month";
     var href = C.contact + "?text=" + encodeURIComponent(msg);
     $("cta").href = href; $("bcta").href = href;
-    $("bp").innerHTML = "$" + fa(r.price) + "<span> / month</span>";
+    $("bp").innerHTML = "€" + fa(r.price) + "<span> / month</span>";
     $("bs").textContent = sum(r);
   }
 
