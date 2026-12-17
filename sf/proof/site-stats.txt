@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "page": "Sam Foundation (Facebook)",
  "range": [
-  "2026-11-17",
-  "2026-12-14"
+  "2026-11-18",
+  "2026-12-15"
  ],
  "source": "Meta Business Suite insights of our own page + our own comment tracking (real numbers, nothing estimated)",
  "totals_28d": {
-  "follows": 10127,
-  "visits": 37976
+  "follows": 10135,
+  "visits": 38463
  },
  "totals_7d": {
-  "follows": 1893,
-  "visits": 8356
+  "follows": 1766,
+  "visits": 7908
  },
  "best_day": {
   "date": "2026-12-06",
@@ -20,11 +20,6 @@
   "visits": 3207
  },
  "daily": [
-  {
-   "date": "2026-11-17",
-   "follows": 158,
-   "visits": 430
-  },
   {
    "date": "2026-11-18",
    "follows": 137,
@@ -159,42 +154,47 @@
    "date": "2026-12-14",
    "follows": 197,
    "visits": 1005
+  },
+  {
+   "date": "2026-12-15",
+   "follows": 166,
+   "visits": 917
   }
  ],
  "comments_7d": {
-  "stats_date": "2026-12-15",
+  "stats_date": "2026-12-16",
   "by_platform": {
    "facebook": {
-    "comments": 28,
-    "likes": 3,
+    "comments": 19,
+    "likes": 5,
     "replies": 0,
-    "best_comment_likes": 2
+    "best_comment_likes": 4
    },
    "instagram": {
-    "comments": 28,
-    "likes": 76,
+    "comments": 25,
+    "likes": 36,
     "replies": 3,
-    "best_comment_likes": 43
+    "best_comment_likes": 14
    },
    "tiktok": {
-    "comments": 35,
-    "likes": 198,
+    "comments": 37,
+    "likes": 212,
     "replies": 2,
-    "best_comment_likes": 189
+    "best_comment_likes": 198
    },
    "youtube": {
-    "comments": 23,
+    "comments": 20,
     "likes": 6,
     "replies": 0,
     "best_comment_likes": 2
    }
   },
-  "likes_total": 283,
-  "comments_total": 114
+  "likes_total": 259,
+  "comments_total": 101
  },
  "new_followers_last_read": {
-  "date": "2026-12-15",
-  "count": 182
+  "date": "2026-12-16",
+  "count": 148
  },
  "privacy": "aggregates only; never show names or profile links of followers or commenters"
 }
