@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Eyes for Instagram</title>
+<meta name="description" content="Install the free Instagram Agent skills so Claude finds what's working in your niche and writes your Reels, plus an optional step to let Claude watch a reel frame by frame. Guide by Sam Foundation.">
+<meta property="og:title" content="Claude Eyes for Instagram">
+<meta property="og:description" content="13 free Claude skills, 1 install. Find what works, write it in your voice, and optionally let Claude watch the reel.">
+<style>
+:root{
+  --bg1:#0d0908; --bg2:#22130d;
+  --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --text:#eef1ff; --muted:#aab2d5;
+  --accent:#FEC702; --accent2:#E8896A; --warn:#D62976; --sam:#FEC702; --claude:#D97757; --ig-orange:#FA7E1E; --ig-pink:#D62976; --brand-grad:linear-gradient(135deg,#FEC702 0%,#FA7E1E 48%,#D62976 100%);
+  --code:#0a0605;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); line-height:1.55;
+  font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 650px at 85% -10%,rgba(214,41,118,.20),transparent),
+    radial-gradient(900px 600px at -10% 30%,rgba(254,199,2,.10),transparent),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg1));
+  background-attachment:fixed;
+  min-height:100vh;
+}
+a{color:var(--accent)}
+.topbar{
+  position:fixed; inset:0 0 auto 0; height:4px; z-index:50; background:rgba(255,255,255,.08);
+}
+.topbar i{display:block; height:100%; width:0; background:var(--brand-grad); transition:width .6s ease}
+.wrap{max-width:980px; margin:0 auto; padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:92vh; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center;
+  padding:56px 0 24px;
+}
+.eyebrow{
+  display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px;
+  font-size:13px; color:var(--muted); background:var(--card); margin-bottom:18px;
+}
+h1{font-size:clamp(34px,6vw,58px); line-height:1.05; margin:0 0 16px; letter-spacing:-.02em}
+h1 em{font-style:normal; background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{font-size:clamp(16px,2.2vw,19px); color:var(--muted); max-width:34em; margin:0 0 24px}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px}
+.btn{
+  appearance:none; border:0; cursor:pointer; font:inherit; font-weight:650;
+  padding:13px 20px; border-radius:14px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+}
+.btn.primary{background:var(--brand-grad); color:#1a0f00; box-shadow:0 8px 30px rgba(250,126,30,.32)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--card); color:var(--text); border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-size:13px; padding:6px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--muted)}
+
+.hero-stage{position:relative; display:flex; flex-direction:column; align-items:center; gap:14px}
+.hero-stage .pip{width:min(300px,70vw)}
+.bubble{
+  position:relative; max-width:300px; min-height:3.2em; padding:12px 16px; border-radius:18px;
+  background:#f4f7ff; color:#14183a; font-weight:600; font-size:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.bubble::after{
+  content:""; position:absolute; left:50%; bottom:-9px; width:18px; height:18px; background:#f4f7ff;
+  transform:translateX(-50%) rotate(45deg); border-radius:3px;
+}
+.hero-stage .bubble{order:-1; margin-bottom:6px}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative; padding:20px 0 40px 128px}
+.timeline::before{
+  content:""; position:absolute; left:96px; top:0; bottom:0; width:3px; border-radius:3px;
+  background:linear-gradient(180deg,rgba(254,199,2,0),rgba(254,199,2,.6) 8%,rgba(214,41,118,.55) 92%,rgba(214,41,118,0));
+}
+.pip-wrap{
+  position:absolute; left:0; top:0; width:86px; z-index:5; pointer-events:none;
+  transition:transform 1.1s cubic-bezier(.55,0,.2,1);
+}
+.pip-wrap .pip{width:100%; display:block}
+.pip-wrap.moving .pip{animation:hop 1.1s ease-in-out}
+@keyframes hop{
+  0%{transform:translateY(0) scale(1,1)}
+  12%{transform:translateY(4px) scale(1.12,.88)}
+  40%{transform:translateY(-26px) scale(.92,1.1)}
+  70%{transform:translateY(-8px) scale(1,1)}
+  88%{transform:translateY(3px) scale(1.1,.9)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+
+.step{
+  position:relative; margin:0 0 26px; padding:24px 26px;
+  background:var(--card); border:1px solid var(--line); border-radius:22px;
+  opacity:.5; transform:scale(.985); transition:opacity .5s, transform .5s, border-color .5s, box-shadow .5s;
+  scroll-margin-top:90px;
+}
+.step::before{
+  content:""; position:absolute; left:-39px; top:34px; width:15px; height:15px; border-radius:50%;
+  background:var(--bg1); border:3px solid var(--line); transition:all .5s;
+}
+.step.active{opacity:1; transform:none; border-color:rgba(254,199,2,.6); box-shadow:0 0 0 4px rgba(254,199,2,.08),0 20px 60px rgba(0,0,0,.35)}
+.step.active::before{border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 6px rgba(254,199,2,.22)}
+.step.done::before{background:var(--claude); border-color:var(--claude)}
+.step h2{margin:0 0 6px; font-size:clamp(20px,3vw,25px); letter-spacing:-.01em; display:flex; align-items:center; gap:12px}
+.num{
+  flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+  font-size:15px; font-weight:800; color:#1a0f00; background:var(--brand-grad);
+}
+.say{
+  min-height:1.6em; margin:0 0 14px; color:var(--accent2); font-weight:600; font-size:15.5px;
+}
+.say::before{content:"Sammy: "; opacity:.6; font-weight:500}
+.step p{margin:0 0 12px; color:#d5daf5}
+.step p.muted,.muted{color:var(--muted); font-size:14.5px}
+.step ul{margin:0 0 12px; padding-left:20px; color:#d5daf5}
+.step li{margin:4px 0}
+kbd{
+  font-family:inherit; font-size:13px; padding:2px 7px; border-radius:7px; background:rgba(255,255,255,.1);
+  border:1px solid var(--line); border-bottom-width:2px;
+}
+
+/* flow */
+.flow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 6px}
+.node{padding:10px 14px; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid var(--line); font-size:14px; font-weight:600}
+.node small{display:block; font-weight:400; color:var(--muted); font-size:12px}
+.arrow{color:var(--accent); font-weight:800; animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* code */
+.code{position:relative; margin:12px 0}
+.code pre{
+  margin:0; padding:16px 84px 16px 16px; background:var(--code); border:1px solid var(--line); border-radius:14px;
+  overflow-x:auto; font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#ffe9a8; white-space:pre-wrap; word-break:break-word;
+}
+.copy{
+  position:absolute; top:10px; right:10px; font:inherit; font-size:12.5px; font-weight:650; cursor:pointer;
+  padding:6px 11px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.1); color:var(--text);
+}
+.copy:hover{background:rgba(255,255,255,.2)}
+.copy.ok{background:var(--accent); color:#1a0f00; border-color:transparent}
+
+.tabs{display:flex; gap:6px; margin:14px 0 4px}
+.tab{
+  font:inherit; font-size:14px; font-weight:650; cursor:pointer; padding:8px 14px; border-radius:11px;
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+}
+.tab[aria-selected="true"]{background:rgba(254,199,2,.16); color:var(--text); border-color:rgba(254,199,2,.55)}
+.panel[hidden]{display:none}
+details{margin:8px 0}
+summary{cursor:pointer; color:var(--accent); font-size:14.5px}
+
+.note{
+  margin:14px 0 0; padding:12px 14px; border-radius:14px; font-size:14.5px;
+  background:rgba(254,199,2,.08); border:1px solid rgba(254,199,2,.32); color:#fbe9a6;
+}
+.note.warn{background:rgba(214,41,118,.10); border-color:rgba(214,41,118,.45); color:#ffd0e3}
+.note b{color:#fff}
+
+footer{padding:10px 0 60px; color:var(--muted); font-size:13.5px; text-align:center}
+footer p{max-width:46em; margin:8px auto}
+
+/* ---------- Sammy ---------- */
+.pip{overflow:visible}
+.pip .bob{animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pip .shadow{animation:shadow 3.2s ease-in-out infinite; transform-origin:100px 206px}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
+.pip .eyes{transform-origin:100px 115px; animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.pip .bulb{animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+.pip .arm-l{transform-origin:48px 118px; animation:sway-l 3.2s ease-in-out infinite}
+.pip .arm-r{transform-origin:152px 118px; animation:sway-r 3.2s ease-in-out infinite}
+@keyframes sway-l{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes sway-r{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+.pip .mag,.pip .reel,.pip .sparks,.pip .codetag{opacity:0; transition:opacity .35s}
+
+/* poses */
+.pip[data-pose="wave"] .arm-r{animation:wave .65s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-82deg)}}
+
+.pip[data-pose="type"] .arm-l{animation:tap-l .28s ease-in-out infinite alternate}
+.pip[data-pose="type"] .arm-r{animation:tap-r .28s ease-in-out .14s infinite alternate}
+@keyframes tap-l{from{transform:rotate(-22deg)}to{transform:rotate(-42deg)}}
+@keyframes tap-r{from{transform:rotate(22deg)}to{transform:rotate(42deg)}}
+.pip[data-pose="type"] .codetag{opacity:1; animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.pip[data-pose="download"] .arm-r{animation:lift 1.2s ease-in-out infinite alternate}
+@keyframes lift{from{transform:rotate(-95deg)}to{transform:rotate(-120deg)}}
+.pip[data-pose="download"] .reel{opacity:1; animation:reelbob 1.2s ease-in-out infinite alternate}
+@keyframes reelbob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+
+.pip[data-pose="look"] .arm-r{animation:peek 1.6s ease-in-out infinite alternate}
+@keyframes peek{from{transform:rotate(-62deg)}to{transform:rotate(-50deg)}}
+.pip[data-pose="look"] .mag{opacity:1}
+.pip[data-pose="look"] .pupil{animation:scan 2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3.5px)}}
+
+.pip[data-pose="cheer"] .bob{animation:jump .7s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22px)}}
+.pip[data-pose="cheer"] .arm-r{animation:cheer-r .35s ease-in-out infinite alternate}
+.pip[data-pose="cheer"] .arm-l{animation:cheer-l .35s ease-in-out infinite alternate}
+@keyframes cheer-r{from{transform:rotate(-150deg)}to{transform:rotate(-125deg)}}
+@keyframes cheer-l{from{transform:rotate(150deg)}to{transform:rotate(125deg)}}
+.pip[data-pose="cheer"] .sparks{opacity:1}
+.pip[data-pose="cheer"]{filter:drop-shadow(0 0 8px rgba(254,199,2,.34))}
+.pip .spark{transform-box:fill-box; transform-origin:center; animation:twinkle 1s ease-in-out infinite}
+.pip .spark:nth-child(2){animation-delay:.25s}
+.pip .spark:nth-child(3){animation-delay:.5s}
+.pip .spark:nth-child(4){animation-delay:.75s}
+@keyframes twinkle{0%,100%{transform:scale(.4) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+
+
+/* Sammy's step-by-step encouragement */
+.sammy-note{
+  display:flex; align-items:center; gap:9px; width:fit-content; max-width:100%;
+  margin:2px 0 14px auto; padding:7px 12px; border-radius:12px;
+  color:#ffe5b5; background:linear-gradient(110deg,rgba(254,199,2,.10),rgba(214,41,118,.09));
+  border:1px solid rgba(232,137,106,.30); font-size:13.5px; line-height:1.35;
+  opacity:.58; transform:translateY(0); transition:opacity .35s, border-color .35s, box-shadow .35s;
+}
+.sammy-note-icon{display:grid; place-items:center; flex:none; width:25px; height:25px; border-radius:8px;
+  background:rgba(254,199,2,.16); color:#FEC702; font-size:16px; font-weight:800;}
+.step.active .sammy-note{opacity:1; border-color:rgba(254,199,2,.62); box-shadow:0 0 18px rgba(254,199,2,.09);}
+.step[data-pose="cheer"].active .sammy-note{background:linear-gradient(110deg,rgba(254,199,2,.22),rgba(214,41,118,.16)); box-shadow:0 0 22px rgba(254,199,2,.18);}
+.step[data-pose="cheer"].active .sammy-note-icon{animation:celebrateIcon .8s ease-in-out infinite alternate;}
+@keyframes celebrateIcon{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.12)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr; min-height:auto; padding-top:34px; text-align:left}
+  .hero-stage{order:-1}
+  .hero-stage .pip{width:min(220px,55vw)}
+}
+@media (max-width:600px){
+  .timeline{padding-left:78px}
+  .timeline::before{left:56px}
+  .pip-wrap{width:58px}
+  .step{padding:20px 18px}
+  .step::before{left:-29px; top:30px; width:13px; height:13px}
+  .code pre{padding-right:16px; padding-bottom:50px}
+  .copy{top:auto; bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- skills grid ---------- */
+.skills{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin:14px 0 6px}
+.skill{padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.skill code{font:700 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--accent)}
+.skill span{display:block; font-size:13.5px; color:#d5daf5; margin-top:4px}
+.skill.star{border-color:rgba(254,199,2,.45); background:rgba(254,199,2,.07)}
+.step code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em}
+</style>
+<script defer src="/sf/site-nav.js?v=3"></script>
+</head>
+<body>
+
+<div class="topbar" aria-hidden="true"><i id="progress"></i></div>
+
+<template id="pip-tpl">
+ <svg class="pip" viewBox="0 0 200 220" role="img" aria-label="Sammy, the Sam Foundation guide" data-pose="wave" xmlns="http://www.w3.org/2000/svg">
+   <g class="shadow"><ellipse cx="100" cy="206" rx="46" ry="7" fill="rgba(0,0,0,.25)"/></g>
+   <g class="bob"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAfJUlEQVR4nO3dzY9k13nf8d9zzr23uudVM0MOTVGyKCmBYBLZRJIRZCMDAQIbcLKbVRaJgSDrxM4mK1ore+E4BvwHBEGQjSarxICcRQAz8E4kBBjRJETEF4gv4xlyOOyenqmqe+85TxbV3dN8EUXZ3XVr6vl+hNYMycHUearOved3zz2nrgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8cmzqBmwa5z0BgK1kkk/dhk0SerD72GD/0kuh3wsACOP73z8OApFDQchB73jgf+kl061bprt3Tb8h6fZByPcDAMJ49oLrLyRdv+564QU/CgMRg0C4Ae948L9xI+mFuyZdT9K5pP1Hpofz1X+7uAz3vgDAVnswWw3w53ddl8659KhKd6tuXXfdvFmleCEg3EDnkunGjaQrbyTd/4bpjZuu+Qv29qX9/NWniv318mlLXxrt+tQNBQCciruS6keN/8rsfX/7g+xf3b9UtHvL9Y0bpitvuO5/o+rmzUoA2GIu2epe/18k3bqe3v3mcPHKs5efL9XPq3czlaSUbKxukmSHvwIAnkyezCWpSeaq1V25qjPPyR7ev7331nOvtw/0wt0q/UbV97/vkUJAM3UD1u7WLXvrnJr/8+Ob/t1f/2ffyJcv/kEu/s2qOkoyuZQlpanbCQA4FfXoN6tLOk9KjbK9PuvHf/fD//pf/urXzn2vef7RrUGBBn8pYAB49Y03UvNrV/MH557RYrSLF6r/nZ0ufW3sq8ws2JwIAMTi7mq6pMVQbTHaxQ/OPdPslU6vvvFG+faJrBBBrADw0kv2xq2b9qu+l+/tLdL8YN7Upy6Mo1cfx8ElY/gHgK3mLslq9XF+MG/u7S3ahe/Vn31jbt/+7Zfs5BbBbRcmALhkN2/dMr29n1+/lvNHead9tFjOvCpbWk39m3H9DwDbzFdbwcyr8qPFcvZR3ule/2g+tPf2803dKodXgiFCQKhb3T+5e9fuD8UODpZ5yEM7H0rnXhn0ASAY92rzoXRDHtqDg2W+PxT7yd27ocaDMDMAR/aHau1iyA/70i76sXWu+gEgHDfZoh/bh31p54thHIZ4F4OhZgC+fHBgdTmm2pVUq+dFP7bubPUDgGjc3Rb92NbquXYl1eWYvnwQ69tgQwWAI0NxmxfPo3lyZwYAAKJxl43maV48DyXmhWCoWwDvzeemy1dM4zxVyUr1FGOpBwDgY1wq1VOV7NFYky5fsUcH81BBIFQAOKm4Wx3d5G5yBVnzCQDBHZ3vD8eAEvg2cMhbAJI0O/5d2M8eAAJbnftnv+BPbbOwAQAAgMgIAAAABEQAAAAgoLCLAI+4XK4qZxUgAGw9zvmPMQMAAEBA4WcAHm8JmbohAIAzxzn/GDMAAAAERAAAACAgAgAAAAERAAAACIgAAABAQOwCYEUoAMTBOf8YMwAAAAREAAAAICBuATAfBACBcM4/wgwAAAABEQAAAAgo7i2A7sTvmQ0CgBg+eb7vft4f3H7MAAAAEBABAACAgOLeAjjEelAAiINz/mPMAAAAEBABAACAgAgAAAAEFH4NADeEACAQzvnHCAD0BgAIhHP+EW4BAAAQEAEAAICACAAAAAREAAAAICAWAbIeBADi4Jx/jBkAAAACIgAAABAQAQAAgIAIAAAABEQAAAAgoOC7AIpYEgoAkZw855eJ2zKt2AGgSu6PfwAA2+1j5/w6dWumxS0AAAACIgAAABAQAQAAgIAIAAAABEQAAAAgoNi7ACR2AQJAJJzzjzEDAABAQAQAAAAC4haAJOaDACAKzvdHmAEAACAgAgAAAAFxC0BiRggAouB8f4wZAAAAAiIAAAAQEAEAAICAWAMQnkk2wcv68f8BwXEMYhrhA0BV8DUhtWhVvWk978LR65iUmIACOAbX6+h8X6duyAYIHwBCM5OdvyjZBJcf7vLFI8nDRi+AYxCTIgBEfDCEmVSK7PxFffP3/uNkzXj9j35H/vCBlDMnIcTCMTidiOf8n4MAELY31GmuOk4yW7VDSfHef4BjcBpRz/mfFu8GEE6Y+gCY+vWBqU19DEz9+pgSAQAAgIAIAAAABEQAAAAgIBYBRv0igE2o2cV6HMS1Cf0+4jHIFwEcYwYAAICACAAAAAREAAAAICACAAAAAREAAAAIiF0A4ZbAHtmEmiMuQQaObEK/j3gMRqv35yMARO0Lm1BzxHMPcGQT+n3EYzBavZ+DWwAAAATEDIAIg1PhfQemFfEYjFjzz8MMAAAAAREAAAAIiAAAAEBAsdcAFMVdEboJNUdcgQwc2YR+H/EYPFlvmbgtE2MGAACAgAgAAAAERAAAACCg2GsAjkW6AXZkE2qOeAMSOLIJ/T7iMRip1s/HDAAAAAExAyDFDISbUHPEiw/gyCb0+4jHYKRafwFmAAAACIgAAABAQAQAAAACIgAAABAQAQAAgIAIAAAABBR6G2CR5P74J5QN2Apz/L5vQFuAtduAfh/xGDx5zg/+LCBmAAAAiCj0DMBK1SoHBYm/xzal3mCXH8CxTenz0Y7Bo1rr1A2ZHDMAAAAERAAAACAgAgAAAAGxBiDa7a8jm1BzxAeRAEc2od9HPAaj1fs5mAEAACAgAgAAAAERAAAACIgAAABAQAQAAAACIgAAABBQ8G2ANe7TgDah5pPv/dRtAdZtE/p9xGPwY/XG/jpgZgAAAAiIAAAAQEAEAAAAAgq+BoBvhZwS7zswrYjHIOf8x5gBAAAgoPAzAGHj4KbUG/X9Bzalz0c7BqPV+zmYAQAAIKAwAeD3JXv8T7uTtQMAsGkejwm//7GxYrsllyzCz4s3btjVvrfdUq2pbkWduXuYDxoA8HHuq7GgqW67pdrVvrcXb9yYfLxa10+jl17a/kHw1i17+u5d01OL9EGT0r431rgsKQfKegCAYyYlZTUua2dul2xMT7U1PX33runGjaQXXtj6VQKNbv9ZnroRZ+6K9NyDp1PfXU3z2qflwTzNGk/mbquvg4y4ImQTanaxIgdxbUK/j3gMHtbqLnO3WeNpNpZ0/sK5dHm3S8/l3awrb1TdfmPqhp65RhevdlM3Yh2ufHk/LRaXmoN7867MrL2wMzQpW5bLQvX9I5tQc8RzD3BkE/p9xGPwcb2WsuULO7vN5dm59kJzrnv22m69srOfdPFqiIcENB/8v5+lp2Z5qz/6D5bFrC92UDvT/EDLvlE/PFQZq3uUB2AAAI65u8pYvR8earnckfyhDvyCWertgw9yiHGxaX/97//De/NlmboxZ8kkjdXtKz7mpxbePuyH3W8++PLs/Lndr2XzJmwGmLrwqV8fmNrUx8DUrz8RdymbN89evfC1f/wP/t786Yvnl+e7dr6zY8NoTWmS+b2pG3nG2t1Ztr0/+Zdvet9XM9vqnuDuZjq67eOpVDdz73LSNXO1cea/TjCT7Z6XbIKVkO7y+cOwJyBAEsfgZExuGkrVPTfrczI3s2qHq8JCjIddl5oupeerJHmIWx6r6QCTlEzuplqrPOLgL61OAAf7mib8mJTCfA0F8Nk4BifiSrK2adKvPM5eJz6DrQ9FppSSmn4c3Ydh6tZMxmyK6L1B8oSbQLb+IAO+AI7BSbi7xnEM+wZY06gxM5tk+gmbIfAJANgIHIOTiXwBaGZqQm3/AAAAkgd6FgAAAHiskZgAAAAgEpPUxPoKKAAAsNoJAQAAwiEAAAAQELsAAACIhl0AAADERAAAACAgAgAAAAERAAAACIgAAABAQAQAAAACYhsgAADROF8FDABAQHwVMAAAIREAAAAIiAAAAEBABAAAAAJq3CVnDSAAAGE4DwMCACAmAgAAAAERAAAACIgAAABAQHwTIAAA4TjPAgAAIBx2AQAAEBMBAACAgAgAAAAERAAAACAgAgAAAAERAAAACIhtgAAARMM2QAAAYiIAAAAQULP6hXsAAABE0rAEAJjGd/7ov33q373yb//pBC1Zr0/WHaFmYNO4jmcAAKzLZw38kZ18PwgDwPqwCwDYJNGPxej1A+vCLgBgs3zn32/37MC21wc8SQgAwJq98nufP829rYPkL6rrF70vAE4XAQAAgIAIAMAEos0CcPUPbB4CALChtiUEbEsdwLaxj/7wX3idP5q6HUBIX3RwfBKvkLe5NuBJl3bPHQaARwQAYCrf+eMvOFD+7pMzUG5jTcA2SefOyT76w39OAAAm9p0//u9f+M++8rv/5Axb8rezLXUA244AAGyQX2bwlDZrAH2S2w5ERAAANswvO5BK0w6mT1p7AawQAIAN9DcZVE86ywF2k9sG4IsjAAAb7G872J70Nxl4p359AGdnFQD+gAAAbKrv/IfTG4Sn8sq/YfAHNk06d47HAQOb7GjwfBKDAAM/sNkangYMbL4fHQ6m330CgsBRWzmvAJvLJWYAgCfJJgeBH3HFDzxRCADAE+jkYDtlGGDQB55cBADgCbfuMMCgD2yHRu6Sc7cO2AY/+te//al/990/+bNT/fs4XwBbwJ0ZAGDbfeYgDiC8NHUDAADA+jXucg88pWdmNnUbAADrF3nwc5eapsnmXRty0667q9aqwH0AAEIyM+WcY14DmmRNVrO36D+oy+JSnbpJZ8ol2Sf+Obs3s5wvNWaZEAAAMZiZRldZ9sN+MRs/OTZsfyRISuqt+c//66/+09j3ZermnDV3t6QkSzLJ81Cqvn7t8jP/6MVf/a2ua6+M4+gxoyAAxOHunnO2ZT/s/8+f/OyHb97bu9PmJMmKV3lVlZlt/RVh03W5+R8/fv1/S0VSnro9Z6xYStmylNomNf1QUv5WLqUepr+t/7gBAPLVFX6pNv7sg4P3/vK1d97s2lyHsY5FqrUWl/KWjwirMb/puvZAaqduzZnLai0lt+RqZk3TpjTk3S6PKSWPMOEDADhiSin5bpfHnVmz2MltWdo4VNNYa+tl6y8JV2N+sxzGexO3ZC1yI0tjk7pU29HLrFRvU7K5bNs/aADAp5g8JZuX6g/GVIbivuxLGqqNtYwxxoWmFP9w6kacuVZSUZKGVJvcdanZLRpmXcrLZFu++hEA8CnJVLuUl43qQZdmy0Xq53Uc+iLVklQ1TN3Cs9dU1Y+mbsSZG6Q081TrLM9q7bqssSiNbaPl6g/wUGQAiOHx+b5ttOyUHnZZ81nvDxfW9J6WpS4txIVh47V7MHUj1qF75DbujG2jbrabGhs0aLfJvTHyA0A4Jvluk/tGab6bmkdzlYdSv+wedcMQYBeAJDW6tD+fuhHrkIZnUnu+HztvvZu1bbdYNk2TxqNnIfE1AACw/U6e85smjV1OfTdrl131RWu2sNSNau/EmAGYvRPhTof0pRfupPn9Z/3ZKzmfm43DQbJRZtVYBAgA4ZjJZVZTsvHKbBxm6oaD+3nYvXZ77G/FWBvWvLzaELj1brwo//qPz1u3W4us1jZZTTXGNA8A4NNSNW+TVeVUu92ufL1P5a9fVHk5SABIerwiYqt/fnBT9WrX+U5O3iTzLPPE1T8AhJVMnmXeJPOdnPxq1/kPbqpqA8asdfzwOGAAAAIiAAAAEBABAACAgJqpGzCpo+cfPf5eCADANjt5vt/2Z+D9AswAAAAQUOwZAEk63u3BFAAAbD/X6rwfYqff52IGAACAgAgAAAAERAAAACCg2GsAila3gUwsAQCACI52AVQF+SL8n48ZAAAAAiIAAAAQEAEAAICAYq8BOMQXAQJADJzvH2MGAACAgJgBOPl0ZADAduOcf4wAIIneAABRcL4/wi0AAAACIgAAABAQAQAAgIAIAAAABEQAAAAgIHYBSCwKBYAoON8fYwYAAICACAAAAAREAAAAICACAAAAAbEI8Hg1CKtCAGD78TCAIwSAKslEXwCACI7G/jp1Q6bHLQAAAAIKPwPAZBAAxME5/zFmAAAACIgAAABAQAQAAAACIgAAABBQ7EWAR9tAWBECADGcPN8H3wrIDAAAAAERAAAACCj2LQBJfBUwAETCNwEcYQYAAICACAAAAATELQBmgwAgDs75x5gBAAAgIAIAAAABEQAAAAiIAAAAQEAEAAAAAgq9C6Coyl3HPwCA7XbynF+CPwwgdABY4ZsAASAO9gEeCXkLYFiaLyUlegAAhJUkX2o1JkzdlimEDACSNFrv7ubuhAAAiMZd7m4+Wh92DAhzC8Ak/avdXb+8d8d17pzXQbVarZK5+6orrLsXmJmt+SU/ZYKyj0WvH9OL3gdD1u9++JLm1Wqtg+qQzIe9+7534Xmf/A1ZozABYOVV3dM1XZqbz3urUlbKqWmbZFrrsWByr6rVNeX4Y2bKOZlZ0nrvhkSvH9OL3gfj1u/u1rat0lgbKWveWx3m5vuSGr26ljZsimABQNrJyWta1JKWdV76+bzUd6srlaIi9+zuJpPcdfpp4PhvdKWqZqexS9ksT3EAmpmKVB72db+mOh437iybEr1+TC96Hwxav5lcLpmZy1Syal7W+u689POSlrU2i7pTk4+n/9IbLVQAeO2C/FvvNfX+xQcl7ez4K6+///aDRf1Tk1+bD+NuKXVW3FvJk5dkp7VCwrSaVTKTmVse66jnr1x65nvf+upvXWrzlbGMvs6pOHf33GQ7GMr+y6+9/cO37u/faVIjNy9HayJcp7coJnr9mF70Phi6/ipZri5ZzWZDzmm52zZzl9177d17b6edHX+/f1QuPrhYX3s61iVAqABw/WX5/a/c9keLy6UZU3lrubf/k7sf/l9XvZQtXTDzmXtuq3vOklynMwuQJFOSZSm1TWr6oaT8d3NxaZzqDpyZ5NL49kcP3/vLn773ZtfmOox1LFJVlddTzOHR68f0ovfByPWb5EVSMitmZXC3ZfF6YEr757t8MEtt2XeVMd/26y/HOu4jBQC/Kflv7qjqw1w8L4aqpj+/kwf3sjSlVKoXS57llleDfz6VF86SpeSWXM2sadqUhjzr8phs2qvMZOazLo87s2axk9uytHGoprFW83KKJ5/o9WN60ftg7PqLOsllKl7bkpMtXXVploc6eD+U5VAXO+XBVdU/D/YFAZECgCTp/Z+qXn2mLR/Nx37WDIviTVLyYuOwzDm3Kmrc3VYB4HTuCOVGlsYmdam2o5dZqd42yeaa+OCTmTfJ5qX6gzGVobgv+5KGamMt4ymefILXj+lF74PR6zfJV/f/fVwM4+BNWqjWRa7jYn9s+4u7bfnwp/G+FjBaAPALkr955854/ZrSwfLCou1Gr0MdmqZb1rE2RUruskantBuklVSUpCHVJnddanaL6qxJeZls2g6XTLVJednIDrrULBepn9dx6ItUS1LVcAovEr1+TC96H4xev6RR5mbuWaqemnFc9n3KqZ/3eTmb7Q9v3tkfnwt29S/FCwB6Warflqy9p0HXDvRgvFxyKX0ZSpN3PBf3JJPSae0CGKQ081TrLM9q7bqsscjHWaPldF9D/PirMGeNlp38YZc1n/X+cGFN72lZ6tJO58QQvX5ML3ofjF6/pNFWBVazWuZeSmrHojxenO2N7T0Nl6X6spgB2HYuSa9K5duS9u7JLz+7V2a9xmVVWpbLViU7727ZzEc/nVmA7pHbuDO2jbrZbmpsaAZ1Kffm5pNkzsPXNDfvUu6bJs13U/NorvJQ6pfdo24YTnFqMHr9mF70Phi5/sbM2+r20MyT5M1sz88l1WWncve2ymWpviqVx62KI1oAkE6EgO9JfnBb9SNpfCil57Wn5VdWV/6nuR80Dc+k9nw/dt56N2vbriybJqeN2HLa5DR2Teq7Wbvsqi9as4WlblR759TScPT6Mb3ofTBy/UdFnpc0e0f+1ur3dVfy5yQ/vPIPN/hLMQOAdPhBv7xKfSZJN462/L0j3T2l7X9HvvTCnTS//6w/eyXnc7NxOFjamM2q2bQdzkyezWrKNl6ZjcNM3XBwPw+7126P/a3Tmw6LXj+mF70PRq9fkq4fnvevS7r56Xsf4QZ/KW4AkD7xwd885UH/pBsvyr/+4/PW7dYiq7VNVtPEB96RZPI2WVVOtdvtytf7VP76RZWXT/Hgi14/phe9D0av/zNsRO1TC/s0wM/gZ/Xzg5uqV7vOd3LyJpnn3jyZeZWf3Yt+gZ8qV7JVe5pkvpOTX+06/8HNj02JUT8/T/xP9D4Yvf7P+IEIAAAAhEQAAAAgoMhrAKZXtVp5sO4Jqcfzb9OKXj+mF70PRq8/OGYAAAAIiAAAAEBA3AKY3BSLUjdpIWz0+jG96H0wev1xMQMAAEBABAAAAALiFsDUos++Ra8f04veB6PXHxgzAAAABEQAAAAgIAIAAAABEQAAAAiIAAAAQEDsApjSVA+n3JSHYkavH9OL3gej1x8cMwAAAATEDMCEXH4Ygtcbg/34f9OKXj+mF70PRq8/OmYAAAAIiAAAAEBABAAAAAIiAAAAEBCLAKdStBlbcMqaX/tI9Poxveh9MHr9YAYAAICICAAAAAREAAAAICACAAAAAREAAAAIiF0AU3I/XAm75iW47o9fe0rR68f0ovfB6PUHxwwAAAABEQAAAAiIAAAAQEAEAAAAAiIAAAAQEAEAAICA2AY4kePncPi0O3Amfw5J0Poxveh9MHr9YAYAAICQCAAAAAREAAAAICDWAEzm6M6Xa/3fh3n0mqZp70CebMs6bUL9mF70Phi9fjADAABAQMwATMk/8es6X3eK0P9Z7Tj56zpfdxPqx/Si98Ho9QfHDAAAAAERAAAACIgAAABAQAQAAAACIgBMZVN2vky9A2lqm9IOrN+mfPYcg5gIuwDWbFiaLyUlk2/CCtxk8uVhu9rZ2b909Poxveh9MHr9eIwZgAmM1vto5jbxJhiTfDTz0fq1tiN6/Zhe9D4YvX6sEADWwCTd3t31R3v3fUjmdVA1r1Vyd3c//GVtjl5PcjevtQ6qQzJ/tHffb+/uulE/tkz0Phi9fnw2bgGszau6p2u6NDefJ6tFWSlZ0zbZJDez9XV5d7e2a7Qca1OUNU9Wh7n5vqRGr57Rq0avH9OL3gej149PIgCs0U5OXtOilt5qP5b53P3dMniqVaXKs6+Cusx16kei22qqzyRPUkmD517+bj+Weemt1suLulOTj6f9widErx/Ti94Ho9ePjyMArMlrF+Tfeq+p9y8+KGkn+ytvv//2g+Xwp25+bTmU3eKalVra6p7c06kffGbVk1nNKQ/ZtJy1eW5u9167+9HbaUf+fv+oXHxwsb729NncE4xeP6YXvQ9Grx+fxq2W9bAbUtJX1D1Kl3eaMV1Y1uHiw75cSKqXZOmCmc/cc2vuWZL8FD+bo4U+blbMyuBuS3k9qEr757t8MEvtg7GpB+fq3kLvqL8pVZ3u4qDo9WN60ftg9PrxGZgBWA+/Kflv7qjqw1w8L4aqpj+/kwf3sqxKSdWLJc9yO5yGy6f48mV1AJqK17Yo2TKpLs3yUAfvh7Ic6mKnPLiq+udn84iO6PVjetH7YPT68RkIAGv0/k9Vrz7Tlo/mYz9rhkXxJil5sXFY5pxbFTXubquD73TvhB2u8nGZj2UYB2/SQrUuch0X+2PbX9xty4c/VT3VF/2E6PVjetH7YPT68XEEgPXxC5K/eefOeP2a0sHywqLtRq9DHZqmW9axNkVK7rJGp78LZpS5reb2qqdmHJd9n3Lq531ezmb7w5t39sfnzjZ5R68f04veB6PXj09gDcD6mCT7tpQvSHm4pvbBeLnJpTS51ibveC7uSZK6M1iB2x+uwM1mtSyslJTGkvN4sdkb23saDqTy6upLOc/qAIxeP6YXvQ9Grx+fQABYr+MDcE9Kl59VnvXKy6o01stWJTvvbo2Zj356Cfzo73to5knyJu35LKkuO5W92yqXpbqmAy96/Zhe9D4YvX6cQABYP5Nk35PSgWRzyR5K6XlJy6+c/ecxe0f+lqTzUt09nBJ8+fGK23UceNHrx/Si98Ho9eMQAWAadvLXGyc+h7tn+JlcP3Fw3Xz8+ykeBxK9fkwveh+MXj9EANgUU3wOm3SwRa8f04veB6PXDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACb6v8DUjCcHTiQ7JgAAAAASUVORK5CYII=" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid meet"/></g>
+ </svg>
+</template>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div>
+      <span class="eyebrow">Free &amp; open source · about 10 minutes</span>
+      <h1>Give Claude <em>eyes</em> for Instagram</h1>
+      <p class="lead">Install one free skill pack and Claude finds the reels that are working in your niche, explains why the hook works, and writes yours in your own voice. Want Claude to literally watch a reel, frame by frame? That's an optional last step.</p>
+      <div class="cta">
+        <button class="btn primary" id="tourBtn" type="button">▶ Play the guided tour</button>
+        <a class="btn ghost" href="#steps">Skip to the steps ↓</a>
+      </div>
+      <div class="chips">
+        <span class="chip">13 skills · 1 install</span>
+        <span class="chip">Free, MIT licence</span>
+        <span class="chip">No login, no API key</span>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="bubble" id="heroSay" data-say="Hi, I'm Sammy, your Sam Foundation guide! It's way easier now: one install and you're set."></div>
+      <div id="heroPip"></div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <div class="timeline" id="timeline">
+      <div class="pip-wrap" id="pipWrap"></div>
+
+      <!-- 1 -->
+      <article class="step" data-pose="wave" data-say="Thirteen specialists for your Instagram. They write, you post.">
+        <h2><span class="num">1</span>What you're getting</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">👋</span><span>Meet your Instagram team.</span></p>
+        <div class="flow" aria-label="Workflow overview">
+          <div class="node">Find what works<small>/ig-viral</small></div><span class="arrow">→</span>
+          <div class="node">Write your Reel<small>/ig-reel</small></div><span class="arrow">→</span>
+          <div class="node">Caption<small>/ig-caption · /ig-human</small></div><span class="arrow">→</span>
+          <div class="node">Post<small>you press share</small></div>
+        </div>
+        <div class="skills">
+          <div class="skill star"><code>/ig-viral</code><span>Finds the reels working in your niche, ranks them by how far each beat its own account, and names the hook formula.</span></div>
+          <div class="skill star"><code>/ig-reel</code><span>One idea into a Reel: three scored hooks from 26 formulas, the script, on-screen text and a timed beat sheet.</span></div>
+          <div class="skill star"><code>/ig-caption</code><span>Shows exactly what the feed shows before "... more", and checks hashtags and the call to action.</span></div>
+          <div class="skill star"><code>/ig-human</code><span>Strips the AI fingerprints out of a draft and scores it before you post.</span></div>
+          <div class="skill"><code>/ig-profile</code><span>Scores your profile out of 100 and rewrites what lost points.</span></div>
+          <div class="skill"><code>/ig-plan</code><span>The week: what to post, which format, when, and 10 accounts to engage with.</span></div>
+          <div class="skill"><code>/ig-carousel</code><span>Swipe posts: the cover that earns the swipe, slide copy, and the image files.</span></div>
+          <div class="skill"><code>/ig-story</code><span>Your daily story sequence and which sticker does which job.</span></div>
+          <div class="skill"><code>/ig-reply</code><span>Sorts the comments under your post and replies in the right order.</span></div>
+          <div class="skill"><code>/ig-comment</code><span>Real comments on other people's posts. Never "🔥🔥🔥".</span></div>
+          <div class="skill"><code>/ig-dm</code><span>The keyword DM, the first message, collab pitches and follow-ups.</span></div>
+          <div class="skill"><code>/ig-repurpose</code><span>One video, podcast or newsletter into a week of reels and carousels.</span></div>
+          <div class="skill"><code>/ig-audit</code><span>A post-mortem on what you already posted, ranked by what really travelled.</span></div>
+        </div>
+        <p class="muted">Instagram Agent is free and open source, by Jake Schincariol. You'll need a Claude account with Claude Code (the <b>Code</b> tab in the Claude desktop app).</p>
+      </article>
+
+      <!-- 2 -->
+      <article class="step" data-pose="download" data-say="Claude Code is our workshop. That's where the skills live.">
+        <h2><span class="num">2</span>Open the Code tab</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">↓</span><span>Open the app, pick a folder.</span></p>
+        <ul>
+          <li>Open the Claude desktop app (<a href="https://claude.ai/download" target="_blank" rel="noopener">download it here</a> if you don't have it yet).</li>
+          <li>Switch to the <b>Code</b> tab.</li>
+          <li>When it asks for a folder, choose your <b>Desktop</b> (or a new <b>Instagram</b> folder). Your scripts and captions get saved there.</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article class="step" data-pose="type" data-say="One paste and Claude installs it for you. No terminal needed!">
+        <h2><span class="num">3</span>Install Instagram Agent</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">⌨</span><span>Copy, paste, done.</span></p>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-tab="easy" type="button">Easy mode</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="plugin" type="button">As a plugin</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="manual" type="button">Manual</button>
+        </div>
+        <div class="panel" data-panel="easy">
+          <p class="muted">Paste this into the Code tab and press Enter:</p>
+          <div class="code"><pre><code>https://github.com/Jakeschincariol/instagram-agent-skill
+
+Install this skill, then confirm /ig-reel works.</code></pre><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="panel" data-panel="plugin" hidden>
+          <p class="muted">In Claude Code, run these two commands one after the other:</p>
+          <div class="code"><pre><code>/plugin marketplace add Jakeschincariol/instagram-agent-skill</code></pre><button class="copy" type="button">Copy</button></div>
+          <div class="code"><pre><code>/plugin install instagram-agent</code></pre><button class="copy" type="button">Copy</button></div>
+        </div>
+        <div class="panel" data-panel="manual" hidden>
+          <p class="muted">In a terminal (needs git):</p>
+          <div class="code"><pre><code>git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/</code></pre><button class="copy" type="button">Copy</button></div>
+        </div>
+        <details>
+          <summary>No Claude Code? It still (mostly) works</summary>
+          <p class="muted">Open any <code>SKILL.md</code> from the <a href="https://github.com/Jakeschincariol/instagram-agent-skill/tree/main/skills" target="_blank" rel="noopener">skills folder</a> and paste it at the top of a normal Claude chat. You lose the small Python tools (the hook scorer, the beat timer, the caption checker, the humanizer), which are most of the power of /ig-reel and /ig-human.</p>
+        </details>
+      </article>
+
+      <!-- 4 -->
+      <article class="step" data-pose="look" data-say="Ten minutes here makes every script sound like you, not like a robot.">
+        <h2><span class="num">4</span>Teach it your voice</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">⌕</span><span>The most important 10 minutes.</span></p>
+        <p>Every skill reads one file: <code>~/.claude/instagram/voice.md</code>. In a Reel you say the words out loud, so they need to sound like you. Paste this into the Code tab:</p>
+        <div class="code"><pre><code>Copy the voice.md template from the Instagram Agent skill to ~/.claude/instagram/voice.md, then ask me questions one at a time to fill it in: my niche, who I'm talking to, how I talk, words I never use, and two creators I like.</code></pre><button class="copy" type="button">Copy</button></div>
+        <p class="muted">Already posting? Give Claude three of your own reel scripts or captions and say <i>"write my voice.md from these"</i> instead.</p>
+      </article>
+
+      <!-- 5 -->
+      <article class="step" data-pose="look" data-say="Now the fun part. Let's find out what's working, and why.">
+        <h2><span class="num">5</span>Break down what's working</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">💡</span><span>Research → your own Reel.</span></p>
+        <p><b>Find the reels beating their own account</b> (change the niche to yours):</p>
+        <div class="code"><pre><code>/ig-viral AI tools for small business owners</code></pre><button class="copy" type="button">Copy</button></div>
+        <p>You get a swipe file: the outliers, the hook formula each one used, and what separates the winners from the rest.</p>
+        <p><b>Turn the best one into your own Reel:</b></p>
+        <div class="code"><pre><code>/ig-reel take the top idea from my swipe file and make it mine</code></pre><button class="copy" type="button">Copy</button></div>
+        <p class="muted">Then run <code>/ig-caption</code> on the caption and <code>/ig-human</code> on the final draft before you post.</p>
+        <div class="note"><b>Good to know:</b> /ig-viral reads public reels at human speed, with you driving your own browser. It never asks for your password and never logs in as you.</div>
+      </article>
+
+      <!-- 6 -->
+      <article class="step" data-pose="download" data-say="Bonus round! Want Claude to actually watch a reel? Two little helpers do it.">
+        <h2><span class="num">6</span>Optional: let Claude watch a reel</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">👀</span><span>The real "eyes" mode.</span></p>
+        <p>The skills read text. To have Claude see the actual video (the scenes, the text on screen, the pacing), it turns the reel into pictures: <b>yt-dlp</b> downloads it and <b>ffmpeg</b> cuts it into frames.</p>
+        <p><b>1. Install the two helpers.</b> Easiest: paste this into the Code tab.</p>
+        <div class="code"><pre><code>Install yt-dlp and ffmpeg on this computer using the standard package manager for my operating system. Ask me before running anything that needs admin rights. When you're done, show me the version of each tool to confirm they work.</code></pre><button class="copy" type="button">Copy</button></div>
+        <details>
+          <summary>Prefer the Terminal on a Mac?</summary>
+          <div class="code"><pre><code>brew install yt-dlp ffmpeg</code></pre><button class="copy" type="button">Copy</button></div>
+          <p class="muted">"command not found: brew"? Install Homebrew first from <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a>, then run it again.</p>
+        </details>
+        <p><b>2. Let Claude watch.</b> In Instagram, open a public reel and tap <b>Share → Copy link</b>. Then paste this into the Code tab, with your link in place of <code>PASTE_REEL_LINK</code>:</p>
+        <div class="code"><pre><code>Download this public reel with yt-dlp to ~/Desktop/reel.mp4: PASTE_REEL_LINK
+Then extract a frame every 2 seconds with ffmpeg, look at the frames, and tell me what is happening in the video and why the hook works.</code></pre><button class="copy" type="button">Copy</button></div>
+        <div class="note warn"><b>Safety:</b> public reels don't need a login. Never type your Instagram password into these tools. Claude sees the frames, not the sound, so paste the captions too if the spoken words matter.</div>
+      </article>
+
+      <!-- 7 -->
+      <article class="step" data-pose="cheer" data-say="You did it! Claude is part of your team now. Go make something great.">
+        <h2><span class="num">7</span>Put it to work</h2>
+        <p class="say"></p>
+        <p class="sammy-note" aria-live="polite"><span class="sammy-note-icon">🏆</span><span>You did it! Now go create amazing Reels!</span></p>
+        <ul>
+          <li><b>Monday:</b> <code>/ig-plan</code> for the week ahead.</li>
+          <li><b>Every Reel:</b> <code>/ig-reel</code> → film → <code>/ig-caption</code> → <code>/ig-human</code>.</li>
+          <li><b>After posting:</b> <code>/ig-reply</code> for your comments, and <code>/ig-audit</code> every few weeks to see what really worked.</li>
+        </ul>
+        <div class="note"><b>Nothing posts by itself.</b> Every skill ends with a copy-ready block and you post it. That keeps your account safe.</div>
+        <div class="note warn"><b>Fair play and limits:</b> use this to learn from what works, not to re-post other people's work. Hook scores are a guide, not a promise of views, and Instagram can change things at any time.</div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>An unofficial community guide by <b>@samfoundation1202</b>. Instagram Agent is a free, MIT-licensed project by Jake Schincariol: <a href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">view it on GitHub</a>. Not affiliated with Anthropic or Instagram. yt-dlp, ffmpeg and Homebrew are independent third-party tools: use them at your own risk and follow each platform's terms.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tpl = document.getElementById('pip-tpl');
+  function makePip(){ return tpl.content.firstElementChild.cloneNode(true); }
+
+  var heroPip = makePip();
+  document.getElementById('heroPip').appendChild(heroPip);
+  var pip = makePip();
+  var wrap = document.getElementById('pipWrap');
+  wrap.appendChild(pip);
+
+  var timeline = document.getElementById('timeline');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var progress = document.getElementById('progress');
+  var current = -1, typer = null, heroTyper = null, moveTimer = null;
+
+  function typeInto(el, text, store){
+    if(store==='hero'){ clearInterval(heroTyper); } else { clearInterval(typer); }
+    if(reduce){ el.textContent = text; return; }
+    el.textContent = '';
+    var i = 0;
+    var t = setInterval(function(){
+      i++; el.textContent = text.slice(0,i);
+      if(i >= text.length) clearInterval(t);
+    }, 22);
+    if(store==='hero'){ heroTyper = t; } else { typer = t; }
+  }
+
+  // hero bubble
+  var heroSay = document.getElementById('heroSay');
+  setTimeout(function(){ typeInto(heroSay, heroSay.getAttribute('data-say'), 'hero'); }, 500);
+
+  function place(i, animate){
+    var s = steps[i];
+    wrap.style.transform = 'translateY(' + (s.offsetTop + 6) + 'px)';
+    if(animate){
+      wrap.classList.add('moving');
+      clearTimeout(moveTimer);
+      moveTimer = setTimeout(function(){ wrap.classList.remove('moving'); }, 1150);
+    }
+  }
+
+  function setActive(i){
+    if(i === current || i < 0 || i >= steps.length) return;
+    var first = current === -1;
+    current = i;
+    steps.forEach(function(s, idx){
+      s.classList.toggle('active', idx === i);
+      s.classList.toggle('done', idx < i);
+    });
+    pip.setAttribute('data-pose', steps[i].getAttribute('data-pose'));
+    place(i, !first);
+    typeInto(steps[i].querySelector('.say'), steps[i].getAttribute('data-say'));
+    progress.style.width = (((i + 1) / steps.length) * 100) + '%';
+  }
+
+  // initial position without animation
+  wrap.style.transition = 'none';
+  place(0, false);
+  void wrap.offsetWidth;
+  wrap.style.transition = '';
+
+  // scroll-driven activation
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ setActive(steps.indexOf(e.target)); }
+      });
+    }, {rootMargin:'-42% 0px -42% 0px', threshold:0});
+    steps.forEach(function(s){ io.observe(s); });
+  } else {
+    steps.forEach(function(s){ s.classList.add('active'); });
+  }
+
+  window.addEventListener('resize', function(){
+    if(current >= 0){
+      wrap.style.transition = 'none';
+      place(current, false);
+      void wrap.offsetWidth;
+      wrap.style.transition = '';
+    }
+  });
+
+  // guided tour
+  var tourBtn = document.getElementById('tourBtn');
+  var tourTimer = null, touring = false;
+  function stopTour(){
+    touring = false; clearTimeout(tourTimer);
+    tourBtn.textContent = '▶ Play the guided tour';
+  }
+  function runTour(i){
+    if(!touring) return;
+    if(i >= steps.length){ stopTour(); return; }
+    steps[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    tourTimer = setTimeout(function(){ runTour(i + 1); }, 7000);
+  }
+  tourBtn.addEventListener('click', function(){
+    if(touring){ stopTour(); return; }
+    touring = true;
+    tourBtn.textContent = '⏸ Pause the tour';
+    runTour(0);
+  });
+  ['wheel','touchstart','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ if(touring) stopTour(); }, {passive:true});
+  });
+
+  // tabs
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.getAttribute('data-tab');
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){
+        p.hidden = p.getAttribute('data-panel') !== target;
+      });
+      if(current >= 0){ setTimeout(function(){ place(current, false); }, 30); }
+    });
+  });
+
+  // copy buttons
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.parentNode.querySelector('code').textContent;
+      function done(){
+        btn.textContent = 'Copied!'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  });
+
+  // details toggle changes card height
+  Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){
+    d.addEventListener('toggle', function(){ if(current >= 0) place(current, false); });
+  });
+})();
+</script>
+</body>
+</html>

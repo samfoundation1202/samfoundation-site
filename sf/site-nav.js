@@ -5,7 +5,7 @@
    Labels: both languages when the page has the EN/DE switch (html[data-lang]), else the page language. */
 (function () {
   if (window.__sfnav) return; window.__sfnav = 1;
-  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/sf/site-nav.css?v=1"; document.head.appendChild(css);
+  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/sf/site-nav.css?v=2"; document.head.appendChild(css);
   var MENU = [
     { en: "Websites", de: "Websites", items: [
       { href: "/#projects", en: "Live projects", de: "Live-Projekte", sub_en: "Sites we built, running now", sub_de: "Unsere Seiten, live" },

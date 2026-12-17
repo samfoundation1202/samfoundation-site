@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 4 AI Roadmap</title>
+<meta name="description" content="From chatting with ChatGPT to an AI team that creates, posts, brings clients and handles support. The 4 levels, and a step-by-step roadmap to Level 4, by Sam Foundation.">
+<meta property="og:title" content="The Level 4 AI roadmap">
+<meta property="og:description" content="Level 1 = chat. Level 4 = an AI team that runs your content, leads and support. Here's how to get there.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FEC701'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23000'%3E4%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070708; --panel:#111113; --card:#0c0c0e; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#fff; --muted:rgba(255,255,255,.62); --dim:rgba(255,255,255,.4);
+  --accent:#FEC701; --ig:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--text); font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6}
+a{color:var(--accent)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.topbar{position:fixed; inset:0 0 auto; height:4px; background:var(--ig); z-index:20}
+nav{position:sticky; top:4px; z-index:10; backdrop-filter:blur(14px); background:rgba(7,7,8,.82); border-bottom:1px solid var(--line)}
+.nav{max-width:1080px; margin:0 auto; padding:0 16px; height:56px; display:flex; align-items:center; justify-content:space-between}
+.logo{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none}
+.logo b{width:28px; height:28px; border-radius:6px; background:var(--accent); color:#000; display:grid; place-items:center; font-size:12px}
+.logo span{font-size:13px; letter-spacing:.14em}
+.wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+.hero{padding:64px 0 36px}
+.eyebrow{font-size:11px; letter-spacing:.16em; color:var(--accent); margin-bottom:14px}
+h1{font-size:clamp(36px,7vw,64px); line-height:1.03; letter-spacing:-.02em; margin:0 0 18px}
+h1 em{font-style:normal; background:var(--ig); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{font-size:clamp(16px,2.2vw,19px); color:var(--muted); max-width:640px; margin:0 0 26px}
+.lead strong{color:#fff}
+.btn{display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 22px; border-radius:99px; background:var(--accent); color:#000; font-weight:700; text-decoration:none; font-size:14px}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent; color:#fff; border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--accent)}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+section{padding:40px 0}
+h2{font-size:clamp(26px,4.5vw,40px); line-height:1.1; letter-spacing:-.01em; margin:0 0 12px}
+.sub{color:var(--muted); max-width:640px; margin:0 0 26px}
+
+/* level ladder */
+.levels{display:grid; gap:12px}
+@media(min-width:860px){.levels{grid-template-columns:repeat(4,1fr)}}
+.lv{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; position:relative}
+.lv.top{border-color:rgba(254,199,1,.55); box-shadow:0 0 40px rgba(254,199,1,.12)}
+.lv .n{font-size:11px; letter-spacing:.14em; color:var(--accent)}
+.lv h3{margin:6px 0 8px; font-size:20px}
+.lv p{margin:0 0 12px; color:var(--muted); font-size:14px}
+.lv .you{font-size:12px; color:var(--dim); border-top:1px solid var(--line); padding-top:10px}
+.lv .you b{color:#fff; font-weight:600}
+.bar{height:6px; border-radius:99px; background:rgba(255,255,255,.08); margin:12px 0 14px; overflow:hidden}
+.bar i{display:block; height:100%; background:var(--ig)}
+
+/* quiz */
+.panel{background:var(--panel); border:1px solid rgba(254,199,1,.2); border-radius:24px; padding:26px 20px}
+@media(min-width:768px){.panel{padding:40px}}
+.q{display:grid; gap:10px; margin:0 0 20px}
+.q label{display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; cursor:pointer; font-size:15px}
+.q label:hover{border-color:var(--line2)}
+.q input{margin-top:4px; accent-color:#FEC701}
+.result{display:none; border:1px solid rgba(254,199,1,.4); background:rgba(254,199,1,.07); border-radius:14px; padding:16px 18px; margin-top:6px}
+.result.show{display:block}
+.result b{color:var(--accent)}
+
+/* roadmap */
+.steps{display:grid; gap:12px; counter-reset:s}
+.step{display:grid; grid-template-columns:52px 1fr; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px}
+.step .num{width:44px; height:44px; border-radius:12px; background:var(--accent); color:#000; font-weight:800; display:grid; place-items:center; font-size:18px}
+.step h3{margin:2px 0 6px; font-size:18px}
+.step .when{font-size:11px; letter-spacing:.12em; color:var(--accent); margin-left:8px; font-weight:400}
+.step p{margin:0 0 10px; color:var(--muted); font-size:14.5px}
+.step ul{margin:0; padding-left:18px; color:rgba(255,255,255,.8); font-size:14px}
+.step li{margin:4px 0}
+.step .done{margin-top:10px; font-size:13px; color:#fff; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
+.step .done span{color:var(--accent)}
+.tools{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.tools a,.tools span{font-size:12px; padding:4px 10px; border-radius:99px; border:1px solid var(--line2); color:rgba(255,255,255,.75); text-decoration:none}
+.tools a:hover{border-color:var(--accent); color:#fff}
+
+/* team */
+.team{display:grid; gap:12px}
+@media(min-width:760px){.team{grid-template-columns:repeat(2,1fr)}}
+.agent{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px}
+.agent h3{margin:0 0 4px; font-size:17px}
+.agent .role{font-size:11px; letter-spacing:.12em; color:var(--accent); margin-bottom:8px}
+.agent p{margin:0; color:var(--muted); font-size:14px}
+.note{border:1px solid var(--line2); background:rgba(255,255,255,.03); border-radius:14px; padding:16px 18px; color:rgba(255,255,255,.8); font-size:14px; margin-top:18px}
+.note strong{color:#fff}
+
+.free{display:grid; gap:12px}
+@media(min-width:760px){.free{grid-template-columns:repeat(3,1fr)}}
+.free a{display:block; text-decoration:none; color:#fff; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px}
+.free a:hover{border-color:var(--accent)}
+.free b{display:block; margin-bottom:4px}
+.free span{color:var(--muted); font-size:14px}
+footer{border-top:1px solid var(--line); margin-top:30px; padding:26px 0 40px; color:var(--dim); font-size:13px; text-align:center}
+</style>
+<script defer src="/sf/site-nav.js?v=3"></script>
+</head>
+<body>
+<div class="topbar"></div>
+<nav><div class="nav">
+  <a class="logo" href="/"><b>SF</b><span class="mono">SAMFOUNDATION</span></a>
+  <a href="https://www.instagram.com/samfoundation1202/" target="_blank" rel="noopener" class="mono" style="font-size:12px">@samfoundation1202</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow mono">FOR THOSE WHO COMMENTED FOUR</div>
+    <h1>You're using AI at Level 1.<br><em>Here's the road to Level 4.</em></h1>
+    <p class="lead">Most people stop at chatting. The real time savings start when AI can <strong>read your data</strong>, <strong>act in your tools</strong>, and finally <strong>work as a team</strong> that creates, posts, brings in leads and answers customers while you sleep.</p>
+    <div class="cta">
+      <a class="btn" href="#roadmap">See the roadmap ↓</a>
+      <a class="btn ghost" href="#level">Which level am I?</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>The 4 levels</h2>
+    <p class="sub">Each level adds one new power. You can't skip a level, but you can move through each one in days, not months.</p>
+    <div class="levels">
+      <div class="lv"><div class="n mono">LEVEL 1</div><h3>Chat</h3><div class="bar"><i style="width:10%"></i></div>
+        <p>You ask, it answers. You copy the answer somewhere else.</p>
+        <div class="you"><b>You do:</b> everything except the first draft.</div></div>
+      <div class="lv"><div class="n mono">LEVEL 2</div><h3>Feed it your data</h3><div class="bar"><i style="width:35%"></i></div>
+        <p>You give it your files, notes and examples. It builds finished things: PDFs, scripts, reports, in your voice.</p>
+        <div class="you"><b>You do:</b> give it context, review, publish.</div></div>
+      <div class="lv"><div class="n mono">LEVEL 3</div><h3>Give it access</h3><div class="bar"><i style="width:65%"></i></div>
+        <p>Through MCP and connectors it works inside your tools: reads your Instagram, drafts in your Drive, publishes for you.</p>
+        <div class="you"><b>You do:</b> approve and steer.</div></div>
+      <div class="lv top"><div class="n mono">LEVEL 4</div><h3>An AI team</h3><div class="bar"><i style="width:100%"></i></div>
+        <p>Several focused agents, each with one job, running on triggers: content, posting, leads and support, 24/7.</p>
+        <div class="you"><b>You do:</b> the idea, and the final yes.</div></div>
+    </div>
+  </section>
+
+  <section id="level">
+    <div class="panel">
+      <div class="eyebrow mono">30-SECOND CHECK</div>
+      <h2>Which level are you at?</h2>
+      <p class="sub">Tick everything you already do this week.</p>
+      <div class="q" id="quiz">
+        <label><input type="checkbox" value="1"> I use ChatGPT or Claude to write or brainstorm.</label>
+        <label><input type="checkbox" value="2"> I upload my own files or examples so it writes in my style or builds documents.</label>
+        <label><input type="checkbox" value="3"> It's connected to at least one of my tools (Drive, Instagram, calendar, email) and does things there.</label>
+        <label><input type="checkbox" value="4"> Something runs on its own when a trigger happens (a comment, a DM, a form) without me opening a chat.</label>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="eyebrow mono">THE ROADMAP</div>
+    <h2>From Level 1 to Level 4 in 4 weeks</h2>
+    <p class="sub">About 1 hour a day. Each week ends with one thing that works, not one more course.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div>
+        <h3>Give your AI a brain about you <span class="when mono">WEEK 1 · LEVEL 2</span></h3>
+        <p>An AI that doesn't know your business writes generic content. Fix that once.</p>
+        <ul>
+          <li>Create one "business brief" document: who you help, what you sell, your prices, your tone, 10 posts or emails you're proud of.</li>
+          <li>Put it in a Claude Project or a ChatGPT custom GPT so every chat starts with it.</li>
+          <li>Ask it to turn one idea into a carousel, a Reel script and an email, then compare with what you'd write.</li>
+        </ul>
+        <div class="done"><span>Done when:</span> it writes a post you'd publish with only small edits.</div>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>Connect it to your tools <span class="when mono">WEEK 2 · LEVEL 3</span></h3>
+        <p>MCP lets the AI read and act in other apps instead of you copying and pasting.</p>
+        <ul>
+          <li>Connect the tools you already live in: Google Drive, your calendar, your social account.</li>
+          <li>Let it read your Instagram and tell you which posts worked and why.</li>
+          <li>Let it save drafts straight into a folder or a scheduler. You still press publish.</li>
+        </ul>
+        <div class="tools"><a href="/mcp-guide/">MCP guide</a><a href="/Claude-eyes/">Instagram Agent for Claude</a><a href="/youtube-agent/">YouTube Agent</a></div>
+        <div class="done"><span>Done when:</span> a week of posts goes from idea to scheduled draft without copy-paste.</div>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>Automate the money conversations <span class="when mono">WEEK 3 · LEVEL 3 → 4</span></h3>
+        <p>Leads come from comments and DMs. Answering them by hand is where most creators lose them.</p>
+        <ul>
+          <li>Set up comment-to-DM: someone comments a keyword, they get the link in their DM within seconds.</li>
+          <li>Add one follow-up question that qualifies them (like our "Reply AUDIT").</li>
+          <li>Write an FAQ answer sheet from your last 50 DMs and let the AI draft replies, then approve them.</li>
+        </ul>
+        <div class="done"><span>Done when:</span> a comment turns into a DM conversation without you touching it.</div>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>Turn it into a team <span class="when mono">WEEK 4 · LEVEL 4</span></h3>
+        <p>Split the work into agents with one job each, connected by triggers, with a human checkpoint where it matters.</p>
+        <ul>
+          <li>Give each agent its own instructions and tools (see the team below).</li>
+          <li>Connect them with triggers: new idea → content agent, approved draft → posting, new comment → lead agent.</li>
+          <li>Keep one approval step before anything public or anything that costs money.</li>
+          <li>Review once a week: what each agent did, what it got wrong, update its instructions.</li>
+        </ul>
+        <div class="done"><span>Done when:</span> your week is "send ideas, approve, check the numbers".</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow mono">LEVEL 4</div>
+    <h2>Your AI team</h2>
+    <p class="sub">Four agents cover what most creators and small businesses do every day.</p>
+    <div class="team">
+      <div class="agent"><div class="role mono">CREATES</div><h3>Content agent</h3><p>Turns your one-line idea into scripts, captions and carousels in your voice, using what already worked on your page.</p></div>
+      <div class="agent"><div class="role mono">POSTS</div><h3>Publishing agent</h3><p>Formats each piece for each platform, picks the time, and schedules it after your approval.</p></div>
+      <div class="agent"><div class="role mono">BRINGS CLIENTS</div><h3>Lead agent</h3><p>Answers keyword comments, sends the right link by DM, asks one qualifying question and flags the hot leads for you.</p></div>
+      <div class="agent"><div class="role mono">HANDLES SUPPORT</div><h3>Support agent</h3><p>Replies to common questions from your FAQ day and night, and hands anything unusual to you.</p></div>
+    </div>
+    <div class="note"><strong>Be realistic:</strong> "24/7" means the agents respond any time, not that nobody checks them. Keep a human approval step for anything public, any payment and any promise to a customer, and follow each platform's rules for automated messages.</div>
+  </section>
+
+  <section>
+    <h2>Start today, free</h2>
+    <div class="free">
+      <a href="/Hooks"><b>50+ scroll-stopping hooks</b><span>Your content agent's first training data.</span></a>
+      <a href="/Claude-eyes/"><b>Instagram Agent for Claude</b><span>Level 3: let Claude read your page and plan content.</span></a>
+      <a href="/youtube-agent/"><b>YouTube Agent</b><span>11 free Claude skills from idea to upload.</span></a>
+    </div>
+    <div class="cta" style="margin-top:22px">
+      <a class="btn" href="https://www.instagram.com/samfoundation1202/" target="_blank" rel="noopener">Follow for the next level</a>
+      <a class="btn ghost" href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">Sam Foundation on Facebook</a>
+    </div>
+    <p class="sub" style="margin-top:18px">Want us to check your page? Comment or message <b style="color:#fff">AUDIT</b> and we'll send you a 60-second voice note teardown.</p>
+  </section>
+</main>
+
+<footer>© Sam Foundation · <a href="/privacy-policy/">Privacy</a></footer>
+
+<script>
+(function(){
+  var boxes = document.querySelectorAll("#quiz input"), out = document.getElementById("result");
+  var text = {
+    0: "Start at <b>Week 1</b>: give your AI a brain about you. Everything else builds on it.",
+    1: "You're at <b>Level 1</b>. Go to <b>Week 1</b> and build your business brief.",
+    2: "You're at <b>Level 2</b>. Jump to <b>Week 2</b> and connect your tools with MCP.",
+    3: "You're at <b>Level 3</b>. Jump to <b>Week 3</b> and automate your comments and DMs.",
+    4: "You're already at <b>Level 4</b>. Use <b>Week 4</b> as a checklist: one job per agent, triggers, and one human approval step."
+  };
+  function update(){
+    var level = 0;
+    for (var i = 0; i < boxes.length; i++) { if (boxes[i].checked) level = Math.max(level, Number(boxes[i].value)); }
+    var any = Array.prototype.some.call(boxes, function(b){ return b.checked; });
+    out.innerHTML = text[any ? level : 0];
+    out.classList.toggle("show", any);
+  }
+  for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener("change", update);
+})();
+</script>
+</body>
+</html>

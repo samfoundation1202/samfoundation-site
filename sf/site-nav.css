@@ -57,3 +57,7 @@ body.sfn-lock{overflow:hidden}
 @media (max-width:560px){.sfn-menu{width:42px;height:42px;padding:0;justify-content:center;font-size:0;gap:0}body.sfn-on header.top .sf-wrap{gap:8px}body.sfn-on header.top .place{display:none}}
 @media (max-width:560px){body.sfn-on header.top .brand{white-space:nowrap}body.sfn-on header.top .sf-wrap>.sf-btn{padding:10px 12px;font-size:13px;white-space:nowrap}}
 @media (max-width:400px){body.sfn-on header.top .sf-wrap>.sf-btn~.sfn,body.sfn-on header.top .sf-wrap>.sfn~.sf-btn{flex:none}body.sfn-on header.top:has(.sf-wrap>.sf-btn) .brand{font-size:0;gap:0}}
+/* club header: its in-page links go into the shared menu's place; Member login stays on one line */
+body.sfn-on header.top .nav a.hide-sm{display:none!important}
+body.sfn-on header.top .nav .pillbtn{white-space:nowrap}
+@media (max-width:560px){body.sfn-on header.top .nav .pillbtn{padding:9px 12px;font-size:13px}}
