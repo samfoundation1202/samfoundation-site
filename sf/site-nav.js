@@ -5,7 +5,7 @@
    Labels: both languages when the page has the EN/DE switch (html[data-lang]), else the page language. */
 (function () {
   if (window.__sfnav) return; window.__sfnav = 1;
-  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/sf/site-nav.css?v=2"; document.head.appendChild(css);
+  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/sf/site-nav.css?v=3"; document.head.appendChild(css);
   var MENU = [
     { en: "Websites", de: "Websites", items: [
       { href: "/#projects", en: "Live projects", de: "Live-Projekte", sub_en: "Sites we built, running now", sub_de: "Unsere Seiten, live" },
@@ -117,13 +117,89 @@
       });
       document.addEventListener("click", function (e) { if (!nav.contains(e.target)) shut(null); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(null); });
-    } else {
-      var pill = document.createElement("button");
-      pill.type = "button"; pill.className = "sfn-pill"; pill.setAttribute("aria-expanded", "false"); pill.setAttribute("aria-controls", "sfn-panel");
-      pill.innerHTML = '<span class="sfn-mark">SF</span>' + (de ? "Sam Foundation · Menü" : "Sam Foundation · Menu");
-      document.body.appendChild(pill); toggles.push(pill); pill.addEventListener("click", openPanel);
     }
+    initDrawer(!row);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+  }
+
+  // Side drawer (Sam 2026-12-17): on pages without an SF header (style demos, trade, guides) a slim tab sits on the
+  // left edge; it opens a menu that slides in from the side, so the page keeps its own look. Desktop: also opens
+  // when the mouse rests at the left edge of the window (on every page). Phones: tap the tab or swipe in from the edge.
+  function initDrawer(withTab) {
+    var T = { home: de ? "Zurück zur Startseite" : "Back to home", here: de ? "Sie sind hier" : "You are here", menu: de ? "Menü" : "Menu",
+      close: de ? "Menü schließen" : "Close menu", hint: de ? "Sam Foundation Menü" : "Sam Foundation menu" };
+    var hereName = "";
+    MENU.forEach(function (g) { g.items.forEach(function (it) { if (!hereName && it.href && it.href === here) hereName = de ? it.de : it.en; }); });
+    if (!hereName) hereName = (document.title || "").split(/\s[|·–—-]\s|:\s/)[0];
+    var atHome = here === "/";
+    var d = document.createElement("aside");
+    d.className = "sfd"; d.id = "sfd"; d.setAttribute("aria-label", T.menu); d.hidden = true;
+    d.innerHTML = '<div class="sfd-top"><a class="sfd-brand" href="/"><span class="sfn-mark">SF</span>Sam Foundation</a>' +
+      '<button type="button" class="sfd-x" aria-label="' + T.close + '">×</button></div>' +
+      (atHome ? "" : '<a class="sfd-home" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + esc(T.home) + "</a>") +
+      (hereName && !atHome ? '<p class="sfd-here">' + esc(T.here) + ": <b>" + esc(hereName) + "</b></p>" : "") +
+      '<div class="sfd-groups">' + MENU.map(function (g) {
+        return '<details class="sfd-g"' + (groupHas(g) ? " open" : "") + "><summary>" + L(g) +
+          '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><div>' + list(g) + "</div></details>";
+      }).join("") + "</div>" +
+      '<a class="sfd-cta" href="' + CTA.href + '">' + L(CTA) + "</a>";
+    var scrim = document.createElement("div"); scrim.className = "sfd-scrim"; scrim.hidden = true;
+    document.body.appendChild(scrim); document.body.appendChild(d);
+    var tab = null;
+    if (withTab) {
+      tab = document.createElement("button");
+      tab.type = "button"; tab.className = "sfd-tab"; tab.setAttribute("aria-controls", "sfd"); tab.setAttribute("aria-expanded", "false");
+      tab.setAttribute("aria-label", T.hint);
+      tab.innerHTML = '<span class="sfn-mark">SF</span><span class="sfd-tl">' + esc(T.menu) + '</span><span class="sfd-tip" aria-hidden="true">' + esc(T.hint) + "</span>";
+      document.body.appendChild(tab);
+      tab.addEventListener("click", function () { open("click"); });
+      tab.addEventListener("mouseenter", function () { if (hov()) hoverOpen(); });
+      // first visit in this tab: the label peeks out once so people see where the menu is
+      var seen = false; try { seen = sessionStorage.getItem("sfd-seen") === "1"; sessionStorage.setItem("sfd-seen", "1"); } catch (e) {}
+      if (!seen && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        setTimeout(function () { tab.classList.add("peek"); setTimeout(function () { tab.classList.remove("peek"); }, 2600); }, 1200);
+      }
+    }
+    var mode = "", lastF = null, t = 0;
+    function hov() { return matchMedia("(hover:hover) and (pointer:fine)").matches; }
+    function open(m) {
+      clearTimeout(t);
+      if (mode) { if (m === "click" && mode === "hover") { mode = "click"; scrim.hidden = false; } return; }
+      mode = m; lastF = document.activeElement; d.hidden = false; scrim.hidden = m === "hover";
+      requestAnimationFrame(function () { d.classList.add("on"); scrim.classList.add("on"); });
+      if (tab) tab.setAttribute("aria-expanded", "true");
+      if (m !== "hover") d.querySelector(".sfd-x").focus({ preventScroll: true });
+    }
+    function close() {
+      if (!mode) return; var wasHover = mode === "hover"; mode = "";
+      d.classList.remove("on"); scrim.classList.remove("on");
+      setTimeout(function () { if (!mode) { d.hidden = true; scrim.hidden = true; } }, 260);
+      if (tab) tab.setAttribute("aria-expanded", "false");
+      if (!wasHover && lastF && lastF.focus) lastF.focus({ preventScroll: true });
+    }
+    function hoverOpen() { open("hover"); }
+    d.addEventListener("focusin", function () { if (mode === "hover") mode = "click"; });
+    d.addEventListener("click", function (e) { if (e.target.closest(".sfd-x") || e.target.closest("a")) close(); });
+    scrim.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    // desktop: mouse rests at the very left edge for a moment -> open
+    var et = 0;
+    document.addEventListener("mousemove", function (e) {
+      if (!hov()) return;
+      if (mode === "hover") { var w = d.getBoundingClientRect().right; if (e.clientX > w + 30) { if (!t) t = setTimeout(function () { t = 0; close(); }, 300); } else { clearTimeout(t); t = 0; } return; }
+      if (mode) return;
+      if (e.clientX <= 4) { if (!et) et = setTimeout(function () { et = 0; hoverOpen(); }, 220); }
+      else if (et) { clearTimeout(et); et = 0; }
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { if (et) { clearTimeout(et); et = 0; } });
+    // phones: swipe in from the left edge opens, swipe left on the drawer closes
+    var sx = -1, sy = 0;
+    document.addEventListener("touchstart", function (e) { var p = e.touches[0]; sx = (!mode && p.clientX < 22) || mode ? p.clientX : -1; sy = p.clientY; }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (sx < 0) return; var p = e.touches[0], dx = p.clientX - sx, dy = Math.abs(p.clientY - sy);
+      if (dy > 40) { sx = -1; return; }
+      if (!mode && dx > 50) { sx = -1; open("swipe"); } else if (mode && dx < -60) { sx = -1; close(); }
+    }, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
