@@ -1,4 +1,5 @@
-club/
+club/*
+!club/index.html
 tests/node_modules/
 tests/out/
 .DS_Store

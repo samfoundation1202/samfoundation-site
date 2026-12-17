@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam Foundation Club: weekly hooks, scripts and AI templates</title>
+<meta name="description" content="Join the Sam Foundation Club. New hooks and scripts every week, AI templates, live calls and done-with-you automation. Start with a 7-day free trial and pick what you pay.">
+<meta property="og:title" content="Sam Foundation Club">
+<meta property="og:description" content="New hooks, scripts and AI templates every week. 7-day free trial, pick what you pay.">
+<meta property="og:url" content="https://samfoundation.tech/club/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/sf/sf-tokens.css?v=2">
+<link rel="stylesheet" href="/sf/sf-base.css?v=2">
+<link rel="stylesheet" href="/club/club.css?v=5">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q1PRBX503"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2Q1PRBX503');</script>
+<style>
+.hero{padding:clamp(40px,7vw,88px) 0 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{text-align:center}.hero-copy .sf-lead{margin-left:auto;margin-right:auto}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){.hero-cta,.trust{justify-content:center}}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
+.rise{animation:rise .8s var(--sf-ease) both;animation-delay:calc(var(--i,0) * 110ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+/* Hero stage: this week's reel in a phone + posts dropping in */
+.stage{position:relative;height:560px;max-width:440px;margin:0 auto;width:100%}
+.phone{position:absolute;left:50%;top:0;transform:translateX(-50%);width:290px;aspect-ratio:9/16;border-radius:34px;padding:9px;background:#050506;border:1px solid var(--sf-line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#000}
+.phone-tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;background:var(--sf-surface);border:1px solid var(--sf-line);border-radius:var(--sf-pill);padding:6px 12px;color:var(--sf-text)}
+.phone-tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4f;margin-right:7px;animation:sf-ping 1.8s infinite}
+.drop{position:absolute;display:flex;align-items:center;gap:10px;width:230px;padding:10px 12px;border-radius:14px;background:rgba(20,20,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--sf-line);box-shadow:var(--sf-shadow);font-size:13px;line-height:1.3;animation:drop 12s var(--sf-ease) infinite both;animation-delay:var(--d)}
+.drop b{display:block;font-size:13px}
+.drop small{color:var(--sf-muted);font-size:11px}
+.drop .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--sf-accent-soft);border:1px solid var(--sf-accent-line);color:var(--sf-accent)}
+.drop .ic svg{width:16px;height:16px}
+.drop.lock .ic{background:rgba(255,255,255,.05);border-color:var(--sf-line);color:var(--sf-muted)}
+.d1{left:-6%;top:12%;--d:.4s}.d2{right:-2%;top:40%;--d:1.6s}.d3{left:-4%;top:70%;--d:2.8s}
+@keyframes drop{0%{opacity:0;transform:translateY(16px) scale(.96)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-8px)}}
+.new{position:absolute;top:-8px;right:-6px;font-size:10px;font-weight:800;letter-spacing:.05em;background:var(--sf-accent);color:var(--sf-on-accent);border-radius:var(--sf-pill);padding:2px 7px}
+@media (max-width:900px){.stage{height:520px}.d1{left:0}.d2{right:0}.d3{left:2%}}
+@media (max-width:420px){.phone{width:240px}.drop{width:200px;font-size:12px}.stage{height:450px}}
+.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sf-accent);margin-right:8px;vertical-align:middle}
+
+.tiers{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+@media (max-width:1060px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tiers{grid-template-columns:1fr}}
+.tier{display:flex;flex-direction:column;gap:14px;position:relative}
+.tier.featured{border-color:var(--sf-accent-line);background:var(--sf-accent-soft)}
+.tier .badge{position:absolute;top:-11px;left:22px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--sf-accent);color:var(--sf-on-accent);padding:3px 10px;border-radius:var(--sf-pill)}
+.tier-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.price small{font-size:15px;font-weight:500;color:var(--sf-muted);letter-spacing:0}
+.entry{font-size:var(--sf-fs-sm);color:var(--sf-muted);min-height:1.6em}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:9px;align-content:start;font-size:var(--sf-fs-sm);flex:1}
+.feat li{display:flex;gap:9px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--sf-accent-soft);border:1px solid var(--sf-accent-line);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.8' fill='none' stroke='%23FEC702' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px}
+.feat .plus{color:var(--sf-muted);font-size:var(--sf-fs-xs);text-transform:uppercase;letter-spacing:.06em}
+.feat .plus::before{display:none}
+.tier .sf-btn{width:100%}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.amt{font:inherit;font-weight:700;font-size:15px;color:var(--sf-text);background:var(--sf-surface);border:1px solid var(--sf-line);border-radius:10px;padding:9px 0;cursor:pointer}
+.amt[aria-pressed="true"]{background:var(--sf-accent);color:var(--sf-on-accent);border-color:transparent}
+.custom{display:flex;align-items:center;gap:8px;font-size:var(--sf-fs-sm);color:var(--sf-muted)}
+.custom .input{padding:8px 10px;width:96px}
+.seats{font-size:var(--sf-fs-xs);color:var(--sf-muted)}
+
+/* Weekly timeline: the line fills and each week pops in */
+.timeline{position:relative;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:34px}
+.timeline::before,.timeline::after{content:"";position:absolute;left:0;right:0;top:11px;height:2px;border-radius:2px;background:var(--sf-line)}
+.timeline::after{background:var(--sf-accent);transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--sf-ease)}
+.timeline.is-in::after,html:not(.sf-js) .timeline::after{transform:scaleX(1)}
+.week{position:relative}
+.week::before{content:"";position:absolute;top:-30px;left:22px;width:14px;height:14px;border-radius:50%;background:var(--sf-bg);border:2px solid var(--sf-accent);transform:scale(0);transition:transform .4s var(--sf-ease);transition-delay:calc(var(--i) * 380ms + .2s)}
+.timeline.is-in .week::before,html:not(.sf-js) .week::before{transform:scale(1)}
+.sf-js .timeline.sf-reveal{opacity:1;transform:none}
+.sf-js .timeline .week{opacity:0;transform:translateY(18px);transition:opacity .6s var(--sf-ease),transform .6s var(--sf-ease);transition-delay:calc(var(--i) * 380ms + .2s)}
+.sf-js .timeline.is-in .week{opacity:1;transform:none}
+.week b{display:block;font-size:var(--sf-fs-xs);color:var(--sf-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.week p{margin:6px 0 0;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
+.week .tagl{display:inline-block;margin-top:10px}
+@media (max-width:900px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline::before,.timeline::after{display:none}.week::before{display:none}}
+@media (max-width:520px){.timeline{grid-template-columns:1fr}}
+
+/* Inside the Club: a live preview of the members page, by level */
+.inside{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:900px){.inside{grid-template-columns:1fr}}
+.viewas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.viewas button{font:inherit;font-size:14px;font-weight:700;color:var(--sf-muted);background:var(--sf-card);border:1px solid var(--sf-line);border-radius:var(--sf-pill);padding:7px 14px;cursor:pointer;transition:background var(--sf-dur-1),color var(--sf-dur-1),transform var(--sf-dur-1)}
+.viewas button:hover{transform:translateY(-1px);color:var(--sf-text)}
+.viewas button[aria-pressed="true"]{background:var(--sf-accent);color:var(--sf-on-accent);border-color:transparent}
+.feed{border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:var(--sf-surface);padding:14px;display:grid;gap:10px;box-shadow:var(--sf-shadow)}
+.feed-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px;font-size:13px;color:var(--sf-muted)}
+.fpost{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--sf-card);border:1px solid var(--sf-line);overflow:hidden}
+.fpost .thumb{flex:none;width:54px;height:72px;border-radius:9px;background:#000 center/cover;position:relative}
+.fpost .thumb::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;opacity:.9}
+.fpost .t{min-width:0}
+.fpost b{display:block;font-size:15px;line-height:1.3}
+.fpost small{color:var(--sf-muted);font-size:12px}
+.fpost .body{transition:filter .5s var(--sf-ease),opacity .5s var(--sf-ease)}
+.fpost .lockv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--sf-text);background:rgba(11,11,12,.55);opacity:0;pointer-events:none;transition:opacity .45s var(--sf-ease)}
+.fpost .lockv svg{width:16px;height:16px;color:var(--sf-accent)}
+.fpost.locked .body{filter:blur(6px);opacity:.5}
+.fpost.locked .lockv{opacity:1}
+.fpost.just{animation:unlock .7s var(--sf-ease)}
+@keyframes unlock{0%{box-shadow:0 0 0 0 rgba(254,199,2,.5)}100%{box-shadow:0 0 0 14px rgba(254,199,2,0)}}
+
+.price span{display:inline-block}
+.price .bump{animation:bump .35s var(--sf-ease)}
+@keyframes bump{0%{transform:translateY(-10px);opacity:0}100%{transform:none;opacity:1}}
+.tier{transition:transform var(--sf-dur-1) var(--sf-ease),border-color var(--sf-dur-1)}
+.tier:hover{transform:translateY(-4px);border-color:var(--sf-accent-line)}
+
+.ladder{display:grid;gap:10px}
+.rung{display:flex;gap:14px;align-items:center}
+.rung .bar{height:10px;border-radius:var(--sf-pill);background:var(--sf-accent);opacity:.9}
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{border:1px solid var(--sf-line);border-radius:var(--sf-radius);background:var(--sf-card);padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--sf-muted)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:10px 0 0;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
+.center{text-align:center}
+#checkoutMsg{max-width:680px;margin:18px auto 0}
+</style>
+<script defer src="/sf/site-nav.js?v=4"></script>
+</head>
+<body>
+<div class="sf-glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="sf-wrap">
+    <a class="brand" href="/"><span class="mark">SF</span>Sam Foundation</a>
+    <nav class="nav" aria-label="Club">
+      <a class="hide-sm" href="#levels">Levels</a>
+      <a class="hide-sm" href="#weekly">Every week</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="pillbtn" href="/club/login/" id="loginLink">Member login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="sf-wrap hero-grid">
+      <div class="hero-copy">
+        <span class="sf-eyebrow rise" style="--i:0"><i></i>New posts every week</span>
+        <h1 class="sf-h1 rise" style="--i:1">The Sam Foundation <span class="sf-grad-text">Club</span></h1>
+        <p class="sf-lead rise" style="--i:2">Every week: new hooks with a short video showing them in action, AI templates you can copy, and the automation playbooks we use for our own clients. Start free for 7 days and pick what you pay.</p>
+        <div class="hero-cta rise" style="--i:3">
+          <a class="sf-btn" href="#levels">Start your free week</a>
+          <a class="sf-btn sf-btn--ghost" href="#inside">See inside</a>
+        </div>
+        <div class="trust rise" style="--i:4"><span>Cancel anytime</span><span>Secure payment by Stripe</span><span>13 years of team experience</span></div>
+      </div>
+      <div class="stage rise" style="--i:2" data-loop aria-label="This week in the Club">
+        <div class="phone">
+          <video id="heroVid" src="/club/media/club-hero-loop-v1.mp4" poster="/club/media/club-hero-loop-v1.jpg" autoplay muted loop playsinline preload="auto" aria-label="This week's hook video"></video>
+          <span class="phone-tag"><i></i>This week: the before and after hook</span>
+        </div>
+        <div class="drop d1"><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>5 hooks + scripts</b><small>Week 1 · Club</small></span></div>
+        <div class="drop d2"><span class="new">NEW</span><span class="ic"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>60-second audit prompt</b><small>Week 2 · Club</small></span></div>
+        <div class="drop d3 lock"><span class="ic"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span><b>Comment-to-DM blueprint</b><small>Week 3 · Silver and above</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-section" id="inside" style="padding-top:clamp(48px,7vw,80px)">
+    <div class="sf-wrap inside">
+      <div>
+        <span class="sf-tag sf-reveal">Inside the Club</span>
+        <h2 class="sf-h2 sf-reveal" style="--i:1">See exactly what each level unlocks.</h2>
+        <p class="sf-lead sf-reveal" style="--i:2">This is the members page. Tap a level to see what opens. Every level keeps everything below it.</p>
+        <div class="viewas sf-reveal" style="--i:3" role="group" aria-label="View the members page as">
+          <button type="button" data-view="1" aria-pressed="true">Club</button>
+          <button type="button" data-view="2" aria-pressed="false">Silver</button>
+          <button type="button" data-view="3" aria-pressed="false">Gold</button>
+          <button type="button" data-view="4" aria-pressed="false">Platinum</button>
+        </div>
+      </div>
+      <div class="feed sf-reveal" style="--i:2" id="feed">
+        <div class="feed-top"><span>My Club</span><span id="feedLevel" class="lvl">Club · level 1</span></div>
+        <div class="fpost" data-min="1"><div class="body" style="display:flex;gap:12px;align-items:center"><span class="thumb" style="background-image:url(/club/media/hook5-before-after-k7m2q.jpg)"></span><span class="t"><b>5 hooks for local businesses</b><small>Hooks · with Sam's video for each</small></span></div><span class="lockv"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+        <div class="fpost" data-min="1"><div class="body"><span class="t"><b>The 60-second page audit prompt</b><small>AI template · copy into Claude or ChatGPT</small></span></div><span class="lockv"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+        <div class="fpost locked" data-min="2"><div class="body"><span class="t"><b>Comment-to-DM blueprint for Facebook</b><small>Blueprint · plus the weekly live call</small></span></div><span class="lockv"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Silver and above</span></div>
+        <div class="fpost locked" data-min="3"><div class="body"><span class="t"><b>Book your bot setup and 1:1</b><small>Gold · we set it up on your page</small></span></div><span class="lockv"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Gold and above</span></div>
+        <div class="fpost locked" data-min="4"><div class="body"><span class="t"><b>Your 3-month growth plan</b><small>Platinum · landing page + AI agent with you</small></span></div><span class="lockv"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Platinum only</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-section" id="levels" style="padding-top:40px">
+    <div class="sf-wrap">
+      <div class="center">
+        <span class="sf-tag sf-reveal">Membership levels</span>
+        <h2 class="sf-h2 sf-reveal" style="--i:1">Start small. Go deeper when you are ready.</h2>
+        <p class="sf-lead sf-reveal" style="--i:2;margin:0 auto 34px">Every level gets everything from the levels below it. Higher levels add live help and work we do with you.</p>
+      </div>
+
+      <div class="tiers">
+        <article class="sf-card tier sf-reveal featured" data-level="1" style="--i:0">
+          <span class="badge">7 days free</span>
+          <div class="tier-head"><h3 class="sf-h3" style="margin:0">Club</h3><span class="lvl">Level 1</span></div>
+          <div><div class="price"><span id="l1price">$15</span><small> / month</small></div><div class="entry">You pick the amount. No entry fee.</div></div>
+          <div>
+            <div class="amounts" role="group" aria-label="Monthly amount">
+              <button type="button" class="amt" data-amt="5" aria-pressed="false">$5</button>
+              <button type="button" class="amt" data-amt="10" aria-pressed="false">$10</button>
+              <button type="button" class="amt" data-amt="15" aria-pressed="true">$15</button>
+              <button type="button" class="amt" data-amt="25" aria-pressed="false">$25</button>
+            </div>
+            <label class="custom" style="margin-top:8px">Or your own: $ <input class="input" id="customAmt" type="number" min="5" max="500" step="1" inputmode="numeric" placeholder="20"></label>
+          </div>
+          <ul class="feat">
+            <li>New hooks and scripts every week</li>
+            <li>AI templates and prompts to copy</li>
+            <li>Monthly live Q&amp;A (recording)</li>
+            <li>Early access to our tools</li>
+          </ul>
+          <button class="sf-btn" type="button" data-join="1">Start 7 days free</button>
+          <p class="small" style="margin:0">Card needed. Cancel before day 7 and you pay nothing.</p>
+        </article>
+
+        <article class="sf-card tier sf-reveal" data-level="2" style="--i:1">
+          <div class="tier-head"><h3 class="sf-h3" style="margin:0">Silver</h3><span class="lvl l2">Level 2</span></div>
+          <div><div class="price">$39<small> / month</small></div><div class="entry">+ $49 one-time entry</div></div>
+          <ul class="feat">
+            <li class="plus">Everything in Club, plus</li>
+            <li>Weekly live group call</li>
+            <li>Full library of templates and automation blueprints (Claude, n8n)</li>
+            <li>One page audit every month</li>
+          </ul>
+          <button class="sf-btn sf-btn--ghost" type="button" data-join="2">Join Silver</button>
+        </article>
+
+        <article class="sf-card tier sf-reveal" data-level="3" style="--i:2">
+          <div class="tier-head"><h3 class="sf-h3" style="margin:0">Gold</h3><span class="lvl l3">Level 3</span></div>
+          <div><div class="price">$149<small> / month</small></div><div class="entry">+ $299 one-time entry</div></div>
+          <ul class="feat">
+            <li class="plus">Everything in Silver, plus</li>
+            <li>We set up a comment-to-DM bot on your page</li>
+            <li>30-minute 1:1 call every month</li>
+            <li>Priority feedback on your content</li>
+          </ul>
+          <button class="sf-btn sf-btn--ghost" type="button" data-join="3">Join Gold</button>
+        </article>
+
+        <article class="sf-card tier sf-reveal" data-level="4" style="--i:3">
+          <div class="tier-head"><h3 class="sf-h3" style="margin:0">Platinum</h3><span class="lvl l4">Level 4</span></div>
+          <div><div class="price">$149<small> / month</small></div><div class="entry">+ $999 one-time entry</div></div>
+          <ul class="feat">
+            <li class="plus">Everything in Gold, plus</li>
+            <li>We build with you: a landing page and an AI agent for your business</li>
+            <li>A 3-month growth plan, reviewed every month</li>
+            <li>Direct line to the team</li>
+          </ul>
+          <button class="sf-btn sf-btn--ghost" type="button" data-join="4">Join Platinum</button>
+          <div class="seats" id="seats">Only 10 seats</div>
+        </article>
+      </div>
+      <p class="msg" id="checkoutMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="sf-section" id="weekly">
+    <div class="sf-wrap">
+      <span class="sf-tag sf-reveal">Every week</span>
+      <h2 class="sf-h2 sf-reveal" style="--i:1">A new post lands every week.</h2>
+      <p class="sf-lead sf-reveal" style="--i:2">One month in the Club looks like this. Each post shows the level it is for.</p>
+      <div class="timeline sf-reveal">
+        <div class="sf-card week" style="--i:0"><b>Week 1</b><h3 class="sf-h3">Hooks and scripts</h3><p>Five new hooks, each with a short script and a video of the hook in action.</p><span class="lvl tagl">Club</span></div>
+        <div class="sf-card week" style="--i:1"><b>Week 2</b><h3 class="sf-h3">AI template</h3><p>A prompt or template you copy into Claude or ChatGPT, like a page audit or a caption writer.</p><span class="lvl tagl">Club</span></div>
+        <div class="sf-card week" style="--i:2"><b>Week 3</b><h3 class="sf-h3">Automation blueprint</h3><p>A step-by-step flow, like comment-to-DM or lead follow-up.</p><span class="lvl l2 tagl">Silver and above</span></div>
+        <div class="sf-card week" style="--i:3"><b>Week 4</b><h3 class="sf-h3">Live Q&amp;A</h3><p>Bring your questions. Silver and above join live; Club members get the recording.</p><span class="lvl tagl">Club: recording</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-section" id="faq">
+    <div class="sf-wrap">
+      <span class="sf-tag sf-reveal">Questions</span>
+      <h2 class="sf-h2 sf-reveal" style="--i:1">Before you join</h2>
+      <div class="faq sf-reveal" style="--i:2">
+        <details><summary>How does the free week work?</summary><p>The Club level is free for 7 days. You add a card, and if you cancel before day 7 you pay nothing. After that you pay the monthly amount you picked.</p></details>
+        <details><summary>Why do I pick my own price for the Club?</summary><p>We want anyone to be able to join, wherever they live. Pay $5 if that is what works for you, or more if you want to support the work. Everyone at this level gets the same posts.</p></details>
+        <details><summary>What is the entry fee?</summary><p>Silver, Gold and Platinum include live calls and work we do with you, so there is a one-time entry fee on top of the monthly price. You pay it once, when you join.</p></details>
+        <details><summary>Can I cancel or change my card?</summary><p>Yes. Log in, open your member page and press "Manage billing". You can cancel anytime; you keep access until the end of the month you paid for.</p></details>
+        <details><summary>Can I move up a level later?</summary><p>Yes. Message us on <a href="https://m.me/1322082717660422" target="_blank" rel="noopener">Messenger</a> and we will move you up.</p></details>
+        <details><summary>I forgot my password.</summary><p>Open <a href="/club/forgot/">Forgot password</a>, type the email you joined with, and we email you a link to choose a new one.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sf-wrap">
+    <a class="brand" href="/"><span class="mark">SF</span>Sam Foundation</a>
+    <nav aria-label="Footer">
+      <a href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">Facebook</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/imprint/">Imprint</a>
+    </nav>
+    <span>&copy; 2026 Sam Foundation</span>
+  </div>
+</footer>
+
+<script src="/sf/sf-motion.js?v=2"></script>
+<script src="/club/club-app.js?v=5"></script>
+<script>
+(function () {
+  var msg = document.getElementById("checkoutMsg");
+  var amount = 15;
+  var custom = document.getElementById("customAmt");
+  var price = document.getElementById("l1price");
+  function setPrice(t) { if (price.textContent === t) return; price.textContent = t; price.classList.remove("bump"); void price.offsetWidth; price.classList.add("bump"); }
+
+  // Hero video: respect reduced motion (poster only) and pause when off-screen
+  var vid = document.getElementById("heroVid");
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (vid) {
+    if (still) { vid.removeAttribute("autoplay"); vid.pause(); }
+    else if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? vid.play().catch(function () {}) : vid.pause(); }); }).observe(vid);
+  }
+
+  // "Inside the Club": view the members page as each level
+  var feedLevel = document.getElementById("feedLevel");
+  var NAMES = { 1: "Club", 2: "Silver", 3: "Gold", 4: "Platinum" };
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lv = Number(b.dataset.view);
+      document.querySelectorAll("[data-view]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      feedLevel.textContent = NAMES[lv] + " · level " + lv; feedLevel.className = "lvl" + (lv > 1 ? " l" + lv : "");
+      document.querySelectorAll(".fpost").forEach(function (fp, i) {
+        var open = Number(fp.dataset.min) <= lv, was = !fp.classList.contains("locked");
+        fp.classList.toggle("locked", !open);
+        if (open && !was) setTimeout(function () { fp.classList.remove("just"); void fp.offsetWidth; fp.classList.add("just"); }, i * 90);
+      });
+    });
+  });
+
+  if (SFClub.getToken()) { var l = document.getElementById("loginLink"); l.textContent = "My Club"; l.href = "/club/members/"; }
+  if (/[?&]canceled=1/.test(location.search)) SFClub.showMsg(msg, "Checkout was canceled. Nothing was charged. Pick a level whenever you are ready.", "info");
+
+  document.querySelectorAll(".amt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      amount = Number(b.dataset.amt); custom.value = "";
+      document.querySelectorAll(".amt").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      setPrice("$" + amount);
+    });
+  });
+  custom.addEventListener("input", function () {
+    var v = Math.round(Number(custom.value));
+    document.querySelectorAll(".amt").forEach(function (x) { x.setAttribute("aria-pressed", String(!custom.value && Number(x.dataset.amt) === amount)); });
+    if (custom.value) setPrice("$" + (v || 0));
+  });
+
+  document.querySelectorAll("[data-join]").forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      var level = Number(btn.dataset.join);
+      var body = { level: level };
+      if (level === 1) {
+        var a = custom.value ? Math.round(Number(custom.value)) : amount;
+        if (!(a >= 5 && a <= 500)) { SFClub.showMsg(msg, "Pick an amount between $5 and $500."); custom.focus(); return; }
+        body.amount = a;
+      }
+      var label = btn.textContent;
+      document.querySelectorAll("[data-join]").forEach(function (b) { b.disabled = true; });
+      btn.textContent = "Opening checkout...";
+      SFClub.showMsg(msg, "", "info");
+      try {
+        var d = await SFClub.api("/api/club/checkout", { method: "POST", body: body, auth: false,
+          onSlow: function () { SFClub.showMsg(msg, "Waking up our server. The first click can take up to a minute.", "info"); } });
+        if (window.gtag) gtag("event", "begin_checkout", { club_level: level, value: body.amount || null });
+        location.href = d.url;
+      } catch (e) {
+        SFClub.showMsg(msg, e.message);
+        document.querySelectorAll("[data-join]").forEach(function (b) { b.disabled = false; });
+        btn.textContent = label;
+      }
+    });
+  });
+
+  // Seats left for Platinum (also wakes the server early, so checkout is faster)
+  SFClub.api("/api/club/plans", { auth: false }).then(function (d) {
+    var p = (d.levels || []).filter(function (l) { return l.level === 4; })[0];
+    if (p && p.seatsLeft != null) {
+      document.getElementById("seats").textContent = p.seatsLeft > 0 ? p.seatsLeft + " of " + p.seats + " seats left" : "Full right now. Message us to join the waitlist.";
+      if (p.seatsLeft === 0) { var b = document.querySelector('[data-join="4"]'); b.disabled = true; b.textContent = "Full"; }
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
