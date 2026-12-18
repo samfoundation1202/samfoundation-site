@@ -696,6 +696,11 @@ footer .totop{grid-row:3;grid-column:2;padding:0}
 footer .sf-wrap>span{grid-row:3;grid-column:1}
 }
 /* ---------- DM bot ---------- */
+.bot-copy .steps{margin:4px 0 26px}
+.bot-own{margin-top:clamp(56px,8vw,96px);padding-top:clamp(40px,6vw,64px);border-top:1px solid var(--sf-line)}
+.bot-own .sf-h2{margin:10px 0 22px}
+.bot-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.bot-row{grid-template-columns:1fr}}
 .bot{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
 @media (max-width:900px){.bot{grid-template-columns:1fr;gap:28px}}
 .bot-copy .sf-lead{margin-bottom:22px}
@@ -1211,47 +1216,21 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
 
   <!-- Free audit -->
   <section class="sf-section" id="audit">
-    <div class="sx-scene" data-sx="audit"><div class="sx-stage">
-    <div class="sf-wrap audit">
-      <div>
-        <span class="sf-tag sf-reveal">Free page audit</span>
-        <h2 class="sf-h2 sf-reveal" style="--i:1"><span class="swap-txt">Comment or DM</span><span class="cdm" aria-hidden="true">Comment</span> AUDIT.<br>Get your page reviewed for free.</h2>
-        <p class="sf-lead sf-reveal" style="--i:2">We look at your Instagram or Facebook page and tell you what works, what to fix first, and how, in a short voice note.</p>
-        <div class="cta sf-reveal" style="--i:6" >
-          <a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-dm"/></svg>DM AUDIT on Facebook</a>
-          <a class="sf-btn sf-btn--ghost" href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>See our posts</a>
-        </div>
-      </div>
-
-      <ol class="steps">
-          <li class="sf-reveal" style="--i:3"><span class="n">1</span><div><b><span class="swap-txt">Comment or DM</span><span class="cdm" aria-hidden="true">Comment</span> "AUDIT"</b><span>On any of our <a href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">Facebook posts</a>, or straight in our Facebook inbox.</span></div></li>
-          <li class="sf-reveal" style="--i:4"><span class="n">2</span><div><b>Send your page link or @</b><span>So we know which page to look at.</span></div></li>
-          <li class="sf-reveal" style="--i:5"><span class="n">3</span><div><b>Get your audit</b><span>A private audit page with a 60-second voice note and the one fix to do first.</span></div></li>
-      </ol>
-      <div class="sx-wave" aria-hidden="true"><span>0:00</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div></div>
-  </section>
-
-  <!-- DM bot -->
-  <section class="sf-section" id="bot">
     <div class="sf-wrap">
       <div class="bot">
         <div class="bot-copy">
-          <span class="sf-tag sf-reveal">Comment-to-DM bot</span>
-          <h2 class="sf-h2 sf-reveal" style="--i:1"><span class="swap-txt">PRICE, MENU or BOOK comments become conversations.</span><span class="cdm-vis" aria-hidden="true"><span class="cdm" data-words="PRICE,MENU,BOOK">PRICE</span> comments<br>become <span class="sf-grad-text">conversations</span>.</span></h2>
-          <p class="sf-lead sf-reveal" style="--i:2">Someone comments a keyword on your post. In seconds they get a private message with what you promised, a reply under their comment, and one friendly follow-up. Try it here.</p>
-          <ul class="bot-points">
-            <li class="sf-reveal" style="--i:3"><i>1</i><span><b>You pick the keywords.</b> PRICE, MENU, BOOK: one word per offer.</span></li>
-            <li class="sf-reveal" style="--i:4"><i>2</i><span><b>The bot answers in seconds,</b> privately and under the comment, so others comment too.</span></li>
-            <li class="sf-reveal" style="--i:5"><i>3</i><span><b>Every lead lands in one list,</b> ready for you to reply by hand.</span></li>
-          </ul>
+          <span class="sf-tag sf-reveal">Free audit &middot; runs on our DM bot</span>
+          <h2 class="sf-h2 sf-reveal" style="--i:1"><span class="swap-txt">Comment or DM</span><span class="cdm" aria-hidden="true">Comment</span> AUDIT.<br>Our bot answers in <span class="sf-grad-text">seconds</span>.</h2>
+          <p class="sf-lead sf-reveal" style="--i:2">Get your Instagram or Facebook page reviewed for free: what works, what to fix first, and how, in a short voice note. The first reply comes from the same comment-to-DM bot we build for businesses.</p>
+          <ol class="steps">
+            <li class="sf-reveal" style="--i:3"><span class="n">1</span><div><b><span class="swap-txt">Comment or DM</span><span class="cdm" aria-hidden="true">Comment</span> "AUDIT"</b><span>On any of our <a href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">Facebook posts</a>, or straight in our Facebook inbox.</span></div></li>
+            <li class="sf-reveal" style="--i:4"><span class="n">2</span><div><b>The bot replies, you send your page</b><span>A private message arrives in seconds. Reply with your page link or @.</span></div></li>
+            <li class="sf-reveal" style="--i:5"><span class="n">3</span><div><b>Get your audit</b><span>A private audit page with a 60-second voice note and the one fix to do first.</span></div></li>
+          </ol>
           <div class="cta sf-reveal" style="--i:6">
-            <a class="sf-btn" href="#bot-plans">See plans <svg><use href="#i-arrow"/></svg></a>
-            <a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener" data-early="growth">Get early access <svg><use href="#i-arrow"/></svg></a>
+            <a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-dm"/></svg>DM AUDIT on Facebook</a>
+            <a class="sf-btn sf-btn--ghost" href="#bot">Get this bot <svg><use href="#i-arrow"/></svg></a>
           </div>
-          <p class="bot-live sf-reveal" style="--i:7">See it live: comment AUDIT on any of our <a href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener">Facebook posts</a> and watch the private reply arrive.</p>
-          <p class="bot-live sf-reveal" style="--i:8">On YouTube, nothing is posted on its own: the bot drafts each reply, you read it and tap Approve, and only then it goes up under the comment.</p>
         </div>
 
         <div class="sf-reveal" style="--i:2">
@@ -1279,6 +1258,17 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
           </div>
           <p class="sim-note">A demo with sample words. Your bot uses your keywords and your messages.</p>
         </div>
+      </div>
+
+      <div class="bot-own" id="bot">
+        <span class="sf-tag sf-reveal">Comment-to-DM bot</span>
+        <h3 class="sf-h2 sf-reveal" style="--i:1">Want the same on your page?</h3>
+        <ul class="bot-points bot-row">
+          <li class="sf-reveal" style="--i:2"><i>1</i><span><b>You pick the keywords.</b> PRICE, MENU, BOOK: one word per offer.</span></li>
+          <li class="sf-reveal" style="--i:3"><i>2</i><span><b>The bot answers in seconds,</b> privately and under the comment, so others comment too.</span></li>
+          <li class="sf-reveal" style="--i:4"><i>3</i><span><b>Every lead lands in one list,</b> ready for you to reply by hand.</span></li>
+        </ul>
+        <p class="bot-live sf-reveal" style="--i:5">On YouTube, nothing is posted on its own: the bot drafts each reply, you read it and tap Approve, and only then it goes up under the comment.</p>
       </div>
 
       <div class="plans" id="bot-plans">
