@@ -168,6 +168,8 @@ footer{border-top:1px solid var(--line)}
 .fch a{border:1px solid var(--line);background:rgba(255,255,255,.02)}
 .fch a:hover{border-color:rgba(224,185,121,.5)}
 
+.tap{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(closest-side,rgba(224,185,121,.25),transparent);pointer-events:none;z-index:40;animation:tap .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tap{from{opacity:1;scale:.2}to{opacity:0;scale:1.6}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -184,7 +186,8 @@ body.ptr #glow,body.ptr #ring,body.ptr #dot{opacity:1}
 .grid,.feature{perspective:900px}
 .card{transform-style:preserve-3d}
 .card.tilt{transition:transform .12s linear,border-color .3s}
-.card.tilt:before{opacity:1}
+.card.tilt:before,.card.lit:before{opacity:1}
+.card.lit{border-color:rgba(224,185,121,.55)}
 .ticker{cursor:ew-resize}
 
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
@@ -367,6 +370,35 @@ body.ptr #glow,body.ptr #ring,body.ptr #dot{opacity:1}
       tk.addEventListener("pointerleave", function(){ tAn.playbackRate = 1; }); }
   }
 
+  // ---------- touch / phone interaction ----------
+  var G = {x:0, y:0};   // device tilt, -1..1 (Android gives it freely; iOS stays at 0 without a permission prompt)
+  if (!rm && !fine) {
+    addEventListener("deviceorientation", function(e){ if (e.gamma == null) return; G.x = Math.max(-1, Math.min(1, e.gamma / 30)); G.y = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); }, {passive:true});
+    // a gold ripple wherever the finger taps
+    addEventListener("pointerdown", function(e){ var r = document.createElement("span"); r.className = "tap"; r.setAttribute("aria-hidden","true"); r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; document.body.appendChild(r); setTimeout(function(){ r.remove(); }, 750); }, {passive:true});
+    // hero: letters dodge the finger, content leans with the phone tilt
+    var T = {x:-999, y:-999, on:false}, hero2 = document.querySelector(".hero"), intro2 = hero2.querySelector(".intro"), chs2 = [].slice.call(wm.querySelectorAll(".ch")), jx = 0, jy = 0;
+    function tp(e){ var q = e.touches[0]; if (q) { T.x = q.clientX; T.y = q.clientY; T.on = true; } }
+    hero2.addEventListener("touchstart", tp, {passive:true}); hero2.addEventListener("touchmove", tp, {passive:true});
+    hero2.addEventListener("touchend", function(){ T.on = false; }, {passive:true});
+    (function par2(){ jx += (G.x * -14 - jx) * .08; jy += (G.y * -10 - jy) * .08; intro2.style.translate = jx.toFixed(2) + "px " + jy.toFixed(2) + "px";
+      chs2.forEach(function(c){ var f = 0, dx = 0, dy = 0, d = 1;
+        if (T.on) { var b = c.getBoundingClientRect(); dx = b.left + b.width / 2 - T.x; dy = b.top + b.height / 2 - T.y; d = Math.hypot(dx, dy) || 1; f = Math.max(0, 1 - d / 140); }
+        c.style.translate = f ? (dx / d * f * 18).toFixed(1) + "px " + (dy / d * f * 18 - f * 10).toFixed(1) + "px" : "0px 0px"; c.style.scale = (1 + f * .2).toFixed(3); });
+      requestAnimationFrame(par2); })();
+    // scrolling drives the rest: cards tip as they pass, the ticker and logo ring speed up with the scroll
+    var cards = [].slice.call(document.querySelectorAll(".card")), tk2 = document.querySelector(".ticker .track"), tA2 = tk2.getAnimations ? tk2.getAnimations()[0] : null,
+        oS = document.querySelector(".orb svg"), oA = oS && oS.getAnimations ? oS.getAnimations()[0] : null, lastY = scrollY, vel = 0;
+    (function scr(){ var dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .2; var vh = innerHeight;
+      if (tA2) tA2.playbackRate = 1 + Math.max(-9, Math.min(9, vel * .5));
+      if (oA) oA.playbackRate = 1 + Math.min(10, Math.abs(vel) * .6);
+      cards.forEach(function(c){ if (!c.classList.contains("in")) return; var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+        c.style.rotate = "x " + (p * 9).toFixed(2) + "deg"; c.style.setProperty("--mx", (50 + G.x * 40) + "%"); c.style.setProperty("--my", (50 - p * 60) + "%");
+        c.classList.toggle("lit", Math.abs(p) < .35); });
+      requestAnimationFrame(scr); })();
+  }
+
   // living sound waves (hero + closing band): the lines bend toward the pointer, dust flees from it, sparks trail it
   function waves(id, strong){
     var cv = document.getElementById(id); if (!cv) return; var cx = cv.getContext("2d"), w, h, dpr, t = 0, vis = true, pull = 0, energy = 0, mx = -1, my = 0, sx = 0, sy = 0, lx = null, ly = null;
@@ -408,12 +440,14 @@ body.ptr #glow,body.ptr #ring,body.ptr #dot{opacity:1}
       for (var j = 0; j < 14; j++) { var bx = ((j / 14 + t * .02) % 1) * w, by = baseY(L[0], 0, bx), bg = Math.exp(-Math.pow((bx - sx) / R, 2)) * pull; by += (sy - by) * bg * .78;
         cx.beginPath(); cx.fillStyle = "rgba(255,232,190," + (.35 + .5 * Math.sin(t * 2 + j) ** 2) + ")"; cx.arc(bx, by, 2.2 + bg * 2, 0, 6.283); cx.fill(); }
     }
-    var on = false;
-    function loop(){ pull += ((on ? 1 : 0) - pull) * .06; if (vis) { t += .012; draw(); } requestAnimationFrame(loop); }
+    var on = false, ghost = !fine;
+    function loop(){
+      if (ghost && !on) { mx = w * (.5 + .38 * Math.sin(t * .55) + G.x * .2); my = h * ((strong ? (w < 700 ? .7 : .66) : .5) + .1 * Math.sin(t * 1.3) + G.y * .08); energy = Math.max(energy, .25); }
+      pull += ((on ? 1 : ghost ? .7 : 0) - pull) * .06; if (vis) { t += .012; draw(); } requestAnimationFrame(loop); }
     size(); seed(); addEventListener("resize", function(){ size(); seed(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(cv);
     function at(e){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (!on) { sx = mx; sy = my; } on = true;
+      if (!on && !ghost) { sx = mx; sy = my; } on = true;
       if (lx !== null) { var sp = Math.hypot(mx - lx, my - ly); energy = Math.min(1.4, energy + sp / 140);
         for (var k = 0; k < Math.min(4, sp / 8); k++) sparks.length < 160 && sparks.push({x:mx, y:my, vx:(Math.random() - .5) * 3 + (mx - lx) * .08, vy:(Math.random() - .5) * 3 + (my - ly) * .08, l:1}); }
       lx = mx; ly = my; }
@@ -421,6 +455,9 @@ body.ptr #glow,body.ptr #ring,body.ptr #dot{opacity:1}
     host.addEventListener("pointermove", at, {passive:true}); host.addEventListener("pointerdown", at, {passive:true});
     host.addEventListener("pointerleave", function(){ on = false; lx = null; });
     host.addEventListener("pointerup", function(e){ if (e.pointerType !== "mouse") { on = false; lx = null; } });
+    function tw(e){ var q = e.touches[0]; if (q) at(q); }
+    host.addEventListener("touchstart", tw, {passive:true}); host.addEventListener("touchmove", tw, {passive:true});
+    host.addEventListener("touchend", function(){ on = false; lx = null; }, {passive:true});
     if (rm) { t = 2; draw(); return; }
     loop();
   }
