@@ -102,7 +102,7 @@ h3{font-size:1.35rem;line-height:1.22;letter-spacing:-.02em}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .card{--mx:50%;--my:0%;position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:26px 24px 24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(224,185,121,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(224,185,121,.24),transparent 50%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:rgba(224,185,121,.55);transform:translateY(-4px)}
 .card:hover:before{opacity:1}
 .card.wide{grid-column:span 2}
@@ -154,13 +154,29 @@ footer{border-top:1px solid var(--line)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+/* pointer layer: glow, cursor ring, tilt (fine pointers only) */
+#glow,#ring,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s}
+#glow{width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(closest-side,rgba(224,185,121,.16),rgba(224,185,121,.05) 55%,transparent);mix-blend-mode:screen;z-index:5}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--gold);border-radius:50%;transition:opacity .4s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(224,185,121,.12);border-color:var(--gold2)}
+#dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold2)}
+body.ptr #glow,body.ptr #ring,body.ptr #dot{opacity:1}
+.wm .ch{transition:translate .35s cubic-bezier(.2,.8,.2,1),scale .35s cubic-bezier(.2,.8,.2,1)}
+.intro{will-change:translate}
+.grid,.feature{perspective:900px}
+.card{transform-style:preserve-3d}
+.card.tilt{transition:transform .12s linear,border-color .3s}
+.card.tilt:before{opacity:1}
+.ticker{cursor:ew-resize}
+
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}.feature{grid-template-columns:1fr}.orb{width:120px}nav a:nth-child(3){display:none}.scrollcue{display:none}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.wm .ch,.lines span,.cta,.rv{opacity:1!important;transform:none!important}.wm>span>.ch{color:var(--gold);background:none}.tl i{transform:scaleY(var(--h))}}
+@media (prefers-reduced-motion:reduce){#glow,#ring,#dot{display:none}*,*:before,*:after{animation:none!important;transition:none!important}.wm .ch,.lines span,.cta,.rv{opacity:1!important;transform:none!important}.wm>span>.ch{color:var(--gold);background:none}.tl i{transform:scaleY(var(--h))}}
 </style>
 </head>
 <body id="start">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
+<div id="glow" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 <div class="draft">Gestaltungsentwurf von Sam Foundation · Inhalte und Links wie auf NPBPlus.de</div>
 <header id="hd"><div class="wrap top">
   <a class="brand" href="#start">NPB<span>Plus</span><small>.de</small></a>
@@ -281,9 +297,55 @@ footer{border-top:1px solid var(--line)}
     c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
   });
 
-  // living sound waves (hero + closing band); the pointer makes them swell
+  // ---------- pointer interaction ----------
+  var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var P = {x:-999, y:-999, vx:0, vy:0, on:false};
+  addEventListener("pointermove", function(e){ P.vx = e.clientX - P.x; P.vy = e.clientY - P.y; P.x = e.clientX; P.y = e.clientY; if (fine && e.pointerType === "mouse" && !P.on) { P.on = true; document.body.classList.add("ptr"); } }, {passive:true});
+  document.addEventListener("pointerleave", function(){ P.on = false; document.body.classList.remove("ptr"); });
+
+  if (!rm && fine) {
+    // glow + cursor ring follow the mouse
+    var glow = document.getElementById("glow"), ring = document.getElementById("ring"), dot = document.getElementById("dot"), gx = 0, gy = 0, rx = 0, ry = 0;
+    (function follow(){ gx += (P.x - gx) * .08; gy += (P.y - gy) * .08; rx += (P.x - rx) * .22; ry += (P.y - ry) * .22;
+      glow.style.transform = "translate(" + gx + "px," + gy + "px)"; ring.style.transform = "translate(" + rx + "px," + ry + "px)"; dot.style.transform = "translate(" + P.x + "px," + P.y + "px)";
+      requestAnimationFrame(follow); })();
+    document.addEventListener("pointerover", function(e){ ring.classList.toggle("big", !!e.target.closest("a,button,.card,.orb")); });
+
+    // hero: content drifts against the mouse, letters of the wordmark dodge it
+    var hero = document.querySelector(".hero"), intro = hero.querySelector(".intro"), chs = [].slice.call(wm.querySelectorAll(".ch")), ix = 0, iy = 0;
+    (function par(){ var r = hero.getBoundingClientRect(), inside = P.y > r.top && P.y < r.bottom;
+      var tx = inside ? -(P.x / innerWidth - .5) * 34 : 0, ty = inside ? -((P.y - r.top) / r.height - .5) * 22 : 0;
+      ix += (tx - ix) * .07; iy += (ty - iy) * .07; intro.style.translate = ix.toFixed(2) + "px " + iy.toFixed(2) + "px";
+      chs.forEach(function(c){ var b = c.getBoundingClientRect(), dx = b.left + b.width / 2 - P.x, dy = b.top + b.height / 2 - P.y, d = Math.hypot(dx, dy), f = inside ? Math.max(0, 1 - d / 220) : 0;
+        c.style.translate = f ? (dx / (d || 1) * f * 26).toFixed(1) + "px " + (dy / (d || 1) * f * 26 - f * 14).toFixed(1) + "px" : "0px 0px"; c.style.scale = (1 + f * .18).toFixed(3); });
+      requestAnimationFrame(par); })();
+
+    // cards tilt in 3D toward the mouse, spotlight follows
+    [].forEach.call(document.querySelectorAll(".card"), function(c){
+      c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        c.classList.add("tilt"); c.style.transform = "rotateX(" + (-py * 12).toFixed(2) + "deg) rotateY(" + (px * 14).toFixed(2) + "deg) translateY(-6px)"; });
+      c.addEventListener("pointerleave", function(){ c.classList.remove("tilt"); c.style.transform = ""; });
+    });
+
+    // magnetic buttons and logo orb
+    [].forEach.call(document.querySelectorAll(".button,.orb"), function(m){
+      var k = m.classList.contains("orb") ? .25 : .3;
+      m.addEventListener("pointermove", function(e){ var r = m.getBoundingClientRect(); m.style.translate = ((e.clientX - r.left - r.width / 2) * k).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * k).toFixed(1) + "px"; });
+      m.addEventListener("pointerleave", function(){ m.style.translate = ""; });
+    });
+    var orb = document.querySelector(".orb");
+    if (orb && orb.animate) { var ringTxt = orb.querySelector("svg").getAnimations ? orb.querySelector("svg").getAnimations()[0] : null;
+      orb.addEventListener("pointerenter", function(){ ringTxt && (ringTxt.playbackRate = 6); }); orb.addEventListener("pointerleave", function(){ ringTxt && (ringTxt.playbackRate = 1); }); }
+
+    // ticker: the mouse steers speed and direction
+    var tk = document.querySelector(".ticker"), tr = tk.querySelector(".track"), tAn = tr.getAnimations ? tr.getAnimations()[0] : null;
+    if (tAn) { tk.addEventListener("pointermove", function(e){ var r = tk.getBoundingClientRect(); tAn.playbackRate = ((e.clientX - r.left) / r.width - .5) * 8; });
+      tk.addEventListener("pointerleave", function(){ tAn.playbackRate = 1; }); }
+  }
+
+  // living sound waves (hero + closing band): the lines bend toward the pointer, dust flees from it, sparks trail it
   function waves(id, strong){
-    var cv = document.getElementById(id); if (!cv) return; var cx = cv.getContext("2d"), w, h, dpr, t = 0, amp = 1, target = 1, vis = true, mx = .7;
+    var cv = document.getElementById(id); if (!cv) return; var cx = cv.getContext("2d"), w, h, dpr, t = 0, vis = true, pull = 0, energy = 0, mx = -1, my = 0, sx = 0, sy = 0, lx = null, ly = null;
     function size(){ dpr = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
     var L = [
       {c:"rgba(224,185,121,", a:.85, f:1.4, s:.9,  y:.62, k:46, wd:2.2},
@@ -292,26 +354,49 @@ footer{border-top:1px solid var(--line)}
       {c:"rgba(242,203,141,", a:.35, f:3.2, s:1.3, y:.58, k:22, wd:1},
       {c:"rgba(79,163,214,",  a:.3,  f:1.8, s:-1.1,y:.74, k:30, wd:1}
     ];
+    var dust = [], sparks = [];
+    function seed(){ dust = []; var n = Math.round(Math.min(90, w * h / 14000)); for (var i = 0; i < n; i++) dust.push({x:Math.random() * w, y:Math.random() * h, ox:0, oy:0, r:Math.random() * 1.6 + .6, p:Math.random() * 6.3}); }
+    function baseY(l, li, x){ var p = x / w, env = Math.sin(p * Math.PI) * .6 + .4;
+      return h * (l.y + (strong ? (w < 700 ? .16 : .12) : 0)) + Math.sin(p * l.f * 6.283 + t * l.s) * l.k * env * (strong ? 1 : .7) + Math.sin(p * 17 + t * 2 + li) * 4 * env; }
     function draw(){
-      cx.clearRect(0,0,w,h); amp += (target - amp) * .05;
+      cx.clearRect(0,0,w,h); sx += (mx - sx) * .12; sy += (my - sy) * .12; energy *= .94;
+      var R = Math.max(110, w * .13);
+      if (pull > .01) { var g = cx.createRadialGradient(sx, sy, 0, sx, sy, R * 1.6); g.addColorStop(0, "rgba(224,185,121," + (.22 * pull) + ")"); g.addColorStop(1, "rgba(224,185,121,0)"); cx.fillStyle = g; cx.fillRect(0, 0, w, h); }
       L.forEach(function(l, li){
-        cx.beginPath(); cx.lineWidth = l.wd; cx.strokeStyle = l.c + l.a + ")";
-        for (var x = 0; x <= w; x += 6) {
-          var p = x / w, env = Math.sin(p * Math.PI) * .6 + .4, near = Math.exp(-Math.pow((p - mx) * 3, 2)) * (amp - 1) * 1.4;
-          var y = h * (l.y + (strong ? (w < 700 ? .16 : .12) : 0)) + Math.sin(p * l.f * 6.283 + t * l.s) * l.k * env * (strong ? 1 : .7) * (1 + near) + Math.sin(p * 17 + t * 2 + li) * 4 * env;
+        cx.beginPath(); cx.lineWidth = l.wd + pull * 1.2; cx.strokeStyle = l.c + Math.min(1, l.a + pull * .2) + ")";
+        for (var x = 0; x <= w; x += 5) {
+          var y = baseY(l, li, x), gs = Math.exp(-Math.pow((x - sx) / R, 2)) * pull;
+          y += (sy - y) * gs * (.78 - li * .09) + Math.sin((x - sx) * .045 - t * 9 + li) * energy * 26 * gs;
           x === 0 ? cx.moveTo(x, y) : cx.lineTo(x, y);
         }
         cx.stroke();
       });
-      // glowing particles on the gold line
-      for (var i = 0; i < 14; i++) { var px = ((i / 14 + t * .02) % 1) * w, pp = px / w, py = h * (L[0].y + (strong ? (w < 700 ? .16 : .12) : 0)) + Math.sin(pp * L[0].f * 6.283 + t * L[0].s) * L[0].k * (Math.sin(pp * Math.PI) * .6 + .4) * (strong ? 1 : .7);
-        cx.beginPath(); cx.fillStyle = "rgba(255,232,190," + (.35 + .5 * Math.sin(t * 2 + i) ** 2) + ")"; cx.arc(px, py, 2.2, 0, 6.283); cx.fill(); }
+      // dust: drifts, scatters away from the pointer and floats back
+      dust.forEach(function(d){ var px = d.x + d.ox, py = d.y + d.oy, dx = px - sx, dy = py - sy, dd = Math.hypot(dx, dy) || 1;
+        if (pull > .05 && dd < 150) { var f = (1 - dd / 150) * 9 * pull; d.ox += dx / dd * f; d.oy += dy / dd * f; }
+        d.ox *= .93; d.oy *= .93; d.y -= .15; if (d.y < -5) { d.y = h + 5; d.x = Math.random() * w; }
+        cx.beginPath(); cx.fillStyle = "rgba(242,203,141," + (.25 + .35 * Math.sin(t * 2 + d.p) ** 2) + ")"; cx.arc(d.x + d.ox, d.y + d.oy, d.r, 0, 6.283); cx.fill(); });
+      // sparks behind a moving pointer
+      for (var i = sparks.length - 1; i >= 0; i--) { var s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += .04; s.l -= .025;
+        if (s.l <= 0) { sparks.splice(i, 1); continue; }
+        cx.beginPath(); cx.fillStyle = "rgba(255,226,170," + s.l + ")"; cx.arc(s.x, s.y, 2.4 * s.l + .4, 0, 6.283); cx.fill(); }
+      // glowing beads riding the gold line
+      for (var j = 0; j < 14; j++) { var bx = ((j / 14 + t * .02) % 1) * w, by = baseY(L[0], 0, bx), bg = Math.exp(-Math.pow((bx - sx) / R, 2)) * pull; by += (sy - by) * bg * .78;
+        cx.beginPath(); cx.fillStyle = "rgba(255,232,190," + (.35 + .5 * Math.sin(t * 2 + j) ** 2) + ")"; cx.arc(bx, by, 2.2 + bg * 2, 0, 6.283); cx.fill(); }
     }
-    function loop(){ if (vis) { t += .012; draw(); } requestAnimationFrame(loop); }
-    size(); addEventListener("resize", size);
+    var on = false;
+    function loop(){ pull += ((on ? 1 : 0) - pull) * .06; if (vis) { t += .012; draw(); } requestAnimationFrame(loop); }
+    size(); seed(); addEventListener("resize", function(){ size(); seed(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(cv);
-    cv.parentNode.addEventListener("pointermove", function(e){ var r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; target = 1.9; });
-    cv.parentNode.addEventListener("pointerleave", function(){ target = 1; });
+    function at(e){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!on) { sx = mx; sy = my; } on = true;
+      if (lx !== null) { var sp = Math.hypot(mx - lx, my - ly); energy = Math.min(1.4, energy + sp / 140);
+        for (var k = 0; k < Math.min(4, sp / 8); k++) sparks.length < 160 && sparks.push({x:mx, y:my, vx:(Math.random() - .5) * 3 + (mx - lx) * .08, vy:(Math.random() - .5) * 3 + (my - ly) * .08, l:1}); }
+      lx = mx; ly = my; }
+    var host = cv.parentNode;
+    host.addEventListener("pointermove", at, {passive:true}); host.addEventListener("pointerdown", at, {passive:true});
+    host.addEventListener("pointerleave", function(){ on = false; lx = null; });
+    host.addEventListener("pointerup", function(e){ if (e.pointerType !== "mouse") { on = false; lx = null; } });
     if (rm) { t = 2; draw(); return; }
     loop();
   }
