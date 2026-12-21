@@ -26,6 +26,78 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q1PRBX503"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2Q1PRBX503');</script>
 <script defer src="/sf/site-nav.js?v=4"></script>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.sv-hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,9vh,110px) 0 clamp(40px,7vh,80px)}
+.sv-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 340px at var(--mx,70%) var(--my,30%),rgba(254,199,2,.13),transparent 65%);transition:background .2s}
+.sv-hero::after{content:"SERVICES";position:absolute;right:-1vw;bottom:-4vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:21vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.09);pointer-events:none}
+html[data-lang="de"] .sv-hero::after{content:"LEISTUNGEN";font-size:15vw}
+.sv-kick{font-family:var(--sf-font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sf-accent)}
+.sv-hero h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(50px,6.8vw,108px);line-height:.9;letter-spacing:.005em;color:#f4efe7;margin:18px 0 22px;max-width:13ch}
+.sv-hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.sv-hero.is-in h1 .w{opacity:1;transform:none}
+.sv-hero h1 em{font-style:normal;color:var(--sf-accent)}
+.sv-hero .sf-lead{max-width:56ch}
+.sv-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.sv-idx{border-top:1px solid var(--sf-line)}
+.sv-i{position:relative;isolation:isolate;display:grid;grid-template-columns:44px 1fr auto 22px;gap:14px;align-items:center;padding:17px 6px;border-bottom:1px solid var(--sf-line);color:inherit;text-decoration:none;overflow:hidden}
+.sv-i::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sf-accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.sv-i:hover::before,.sv-i:focus-visible::before{transform:scaleY(1)}
+.sv-in{font-family:var(--sf-font-mono);font-size:13px;color:var(--sf-muted)}
+.sv-it{font-weight:700;font-size:clamp(17px,1.6vw,20px);transition:transform .35s}
+.sv-ip{font-size:14px;color:var(--sf-muted);white-space:nowrap}.sv-ip b{color:var(--sf-text)}
+.sv-ia svg{width:20px;height:20px;transition:transform .35s}
+.sv-i:hover *,.sv-i:focus-visible *{color:#111!important}
+.sv-i:hover .sv-it{transform:translateX(8px)}.sv-i:hover .sv-ia svg{transform:translateX(4px)}
+.sv-s{position:relative;overflow:hidden;padding:clamp(64px,11vh,130px) 0;border-top:1px solid var(--sf-line)}
+.sv-s::before{content:attr(data-n);position:absolute;right:-2vw;bottom:-7vw;font-family:'Anton',Impact,sans-serif;font-size:38vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.08);pointer-events:none;transform:translateY(var(--sy,0px))}
+.sv-flip::before{right:auto;left:-2vw}
+.sv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,84px);align-items:center}
+.sv-flip .sv-txt{order:2}
+.sv-k{font-family:var(--sf-font-mono);font-size:13px;color:var(--sf-muted);letter-spacing:.1em}.sv-k b{color:var(--sf-accent);font-weight:400}
+.sv-h{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,6.2vw,100px);line-height:.92;color:#f4efe7;margin:12px 0 18px;letter-spacing:.005em}
+.sv-sub{color:var(--sf-muted);font-size:var(--sf-fs-md);max-width:46ch;margin:0 0 22px}
+.sv-pts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.sv-pts li{position:relative;padding-left:30px;font-size:var(--sf-fs-sm)}
+.sv-pts li::before{content:"";position:absolute;left:0;top:.55em;width:16px;height:2px;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sv-s.is-in .sv-pts li::before{transform:scaleX(1)}
+.sv-s.is-in .sv-pts li:nth-child(2)::before{transition-delay:.12s}.sv-s.is-in .sv-pts li:nth-child(3)::before{transition-delay:.24s}
+.sv-buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding-top:22px;border-top:1px solid var(--sf-line)}
+.sv-price{display:flex;align-items:baseline;gap:6px}.sv-price small{color:var(--sf-muted);font-size:14px}
+.sv-price b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(40px,4.4vw,58px);line-height:1;color:var(--sf-accent)}
+.sv-cta{display:flex;flex-wrap:wrap;gap:10px}
+.sv-pic{position:relative;display:block;perspective:1100px;color:inherit;text-decoration:none}
+.sv-frame{display:block;border-radius:var(--sf-radius-lg);overflow:hidden;border:1px solid var(--sf-line);box-shadow:0 40px 90px rgba(0,0,0,.5);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;clip-path:inset(12% 0 12% 0 round 24px)}
+.sv-s.is-in .sv-frame{clip-path:inset(0 0 0 0 round 24px);transition:transform .5s cubic-bezier(.2,.8,.2,1),clip-path 1.1s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.sv-pic:hover .sv-frame{border-color:var(--sf-accent-line)}
+.sv-frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.sv-s.is-in .sv-frame img{transform:scale(1.01)}
+.sv-fact{position:absolute;left:-18px;bottom:-22px;display:flex;flex-direction:column;padding:14px 18px;border-radius:16px;background:rgba(10,10,11,.88);border:1px solid var(--sf-accent-line);backdrop-filter:blur(8px);font-size:13px;color:var(--sf-muted);opacity:0;transform:translateY(16px);transition:opacity .6s .5s,transform .8s .5s cubic-bezier(.2,.8,.2,1)}
+.sv-flip .sv-fact{left:auto;right:-18px}
+.sv-fact b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#f4efe7}
+.sv-s.is-in .sv-fact{opacity:1;transform:none}
+.sv-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:h}
+.sv-st{position:relative;padding:26px 22px 24px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:var(--sf-card);overflow:hidden}
+.sv-st::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.sv-how.is-in .sv-st::after{transform:scaleX(1)}.sv-how.is-in .sv-st:nth-child(2)::after{transition-delay:.2s}.sv-how.is-in .sv-st:nth-child(3)::after{transition-delay:.4s}
+.sv-st b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:48px;line-height:1;color:var(--sf-accent);margin-bottom:14px}
+.sv-st h3{margin:0 0 6px;font-size:var(--sf-fs-lg)}.sv-st p{margin:0;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
+.sv-vat{margin-top:16px;font-size:13px;color:var(--sf-muted)}
+.sv-fin{position:relative;overflow:hidden;isolation:isolate;padding:clamp(32px,6vw,72px);border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);background:radial-gradient(700px 380px at 0% 0%,rgba(254,199,2,.12),transparent 60%),var(--sf-card)}
+.sv-fin::after{content:"HELLO";position:absolute;right:-2%;bottom:-20%;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(120px,22vw,300px);color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.12);pointer-events:none}
+.sv-fin h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(42px,6.4vw,92px);line-height:.94;color:#f4efe7;margin:12px 0 16px;max-width:14ch}
+.sv-fin .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:900px){
+ .sv-top,.sv-g{grid-template-columns:1fr}.sv-flip .sv-txt{order:0}
+ .sv-pic{margin:6px 0 20px}.sv-fact,.sv-flip .sv-fact{left:12px;right:auto;bottom:-18px}
+ .sv-how{grid-template-columns:1fr}
+ .sv-i{grid-template-columns:34px 1fr auto;padding:15px 4px}.sv-ia{display:none}
+ .sv-s::before{font-size:60vw;bottom:-10vw}
+}
+@media (prefers-reduced-motion:reduce){
+ .sv-hero h1 .w,.sv-frame,.sv-frame img,.sv-fact,.sv-pts li::before,.sv-st::after{transition:none!important;transform:none!important;opacity:1!important;clip-path:none!important}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="sf-wrap">
@@ -39,50 +111,94 @@
 </div></header>
 <main id="main">
 
-<section class="hero" data-loop><div class="sf-wrap">
+<section class="sv-hero"><div class="sf-wrap sv-top">
   <div>
-    <span class="sf-tag"><span class="l-en">Services</span><span class="l-de" lang="de">Leistungen</span></span>
-    <h1><span class="l-en">Everything that brings you clients, <em>as a fixed package</em>.</span><span class="l-de" lang="de">Alles, was dir Kunden bringt, <em>als festes Paket</em>.</span></h1>
+    <span class="sv-kick"><span class="l-en">Services · 04</span><span class="l-de" lang="de">Leistungen · 04</span></span>
+    <h1><span class="l-en"><span class="w" style="transition-delay:0ms">Everything</span> <span class="w" style="transition-delay:70ms">that</span> <span class="w" style="transition-delay:140ms">brings</span> <span class="w" style="transition-delay:210ms">you</span> <em><span class="w" style="transition-delay:0ms">clients.</span></em></span><span class="l-de" lang="de"><span class="w" style="transition-delay:0ms">Alles,</span> <span class="w" style="transition-delay:70ms">was</span> <span class="w" style="transition-delay:140ms">dir</span> <em><span class="w" style="transition-delay:0ms">Kunden</span></em> <span class="w" style="transition-delay:0ms">bringt.</span></span></h1>
     <p class="sf-lead"><span class="l-en">Websites, reels, a comment-to-DM bot and an AI follow-up agent. Every package has a live demo, a fixed price and a date. Buy online, pay with Stripe.</span><span class="l-de" lang="de">Websites, Reels, ein Kommentar-zu-DM-Bot und ein KI-Follow-up-Agent. Jedes Paket hat eine Live-Demo, einen festen Preis und ein Datum. Online kaufen, mit Stripe zahlen.</span></p>
-    <div class="cta"><a class="sf-btn" href="#all"><span class="l-en">See all services</span><span class="l-de" lang="de">Alle Leistungen ansehen</span></a><a class="sf-btn sf-btn--ghost" href="/#projects"><span class="l-en">Our work</span><span class="l-de" lang="de">Unsere Projekte</span></a></div>
   </div>
-  <div><div class="flow" data-loop role="img" aria-label="Example: a new lead is scored 87, a reply is drafted and approved by the owner.">
-  <div class="fl f1"><small><span class="l-en">New lead</span><span class="l-de" lang="de">Neuer Lead</span></small><b>Anna · <span class="l-en">hair salon</span><span class="l-de" lang="de">Friseursalon</span></b><p><span class="l-en">“What does a website cost for my salon?”</span><span class="l-de" lang="de">„Was kostet eine Website für meinen Salon?“</span></p></div>
-  <div class="fl f2"><small><span class="l-en">Score</span><span class="l-de" lang="de">Bewertung</span></small><b class="score">87</b><p><span class="l-en">Business owner, clear need, asks for price</span><span class="l-de" lang="de">Inhaberin, klarer Bedarf, fragt nach Preis</span></p></div>
-  <div class="fl f3"><small><span class="l-en">Draft in your voice</span><span class="l-de" lang="de">Entwurf in deinem Ton</span></small><p><span class="l-en">Hi Anna, for a salon our coaching-style site fits well…</span><span class="l-de" lang="de">Hi Anna, für einen Salon passt unsere Website gut…</span></p><div class="fb"><span class="ok"><span class="l-en">Approve</span><span class="l-de" lang="de">Freigeben</span></span><span><span class="l-en">Edit</span><span class="l-de" lang="de">Ändern</span></span><span><span class="l-en">Reject</span><span class="l-de" lang="de">Ablehnen</span></span></div></div>
-  <div class="fl f4"><b>✓ <span class="l-en">Approved and sent</span><span class="l-de" lang="de">Freigegeben und gesendet</span></b></div>
-</div></div>
+  <nav class="sv-idx" aria-label="Services">
+      <a class="sv-i" href="#websites"><span class="sv-in">01</span><span class="sv-it"><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></span><span class="sv-ip"><span class="l-en">from</span><span class="l-de" lang="de">ab</span> <b>690 €</b><span class="l-en"></span><span class="l-de" lang="de"></span></span><span class="sv-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="sv-i" href="#social-media"><span class="sv-in">02</span><span class="sv-it"><span class="l-en">Social media</span><span class="l-de" lang="de">Social Media</span></span><span class="sv-ip"><span class="l-en">from</span><span class="l-de" lang="de">ab</span> <b>490 €</b><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></span><span class="sv-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="sv-i" href="#dm-automation"><span class="sv-in">03</span><span class="sv-it"><span class="l-en">Comment-to-DM bot</span><span class="l-de" lang="de">Kommentar-zu-DM-Bot</span></span><span class="sv-ip"><span class="l-en">from</span><span class="l-de" lang="de">ab</span> <b>9 €</b><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></span><span class="sv-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="sv-i" href="#ai-follow-up"><span class="sv-in">04</span><span class="sv-it"><span class="l-en">AI follow-up agent</span><span class="l-de" lang="de">KI-Follow-up-Agent</span></span><span class="sv-ip"><span class="l-en">from</span><span class="l-de" lang="de">ab</span> <b>990 €</b><span class="l-en"></span><span class="l-de" lang="de"></span></span><span class="sv-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </nav>
 </div></section>
-<section class="sf-section" id="all"><div class="sf-wrap">
-  <span class="sf-tag sf-reveal"><span class="l-en">Packages</span><span class="l-de" lang="de">Pakete</span></span>
-  <h2 class="sf-h2 sf-reveal"><span class="l-en">Four services. One checkout.</span><span class="l-de" lang="de">Vier Leistungen. Eine Kasse.</span></h2>
-  <p class="sf-lead sf-reveal"><span class="l-en">All prices are final prices in EUR: no VAT is charged (small business, § 19 UStG).</span><span class="l-de" lang="de">Alle Preise sind Endpreise in EUR: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></p>
-  <div class="products four">
-    <article class="prod sf-card sf-card--hover sf-reveal">
-      <div class="shot thumb"><img src="/sf/work/p/coach-home.jpg" alt="" loading="lazy" width="640" height="400"></div>
-      <h3><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></h3><p><span class="l-en">Event page, coaching site or online shop, live in 2 to 14 days.</span><span class="l-de" lang="de">Event-Seite, Coaching-Website oder Onlineshop, live in 2 bis 14 Tagen.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="690">690 €</span><span class="tper"><span class="l-en"></span><span class="l-de" lang="de"></span></span></div></div>
-      <div class="btns"><a class="sf-btn" href="/services/websites/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a></div>
-    </article>
-    <article class="prod sf-card sf-card--hover sf-reveal">
-      <div class="shot thumb"><img src="/sf/work/p/reel-club-h2-v1.jpg" alt="" loading="lazy" width="640" height="400"></div>
-      <h3><span class="l-en">Social media</span><span class="l-de" lang="de">Social Media</span></h3><p><span class="l-en">Reels that stop the scroll, every week: hooks, scripts, editing and publishing on up to 4 platforms.</span><span class="l-de" lang="de">Reels, die das Scrollen stoppen, jede Woche: Hooks, Skripte, Schnitt und Veröffentlichung auf bis zu 4 Plattformen.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="490">490 €</span><span class="tper"><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></span></div></div>
-      <div class="btns"><a class="sf-btn" href="/services/social-media/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a></div>
-    </article>
-    <article class="prod sf-card sf-card--hover sf-reveal">
-      <div class="shot thumb"><img src="/sf/work/p/svc-dm.jpg" alt="" loading="lazy" width="640" height="400"></div>
-      <h3><span class="l-en">Comment-to-DM bot</span><span class="l-de" lang="de">Kommentar-zu-DM-Bot</span></h3><p><span class="l-en">Every keyword comment gets a private reply in seconds, and every lead lands in one list.</span><span class="l-de" lang="de">Jeder Keyword-Kommentar bekommt in Sekunden eine private Antwort, und jeder Lead landet in einer Liste.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="9">9 €</span><span class="tper"><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></span></div></div>
-      <div class="btns"><a class="sf-btn" href="/services/dm-automation/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a></div>
-    </article>
-    <article class="prod sf-card sf-card--hover sf-reveal">
-      <div class="shot thumb"><img src="/sf/work/p/svc-agent.jpg" alt="" loading="lazy" width="640" height="400"></div>
-      <h3><span class="l-en">AI follow-up agent</span><span class="l-de" lang="de">KI-Follow-up-Agent</span></h3><p><span class="l-en">An AI agent that scores every lead and drafts the follow-up in your voice. Nothing is sent before you approve.</span><span class="l-de" lang="de">Ein KI-Agent, der jeden Lead bewertet und das Follow-up in deinem Ton schreibt. Nichts geht raus, bevor du freigibst.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="990">990 €</span><span class="tper"><span class="l-en"></span><span class="l-de" lang="de"></span></span></div></div>
-      <div class="btns"><a class="sf-btn" href="/services/ai-follow-up/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a></div>
-    </article>
+
+<section class="sv-s" id="websites" data-n="01"><div class="sf-wrap sv-g">
+  <div class="sv-txt">
+    <span class="sv-k"><b>01</b> / 04</span>
+    <h2 class="sv-h"><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></h2>
+    <p class="sv-sub"><span class="l-en">Event page, coaching site or online shop, live in 2 to 14 days.</span><span class="l-de" lang="de">Event-Seite, Coaching-Website oder Onlineshop, live in 2 bis 14 Tagen.</span></p>
+    <ul class="sv-pts"><li><span class="l-en">The finished design, adapted to your brand: logo, colours, fonts</span><span class="l-de" lang="de">Das fertige Design, angepasst an deine Marke: Logo, Farben, Schriften</span></li><li><span class="l-en">Works on every phone, tablet and desktop</span><span class="l-de" lang="de">Funktioniert auf jedem Handy, Tablet und Desktop</span></li><li><span class="l-en">Booking, sign-up or payment set up</span><span class="l-de" lang="de">Buchung, Anmeldung oder Zahlung eingerichtet</span></li></ul>
+    <div class="sv-buy">
+      <div class="sv-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="690">690 €</b><small><span class="l-en"></span><span class="l-de" lang="de"></span></small></div>
+      <div class="sv-cta"><a class="sf-btn" href="/services/websites/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="/services/demo/pizzeria/"><span class="l-en">See a live demo</span><span class="l-de" lang="de">Live-Demo ansehen</span></a></div>
+    </div>
   </div>
+  <a class="sv-pic" href="/services/websites/" aria-hidden="true" tabindex="-1">
+    <span class="sv-frame"><img src="/sf/work/p/coach-home.jpg" alt="" loading="lazy" width="640" height="400"></span>
+    <span class="sv-fact"><b>2–14</b><span class="l-en">days to live</span><span class="l-de" lang="de">Tage bis live</span></span>
+  </a>
+</div></section>
+<section class="sv-s sv-flip" id="social-media" data-n="02"><div class="sf-wrap sv-g">
+  <div class="sv-txt">
+    <span class="sv-k"><b>02</b> / 04</span>
+    <h2 class="sv-h"><span class="l-en">Social media</span><span class="l-de" lang="de">Social Media</span></h2>
+    <p class="sv-sub"><span class="l-en">Reels that stop the scroll, every week: hooks, scripts, editing and publishing on up to 4 platforms.</span><span class="l-de" lang="de">Reels, die das Scrollen stoppen, jede Woche: Hooks, Skripte, Schnitt und Veröffentlichung auf bis zu 4 Plattformen.</span></p>
+    <ul class="sv-pts"><li><span class="l-en">A content plan with hooks for your niche</span><span class="l-de" lang="de">Ein Content-Plan mit Hooks für deine Nische</span></li><li><span class="l-en">Scripts you can read in one take</span><span class="l-de" lang="de">Skripte, die du in einem Take sprechen kannst</span></li><li><span class="l-en">Editing with captions, music and cover</span><span class="l-de" lang="de">Schnitt mit Untertiteln, Musik und Cover</span></li></ul>
+    <div class="sv-buy">
+      <div class="sv-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="490">490 €</b><small><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></small></div>
+      <div class="sv-cta"><a class="sf-btn" href="/services/social-media/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="/services/plan/"><span class="l-en">Build your plan</span><span class="l-de" lang="de">Plan zusammenstellen</span></a></div>
+    </div>
+  </div>
+  <a class="sv-pic" href="/services/social-media/" aria-hidden="true" tabindex="-1">
+    <span class="sv-frame"><img src="/sf/work/p/reel-club-h2-v1.jpg" alt="" loading="lazy" width="640" height="400"></span>
+    <span class="sv-fact"><b>up to 4</b><span class="l-en">platforms per plan</span><span class="l-de" lang="de">Plattformen pro Plan</span></span>
+  </a>
+</div></section>
+<section class="sv-s" id="dm-automation" data-n="03"><div class="sf-wrap sv-g">
+  <div class="sv-txt">
+    <span class="sv-k"><b>03</b> / 04</span>
+    <h2 class="sv-h"><span class="l-en">Comment-to-DM bot</span><span class="l-de" lang="de">Kommentar-zu-DM-Bot</span></h2>
+    <p class="sv-sub"><span class="l-en">Every keyword comment gets a private reply in seconds, and every lead lands in one list.</span><span class="l-de" lang="de">Jeder Keyword-Kommentar bekommt in Sekunden eine private Antwort, und jeder Lead landet in einer Liste.</span></p>
+    <ul class="sv-pts"><li><span class="l-en">Keywords you choose, each with its own message</span><span class="l-de" lang="de">Keywords nach deiner Wahl, jedes mit eigener Nachricht</span></li><li><span class="l-en">Private reply in seconds plus a public reply under the comment</span><span class="l-de" lang="de">Private Antwort in Sekunden plus öffentliche Antwort unter dem Kommentar</span></li><li><span class="l-en">Meta rules respected: replies only to people who commented</span><span class="l-de" lang="de">Meta-Regeln eingehalten: Antworten nur an Personen, die kommentiert haben</span></li></ul>
+    <div class="sv-buy">
+      <div class="sv-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="9">9 €</b><small><span class="l-en"> / month</span><span class="l-de" lang="de"> / Monat</span></small></div>
+      <div class="sv-cta"><a class="sf-btn" href="/services/dm-automation/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="/#audit"><span class="l-en">Try it yourself</span><span class="l-de" lang="de">Selbst testen</span></a></div>
+    </div>
+  </div>
+  <a class="sv-pic" href="/services/dm-automation/" aria-hidden="true" tabindex="-1">
+    <span class="sv-frame"><img src="/sf/work/p/svc-dm.jpg" alt="" loading="lazy" width="640" height="400"></span>
+    <span class="sv-fact"><b>24/7</b><span class="l-en">replies, day and night</span><span class="l-de" lang="de">Antworten, Tag und Nacht</span></span>
+  </a>
+</div></section>
+<section class="sv-s sv-flip" id="ai-follow-up" data-n="04"><div class="sf-wrap sv-g">
+  <div class="sv-txt">
+    <span class="sv-k"><b>04</b> / 04</span>
+    <h2 class="sv-h"><span class="l-en">AI follow-up agent</span><span class="l-de" lang="de">KI-Follow-up-Agent</span></h2>
+    <p class="sv-sub"><span class="l-en">An AI agent that scores every lead and drafts the follow-up in your voice. Nothing is sent before you approve.</span><span class="l-de" lang="de">Ein KI-Agent, der jeden Lead bewertet und das Follow-up in deinem Ton schreibt. Nichts geht raus, bevor du freigibst.</span></p>
+    <ul class="sv-pts"><li><span class="l-en">A score and a short reason for every lead</span><span class="l-de" lang="de">Eine Bewertung und eine kurze Begründung für jeden Lead</span></li><li><span class="l-en">Reply drafts you approve with one tap</span><span class="l-de" lang="de">Antwortentwürfe, die du mit einem Tipp freigibst</span></li><li><span class="l-en">Nothing is sent without your OK</span><span class="l-de" lang="de">Nichts wird ohne dein OK gesendet</span></li></ul>
+    <div class="sv-buy">
+      <div class="sv-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="990">990 €</b><small><span class="l-en"></span><span class="l-de" lang="de"></span></small></div>
+      <div class="sv-cta"><a class="sf-btn" href="/services/ai-follow-up/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="/services/ai-follow-up/demo/"><span class="l-en">See a live demo</span><span class="l-de" lang="de">Live-Demo ansehen</span></a></div>
+    </div>
+  </div>
+  <a class="sv-pic" href="/services/ai-follow-up/" aria-hidden="true" tabindex="-1">
+    <span class="sv-frame"><img src="/sf/work/p/svc-agent.jpg" alt="" loading="lazy" width="640" height="400"></span>
+    <span class="sv-fact"><b>1 tap</b><span class="l-en">to approve</span><span class="l-de" lang="de">zum Freigeben</span></span>
+  </a>
+</div></section>
+
+<section class="sf-section" id="how"><div class="sf-wrap">
+  <span class="sf-tag sf-reveal"><span class="l-en">How it works</span><span class="l-de" lang="de">So läuft es</span></span>
+  <h2 class="sf-h2 sf-reveal"><span class="l-en">Four services. One checkout.</span><span class="l-de" lang="de">Vier Leistungen. Eine Kasse.</span></h2>
+  <div class="sv-how">
+    <div class="sv-st"><b>01</b><h3><span class="l-en">See it live</span><span class="l-de" lang="de">Live ansehen</span></h3><p><span class="l-en">Every package has a live demo, so you know what you get before you pay.</span><span class="l-de" lang="de">Jedes Paket hat eine Live-Demo, damit du vor dem Kauf weißt, was du bekommst.</span></p></div>
+    <div class="sv-st"><b>02</b><h3><span class="l-en">Fixed price</span><span class="l-de" lang="de">Fester Preis</span></h3><p><span class="l-en">Buy online and pay with Stripe. No calls, no surprises.</span><span class="l-de" lang="de">Online kaufen und mit Stripe zahlen. Keine Anrufe, keine Überraschungen.</span></p></div>
+    <div class="sv-st"><b>03</b><h3><span class="l-en">A fixed date</span><span class="l-de" lang="de">Ein festes Datum</span></h3><p><span class="l-en">Every package comes with a date. Websites go live in 2 to 14 days.</span><span class="l-de" lang="de">Jedes Paket hat ein Datum. Websites gehen in 2 bis 14 Tagen live.</span></p></div>
+  </div>
+  <p class="sv-vat"><span class="l-en">All prices are final prices in EUR: no VAT is charged (small business, § 19 UStG).</span><span class="l-de" lang="de">Alle Preise sind Endpreise in EUR: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></p>
 </div></section>
 <section class="sf-section" id="results"><div class="sf-wrap">
   <span class="sf-tag sf-reveal"><span class="l-en">Our own numbers</span><span class="l-de" lang="de">Unsere eigenen Zahlen</span></span>
@@ -95,10 +211,30 @@
   <div class="senja-embed sf-reveal" data-id="8b71edbc-ddbd-4473-aba5-0b534feeb3e5" data-mode="shadow" data-lazyload="false" style="display:block;width:100%;margin-top:18px"></div>
   <script src="https://widget.senja.io/widget/8b71edbc-ddbd-4473-aba5-0b534feeb3e5/platform.js" async></script>
 </div></section>
+<section class="sf-section"><div class="sf-wrap"><div class="sv-fin sf-reveal">
+  <span class="sv-kick"><span class="l-en">Not sure which one?</span><span class="l-de" lang="de">Unsicher, was passt?</span></span>
+  <h2><span class="l-en">Tell us what you sell. We tell you what fits.</span><span class="l-de" lang="de">Sag uns, was du verkaufst. Wir sagen dir, was passt.</span></h2>
+  <p class="sf-lead"><span class="l-en">One message on Messenger is enough. You get an honest answer, even if the answer is “you don’t need us yet”.</span><span class="l-de" lang="de">Eine Nachricht im Messenger reicht. Du bekommst eine ehrliche Antwort, auch wenn sie lautet: „Du brauchst uns noch nicht.“</span></p>
+  <div class="cta"><a class="sf-btn" href="https://m.me/1322082717660422"><span class="l-en">Write on Messenger</span><span class="l-de" lang="de">Im Messenger schreiben</span></a><a class="sf-btn sf-btn--ghost" href="/contact/"><span class="l-en">Contact form</span><span class="l-de" lang="de">Kontaktformular</span></a></div>
+</div></div></section>
 </main>
 <footer class="foot"><div class="sf-wrap">
   <div>© 2026 Sam Foundation · <span class="l-en">Websites, automation and AI for growing businesses</span><span class="l-de" lang="de">Websites, Automatisierung und KI für wachsende Unternehmen</span></div>
   <div><a href="/contact/"><span class="l-en">Contact</span><span class="l-de" lang="de">Kontakt</span></a><a href="/privacy-policy/"><span class="l-en">Privacy</span><span class="l-de" lang="de">Datenschutz</span></a><a href="/terms/"><span class="l-en">Terms</span><span class="l-de" lang="de">AGB</span></a><a href="/impressum/"><span class="l-en">Imprint</span><span class="l-de" lang="de">Impressum</span></a></div>
 </div></footer>
+<script>
+(function(){
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll(".sv-hero,.sv-s,.sv-how").forEach(function(el){io.observe(el)});
+var h=document.querySelector(".sv-hero");
+if(h&&fine&&!rm)h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();h.style.setProperty("--mx",(e.clientX-r.left)+"px");h.style.setProperty("--my",(e.clientY-r.top)+"px")});
+if(fine&&!rm)document.querySelectorAll(".sv-pic").forEach(function(p){var f=p.querySelector(".sv-frame");
+ p.addEventListener("pointermove",function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.setProperty("--ry",(x*10)+"deg");f.style.setProperty("--rx",(-y*8)+"deg")});
+ p.addEventListener("pointerleave",function(){f.style.setProperty("--ry","0deg");f.style.setProperty("--rx","0deg")})});
+if(!rm){var ss=[].slice.call(document.querySelectorAll(".sv-s")),tk=0;
+ addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var vh=innerHeight;ss.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;s.style.setProperty("--sy",((r.top+r.height/2-vh/2)*-.12).toFixed(1)+"px")})})},{passive:true})}
+})();
+</script>
 </body>
 </html>
