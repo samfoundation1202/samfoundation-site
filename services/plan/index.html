@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Build your content plan | Sam Foundation</title>
-<meta name="description" content="Build your monthly content plan: pick platforms, videos and stories and see the price right away.">
+<title>Content-Plan zusammenstellen | Sam Foundation</title>
+<meta name="description" content="Stell deinen monatlichen Content-Plan zusammen: Plattformen, Videos und Stories wählen und den Preis sofort sehen.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FEC702'/%3E%3Cstop offset='.5' stop-color='%23FA7E1E'/%3E%3Cstop offset='1' stop-color='%23D62976'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%231a0f00'%3ESF%3C/text%3E%3C/svg%3E">
@@ -77,6 +77,8 @@ h1 em{font-style:normal;color:var(--acc)}
 .res .lbl{color:var(--mut);font-size:13.5px}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 2px}
 .price .now{font-size:clamp(48px,7vw,68px);font-weight:900;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+html[lang=de] .price .now .e1,html[lang=en] .price .now .e2{display:none}
+.price .now .e2{vertical-align:.45em;margin:0 0 0 6px}
 .price .now span{color:var(--acc);font-size:.55em;margin-right:2px;vertical-align:.45em}
 .per{color:var(--mut);font-size:14px}
 .gift{display:flex;align-items:center;gap:12px;margin:18px 0;padding:14px;border-radius:14px;border:1px dashed rgba(254,199,2,.45);background:rgba(254,199,2,.06)}
@@ -108,6 +110,10 @@ section.plans .lead{text-align:center;margin-bottom:24px}
 .plan.custom{border-style:dashed;justify-content:center}
 .plan.custom a{margin-top:10px;display:inline-flex;align-self:flex-start;padding:10px 16px;border-radius:11px;border:1px solid var(--acc);color:var(--acc);font-weight:800;text-decoration:none;font-size:14px}
 
+.lng{position:absolute;top:16px;right:16px;display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(11,11,12,.6);z-index:5}
+.lng button{border:0;background:none;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.lng button[aria-pressed="true"]{background:var(--acc);color:#111}
+header.hero{position:relative}
 footer{padding:30px 0 120px;text-align:center;color:var(--mut);font-size:13px}
 footer a{color:var(--mut)}
 
@@ -140,58 +146,106 @@ footer a{color:var(--mut)}
 
 <main>
 <header class="hero wrap">
-  <span class="kick"><i></i>Sam Foundation · Content plan</span>
-  <h1>Build <em>your</em> content plan</h1>
-  <p class="lead">Pick your platforms, videos and stories. The monthly price updates as you go.</p>
+  <div class="lng" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <span class="kick"><i></i><span data-t="kick"></span></span>
+  <h1 data-th="h1"></h1>
+  <p class="lead" data-t="lead"></p>
 </header>
 
 <div class="wrap calc">
   <div class="card" id="controls">
     <div class="step">
-      <h2><b>1</b>Platforms</h2>
-      <p class="hint">At least one. Only the number of platforms changes the price.</p>
+      <h2><b>1</b><span data-t="s1"></span></h2>
+      <p class="hint" data-t="s1h"></p>
       <p class="hint" id="xp" style="margin-top:-8px"></p>
-      <div class="chips" id="plats" role="group" aria-label="Platforms"></div>
+      <div class="chips" id="plats" role="group" data-ta="s1"></div>
     </div>
     <div class="step">
-      <h2><b>2</b>Videos per month</h2>
-      <p class="hint">Every video comes with a cover and a comment warm-up task.</p>
-      <div class="range"><input type="range" id="vid" min="0" max="4" step="1" value="2" aria-label="Videos per month"></div>
+      <h2><b>2</b><span data-t="s2"></span></h2>
+      <p class="hint" data-t="s2h"></p>
+      <div class="range"><input type="range" id="vid" min="0" max="4" step="1" value="2" data-ta="s2"></div>
       <div class="ticks" id="ticks"></div>
     </div>
     <div class="step">
       <div class="sw">
-        <div><h2><b>3</b>Targeted stories</h2><p class="hint" style="margin:0">Script and filming setup, done by our system.</p></div>
-        <button type="button" class="toggle" id="st" role="switch" aria-checked="false" aria-label="Add stories"></button>
+        <div><h2><b>3</b><span data-t="s3"></span></h2><p class="hint" style="margin:0" data-t="s3h"></p></div>
+        <button type="button" class="toggle" id="st" role="switch" aria-checked="false" data-ta="s3"></button>
       </div>
-      <div class="seg" id="stn" hidden role="group" aria-label="Number of stories"></div>
+      <div class="seg" id="stn" hidden role="group" data-ta="s3"></div>
     </div>
   </div>
 
   <aside class="card res" id="res" aria-live="polite">
-    <p class="lbl">Monthly price</p>
-    <div class="price"><div class="now" id="now"><span>€</span><b>0</b></div></div>
-    <p class="per">per month · no VAT (small business, §19 UStG)</p>
+    <p class="lbl" data-t="lbl"></p>
+    <div class="price"><div class="now" id="now"><span class="e1">€</span><b>0</b><span class="e2"> €</span></div></div>
+    <p class="per" data-t="vat"></p>
     <p class="per" id="per"></p>
-    <div class="gift"><svg><use href="#i-gift"/></svg><div>Gift: <b id="gift"></b> in project brain tokens<br><small style="color:var(--mut)">for your project's AI tools</small></div></div>
+    <div class="gift"><svg><use href="#i-gift"/></svg><div><span data-t="g1"></span> <b id="gift"></b> <span data-t="g2"></span><br><small style="color:var(--mut)" data-t="g3"></small></div></div>
     <ul class="inc" id="inc"></ul>
-    <a class="btn" id="cta" href="https://m.me/1322082717660422" target="_blank" rel="noopener">I want this plan <svg><use href="#i-arr"/></svg></a>
-    <p class="note">Send us a message and we sort out the details and the start together.</p>
+    <a class="btn" id="cta" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span data-t="cta"></span> <svg><use href="#i-arr"/></svg></a>
+    <p class="note" data-t="note"></p>
   </aside>
 </div>
 
 <section class="plans wrap" aria-labelledby="ph">
-  <h2 id="ph">Ready-made plans</h2>
-  <p class="lead">Tap a plan and the calculator above is set for you.</p>
+  <h2 id="ph" data-t="ph"></h2>
+  <p class="lead" data-t="pl"></p>
   <div class="pgrid" id="plans"></div>
 </section>
 </main>
 
-<div class="bar" id="bar" aria-hidden="true"><div><div class="bp" id="bp"></div><div class="bs" id="bs"></div></div><a href="https://m.me/1322082717660422" target="_blank" rel="noopener" id="bcta" tabindex="-1">I want it</a></div>
+<div class="bar" id="bar" aria-hidden="true"><div><div class="bp" id="bp"></div><div class="bs" id="bs"></div></div><a href="https://m.me/1322082717660422" target="_blank" rel="noopener" id="bcta" tabindex="-1" data-t="bcta"></a></div>
 
-<footer class="wrap"><p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy-policy/">Privacy</a></p></footer>
+<footer class="wrap"><p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy-policy/" data-t="priv"></a></p></footer>
 
 <script>
+/* ===== TEXTS: German is the default (clients come from Kleinanzeigen), EN via the toggle or ?lang=en ===== */
+var T = {
+  de: {
+    kick: "Sam Foundation · Content-Plan", h1: "Stell <em>deinen</em> Content-Plan zusammen",
+    lead: "Wähle Plattformen, Videos und Stories. Der Monatspreis passt sich sofort an.",
+    s1: "Plattformen", s1h: "Mindestens eine. Nur die Anzahl der Plattformen ändert den Preis.",
+    s2: "Videos pro Monat", s2h: "Jedes Video inkl. Cover/Thumbnail und Kommentar-Warm-up.",
+    s3: "Gezielte Story-Sets", s3h: "Skript und Drehanleitung, erstellt von unserem System.",
+    lbl: "Monatspreis", vat: "pro Monat · keine USt. (Kleinunternehmer, § 19 UStG)",
+    g1: "Geschenk:", g2: "in Projekt-Brain-Tokens", g3: "für die KI-Tools deines Projekts",
+    cta: "Diesen Plan anfragen", bcta: "Anfragen", note: "Schreib uns kurz, dann klären wir die Details und den Start gemeinsam.",
+    ph: "Fertige Pläne", pl: "Tipp auf einen Plan und der Rechner oben ist sofort eingestellt.", priv: "Datenschutz",
+    daily: "täglich", stories: "Story-Sets", plan: "Plan", top: "Meistes Wachstum",
+    plat1: "Plattform", platN: "Plattformen", videos: "Videos", noStories: "Keine Stories", gift: "Token-Geschenk",
+    customN: "Individuell", customH: "Etwas anderes nötig?", customS: "Lange Videos, mehr Output oder ein komplettes Content-Team.", customA: "Sprich mit uns",
+    xp: function (e, v) { return "Jede weitere Plattform: +33 % vom Videopreis (z.\u00a0B. +" + e + " € bei " + v + " Videos)"; },
+    perMonth: " / Monat", eur: function (n) { return n + " €"; },
+    inc: function (v, names, daily) { return (daily ? "Täglich ein Video (" + v + " Videos/Monat)" : v + " Videos/Monat") + " für " + names + ", inkl. Kommentar-Warm-up und Cover/Thumbnail"; },
+    inc2: "Jedes Video mit Caption", inc3: function (s) { return s + " gezielte Story-Sets inkl. Skript und Drehanleitung"; },
+    inc4: function (g) { return "Geschenk: " + g + " € in Projekt-Brain-Tokens"; },
+    msg: function (names, v, s, pr) { return "Hallo! Ich möchte diesen Plan anfragen: " + names + ", " + v + " Videos" + (s ? ", " + s + " Story-Sets" : "") + ", " + pr + " € pro Monat"; },
+    vtext: function (v) { return v + " Videos pro Monat"; }
+  },
+  en: {
+    kick: "Sam Foundation · Content plan", h1: "Build <em>your</em> content plan",
+    lead: "Pick your platforms, videos and stories. The monthly price updates as you go.",
+    s1: "Platforms", s1h: "At least one. Only the number of platforms changes the price.",
+    s2: "Videos per month", s2h: "Every video comes with a cover and a comment warm-up task.",
+    s3: "Targeted stories", s3h: "Script and filming setup, done by our system.",
+    lbl: "Monthly price", vat: "per month · no VAT (small business, §19 UStG)",
+    g1: "Gift:", g2: "in project brain tokens", g3: "for your project's AI tools",
+    cta: "I want this plan", bcta: "I want it", note: "Send us a message and we sort out the details and the start together.",
+    ph: "Ready-made plans", pl: "Tap a plan and the calculator above is set for you.", priv: "Privacy",
+    daily: "daily", stories: "stories", plan: "Plan", top: "Most growth",
+    plat1: "platform", platN: "platforms", videos: "videos", noStories: "No stories", gift: "token gift",
+    customN: "Custom", customH: "Need something else?", customS: "Long videos, more output or a full content team.", customA: "Talk to us",
+    xp: function (e, v) { return "Each extra platform: +33% of the video price (e.g. +€" + e + " with " + v + " videos)"; },
+    perMonth: " / month", eur: function (n) { return "€" + n; },
+    inc: function (v, names, daily) { return v + " videos a month" + (daily ? " (one a day)" : "") + " for " + names + ", with comment warm-up and cover / thumbnail"; },
+    inc2: "Every video with a caption", inc3: function (s) { return s + " targeted stories a month, with script and filming setup"; },
+    inc4: function (g) { return "Gift: €" + g + " in project brain tokens"; },
+    msg: function (names, v, s, pr) { return "Hi! I want this plan: " + names + ", " + v + " videos" + (s ? ", " + s + " stories" : "") + ", €" + pr + " per month"; },
+    vtext: function (v) { return v + " videos per month"; }
+  }
+};
+var LANG = (function () { var q = (location.search.match(/[?&]lang=(de|en)/) || [])[1]; if (q) return q; try { return localStorage.getItem("sf-plan-lang") || "de"; } catch (e) { return "de"; } })();
+/* ================================================================ */
 /* ===== CONFIG: Sam, change prices here (euro per month, no VAT: §19 UStG) ===== */
 var CONFIG = {
   contact: "https://m.me/1322082717660422",
@@ -211,13 +265,13 @@ var CONFIG = {
     { n: 2, p: 1, v: 16, s: 8 },
     { n: 3, p: 2, v: 16, s: 8 },
     { n: 4, p: 1, v: 30, s: 8 },
-    { n: 5, p: 2, v: 30, s: 8, tag: "Most growth" }
+    { n: 5, p: 2, v: 30, s: 8, tag: "top" }
   ]
 };
 /* ================================================================ */
 (function () {
   var C = CONFIG, $ = function (id) { return document.getElementById(id); };
-  var fa = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var fa = function (n) { return Math.round(n).toLocaleString(LANG === "de" ? "de-DE" : "en-US"); };
   var st = { plats: ["ig"], v: 2, story: false, s: 8 };
 
   // round to a price that ends in 8 or 9 (nearest)
@@ -235,23 +289,32 @@ var CONFIG = {
   }
 
 
-  // build controls
+  function L() { return T[LANG]; }
+  function statics() {
+    var t = L(); document.documentElement.lang = LANG;
+    [].forEach.call(document.querySelectorAll("[data-t]"), function (e) { e.textContent = t[e.getAttribute("data-t")]; });
+    [].forEach.call(document.querySelectorAll("[data-th]"), function (e) { e.innerHTML = t[e.getAttribute("data-th")]; });
+    [].forEach.call(document.querySelectorAll("[data-ta]"), function (e) { e.setAttribute("aria-label", t[e.getAttribute("data-ta")]); });
+    [].forEach.call(document.querySelectorAll(".lng button"), function (b) { b.setAttribute("aria-pressed", b.dataset.l === LANG); });
+    $("ticks").innerHTML = C.videoSteps.map(function (v, i) {
+      return '<button type="button" data-i="' + i + '">' + fa(v) + (v === 30 ? "<small>" + t.daily + "</small>" : "") + "</button>";
+    }).join("");
+    $("stn").innerHTML = C.storySteps.map(function (n) {
+      return '<button type="button" data-s="' + n + '" aria-pressed="false">' + fa(n) + " " + t.stories + "</button>";
+    }).join("");
+    $("plans").innerHTML = C.plans.map(function (x, i) {
+      var pr = price(x.p, x.v, x.s);
+      return '<button type="button" class="plan" data-i="' + i + '">' + (x.tag ? '<span class="tag">' + t[x.tag] + "</span>" : "") +
+        '<span class="n">' + t.plan + " " + fa(x.n) + "</span><h3>" + fa(x.p) + " " + (x.p > 1 ? t.platN : t.plat1) + ", " + fa(x.v) + " " + t.videos + "</h3>" +
+        '<span class="spec">' + (x.s ? fa(x.s) + " " + t.stories : t.noStories) + "</span>" +
+        '<span class="pp">' + t.eur(fa(pr)) + "</span>" +
+        '<span class="g">+ ' + t.eur(fa(gift(pr))) + " " + t.gift + "</span></button>";
+    }).join("") + '<div class="plan custom"><span class="n">' + t.customN + "</span><h3>" + t.customH + '</h3><span class="spec">' + t.customS + '</span><a href="' + C.contact + '" target="_blank" rel="noopener">' + t.customA + "</a></div>";
+  }
   $("plats").innerHTML = C.platforms.map(function (x) {
     return '<button type="button" class="chip" data-id="' + x.id + '" aria-pressed="false"><svg><use href="#p-' + x.id + '"/></svg>' + x.name + "</button>";
   }).join("");
-  $("ticks").innerHTML = C.videoSteps.map(function (v, i) {
-    return '<button type="button" data-i="' + i + '">' + fa(v) + (v === 30 ? "<small>daily</small>" : "") + "</button>";
-  }).join("");
-  $("stn").innerHTML = C.storySteps.map(function (n) {
-    return '<button type="button" data-s="' + n + '" aria-pressed="false">' + fa(n) + " stories</button>";
-  }).join("");
-  $("plans").innerHTML = C.plans.map(function (x, i) {
-    return '<button type="button" class="plan" data-i="' + i + '">' + (x.tag ? '<span class="tag">' + x.tag + "</span>" : "") +
-      '<span class="n">Plan ' + fa(x.n) + "</span><h3>" + fa(x.p) + (x.p > 1 ? " platforms, " : " platform, ") + fa(x.v) + " videos</h3>" +
-      '<span class="spec">' + (x.s ? fa(x.s) + " targeted stories" : "No stories") + "</span>" +
-      '<span class="pp">€' + fa(price(x.p, x.v, x.s)) + "</span>" +
-      '<span class="g">+ €' + fa(gift(price(x.p, x.v, x.s))) + " token gift</span></button>";
-  }).join("") + '<div class="plan custom"><span class="n">Custom</span><h3>Need something else?</h3><span class="spec">Long videos, more output or a full content team.</span><a href="' + C.contact + '" target="_blank" rel="noopener">Talk to us</a></div>';
+  statics();
 
   var shown = 0, raf = 0, lastInc = "";
   function tween(to) {
@@ -263,34 +326,30 @@ var CONFIG = {
       if (k < 1) raf = requestAnimationFrame(f);
     })(t0);
   }
-  function sum(r) { return r.p + (r.p > 1 ? " platforms, " : " platform, ") + r.v + " videos" + (r.s ? ", " + r.s + " stories" : ""); }
+  function sum(r) { var t = L(); return r.p + " " + (r.p > 1 ? t.platN : t.plat1) + ", " + r.v + " " + t.videos + (r.s ? ", " + r.s + " " + t.stories : ""); }
   function render() {
-    var r = calc();
+    var r = calc(), t = L();
     [].forEach.call($("plats").children, function (b) { b.setAttribute("aria-pressed", st.plats.indexOf(b.dataset.id) > -1); });
     var inp = $("vid"); inp.value = st.v; inp.style.setProperty("--p", (st.v / 4 * 100) + "%");
-    inp.setAttribute("aria-valuetext", r.v + " videos per month");
+    inp.setAttribute("aria-valuetext", t.vtext(r.v));
     [].forEach.call($("ticks").children, function (b, i) { b.classList.toggle("on", i === st.v); });
     $("st").setAttribute("aria-checked", st.story); $("stn").hidden = !st.story;
     [].forEach.call($("stn").children, function (b) { b.setAttribute("aria-pressed", +b.dataset.s === st.s); });
     tween(r.price);
-    $("xp").textContent = "Each extra platform: +33% of the video price (e.g. +€" + fa(extra(r.v)) + " with " + r.v + " videos)";
-    $("per").textContent = sum(r) + (r.plan ? ", plan " + r.plan.n : "");
-    $("gift").textContent = "€" + fa(r.gift);
+    $("xp").textContent = t.xp(fa(extra(r.v)), r.v);
+    $("per").textContent = sum(r) + (r.plan ? ", " + t.plan + " " + r.plan.n : "");
+    $("gift").textContent = t.eur(fa(r.gift));
     var names = st.plats.map(function (id) { return C.platforms.filter(function (x) { return x.id === id; })[0].name; });
-    var inc = [
-      fa(r.v) + " videos a month for " + names.join(", "),
-      "Every video: cover / thumbnail and caption",
-      "Every video: a comment warm-up task for the page",
-    ];
-    if (r.s) { inc.push(fa(r.s) + " targeted stories a month"); inc.push("Story scripts and filming setup by our system"); }
-    inc.push("Gift: €" + fa(r.gift) + " in project brain tokens");
+    var inc = [t.inc(fa(r.v), names.join(", "), r.v === 30), t.inc2];
+    if (r.s) inc.push(t.inc3(fa(r.s)));
+    inc.push(t.inc4(fa(r.gift)));
     var html = inc.map(function (t) { return "<li" + (lastInc && lastInc.indexOf(t) < 0 ? ' class="new"' : "") + ">" + t + "</li>"; }).join("");
     lastInc = inc.join("|"); $("inc").innerHTML = html;
     [].forEach.call($("plans").querySelectorAll(".plan[data-i]"), function (b) { b.classList.toggle("on", r.plan && +b.dataset.i === C.plans.indexOf(r.plan)); });
-    var msg = "Hi! I want this plan: " + names.join(", ") + ", " + r.v + " videos" + (r.s ? ", " + r.s + " stories" : "") + ", €" + r.price + " per month";
+    var msg = t.msg(names.join(", "), r.v, r.s, r.price);
     var href = C.contact + "?text=" + encodeURIComponent(msg);
     $("cta").href = href; $("bcta").href = href;
-    $("bp").innerHTML = "€" + fa(r.price) + "<span> / month</span>";
+    $("bp").innerHTML = (LANG === "de" ? fa(r.price) + " €" : "€" + fa(r.price)) + "<span>" + t.perMonth + "</span>";
     $("bs").textContent = sum(r);
   }
 
@@ -312,6 +371,9 @@ var CONFIG = {
   });
   // phone bar: show once the price card is off screen
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("bar").classList.toggle("on", !es[0].isIntersecting); }).observe($("res"));
+  [].forEach.call(document.querySelectorAll(".lng button"), function (b) {
+    b.addEventListener("click", function () { LANG = b.dataset.l; try { localStorage.setItem("sf-plan-lang", LANG); } catch (e) {} lastInc = ""; statics(); render(); });
+  });
   render();
 })();
 </script>
