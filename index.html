@@ -624,6 +624,86 @@ html:not(.ws-js) [data-ws=road] .ws-world{min-height:300px}
 a.res:hover .go svg{transform:translateX(4px)}
 
 /* Offers */
+/* toolbox (free resources) */
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.tb-c{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg,20px);background:var(--sf-card);color:inherit;text-decoration:none;min-height:200px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.tb-c:hover{transform:translateY(-4px);border-color:rgba(254,199,2,.55)}
+.tb-c h3{font-size:1.15rem;line-height:1.2;letter-spacing:-.01em;margin:2px 0 0}
+.tb-c p{color:var(--sf-muted);font-size:var(--sf-fs-sm);line-height:1.5;margin:0}
+.tb-n{font-family:var(--sf-font-mono);font-size:12px;color:var(--sf-muted)}
+.tb-tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sf-accent)}
+.tb-ar{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--sf-line);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.tb-ar svg{width:16px;height:16px;transform:rotate(-45deg);transition:transform .35s}
+.tb-c:hover .tb-ar{background:var(--sf-accent);border-color:var(--sf-accent);color:#111}
+.tb-c:hover .tb-ar svg{transform:rotate(0)}
+.tb-f{grid-column:span 2;grid-row:span 2;justify-content:flex-end;min-height:440px;padding:30px;background:#0b0b0c}
+.tb-f img{position:absolute;top:0;right:0;bottom:0;left:auto;width:58%;height:100%;object-fit:cover;object-position:center 12%;opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .4s;z-index:0}
+.tb-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.95) 30%,rgba(11,11,12,.2) 75%),linear-gradient(180deg,transparent 55%,rgba(11,11,12,.85));z-index:0}
+.tb-f>*:not(img){position:relative;z-index:1}
+.tb-f:hover img{transform:scale(1.05);opacity:1}
+.tb-f h3{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
+.tb-f p{font-size:var(--sf-fs-md,1rem);color:#d4d4d8;max-width:34ch}
+.tb-go{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--sf-accent);color:#111;font-weight:800;font-size:var(--sf-fs-sm)}
+.tb-go svg{width:16px;height:16px;transition:transform .3s}.tb-f:hover .tb-go svg{transform:translateX(4px)}
+.tb-new{grid-column:span 3;min-height:0;flex-direction:row;align-items:center;gap:16px;padding-right:70px;background:linear-gradient(90deg,rgba(254,199,2,.1),transparent 70%),var(--sf-card);border-color:rgba(254,199,2,.3)}
+.tb-new .tb-ar{top:50%;margin-top:-18px}
+@media (max-width:1000px){.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb-f{grid-row:span 1;min-height:380px}.tb-new{grid-column:span 2}}
+@media (max-width:620px){.tb-f img{width:100%;opacity:.28;-webkit-mask-image:none;mask-image:none}.tb{grid-template-columns:1fr}.tb-f,.tb-new{grid-column:auto}.tb-c{min-height:0;padding-right:64px}.tb-f{padding-right:24px;min-height:360px}.tb-new{flex-direction:column;align-items:flex-start;gap:6px}}
+
+/* six ways: rows that fill with gold */
+.ways{border-top:1px solid var(--sf-line);margin-top:8px}
+.way{position:relative;isolation:isolate;display:grid;grid-template-columns:70px minmax(0,1.05fr) minmax(0,1.6fr) auto;gap:28px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--sf-line);color:inherit;text-decoration:none;overflow:hidden}
+.way::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sf-accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.way:hover::before,.way:focus-visible::before{transform:scaleY(1)}
+.w-n{font-family:var(--sf-font-mono);font-size:14px;color:var(--sf-muted);transition:color .3s}
+.w-t{font-size:clamp(1.25rem,2.2vw,1.75rem);letter-spacing:-.02em;line-height:1.15;margin:0;transition:color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.w-d{margin:0;color:var(--sf-muted);font-size:var(--sf-fs-sm);line-height:1.55;transition:color .3s}
+.w-c{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:800;font-size:var(--sf-fs-sm);padding:10px 16px;border:1px solid var(--sf-line);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.w-c svg{width:16px;height:16px;transition:transform .3s}
+.way-hot .w-n,.way-hot .w-t{color:var(--sf-accent)}
+.way-hot .w-c{background:var(--sf-accent);color:#111;border-color:var(--sf-accent)}
+.way:hover .w-n,.way:hover .w-t,.way:hover .w-d,.way:focus-visible .w-n,.way:focus-visible .w-t,.way:focus-visible .w-d{color:#111}
+.way:hover .w-t{transform:translateX(10px)}
+.way:hover .w-c,.way:focus-visible .w-c{background:#111;color:var(--sf-accent);border-color:#111}
+.way:hover .w-c svg{transform:translateX(4px)}
+@media (max-width:860px){.way{grid-template-columns:44px minmax(0,1fr);gap:8px 14px;padding:22px 4px}.w-d,.w-c{grid-column:2}.w-c{justify-self:start;margin-top:6px}.way:hover .w-t{transform:none}}
+
+/* final call with a live chat */
+.fin2{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(32px,6vw,72px);border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg,24px);background:radial-gradient(700px 380px at 0% 0%,rgba(254,199,2,.12),transparent 60%),var(--sf-card)}
+.fin2::after{content:"AUDIT";position:absolute;right:-2%;bottom:-18%;z-index:-1;font-weight:900;font-size:clamp(120px,22vw,300px);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.12);pointer-events:none}
+.fin2 .kick{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--sf-accent);margin-bottom:14px}
+.fin2 .sf-h2{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.045em}
+.fin2 .sf-lead b{color:var(--sf-accent)}
+.fin2 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fin2-chat{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--sf-line);border-radius:22px;background:rgba(10,10,11,.85);box-shadow:0 30px 80px rgba(0,0,0,.45);max-width:380px;width:100%;justify-self:end}
+.fc-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--sf-line);margin-bottom:4px}
+.fc-h .mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--sf-accent);color:#111;font-weight:900;font-size:13px}
+.fc-h small{margin-left:auto;color:var(--sf-muted);font-size:12px}
+.fc-b{margin:0;max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#202024;font-size:14px;line-height:1.45}
+.fc-b.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--sf-accent);color:#111;font-weight:800}
+.fc-typ{margin:0;display:flex;gap:4px;padding:12px 14px;border-radius:18px;background:#202024;align-self:flex-start}
+.fc-typ i{width:6px;height:6px;border-radius:50%;background:#888;animation:fcT 1s infinite}.fc-typ i:nth-child(2){animation-delay:.15s}.fc-typ i:nth-child(3){animation-delay:.3s}
+@keyframes fcT{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.fc-v{display:flex;align-items:center;gap:10px}
+.fc-play{width:26px;height:26px;border-radius:50%;background:var(--sf-accent);position:relative;flex:none}
+.fc-play::after{content:"";position:absolute;left:10px;top:8px;border:5px solid transparent;border-left:8px solid #111;border-right:0}
+.fc-w{display:flex;align-items:center;gap:3px;height:22px}
+.fc-w i{width:3px;border-radius:2px;background:rgba(254,199,2,.7);height:30%;animation:fcW 1.1s ease-in-out infinite}
+.fc-w i:nth-child(3n){animation-delay:-.3s}.fc-w i:nth-child(3n+1){animation-delay:-.6s}.fc-w i:nth-child(4n){animation-delay:-.8s}
+@keyframes fcW{0%,100%{height:25%}50%{height:100%}}
+.fc-v small{color:var(--sf-muted);font-family:var(--sf-font-mono);font-size:11px}
+/* the chat plays once the card shows */
+.sf-js .fin2 .fin2-chat>*:not(.fc-h){opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.sf-js .fin2.is-in .fin2-chat>*:nth-child(2){transition-delay:.5s}
+.sf-js .fin2.is-in .fin2-chat>.fc-typ{transition-delay:1s}
+.sf-js .fin2.is-in .fin2-chat>*:nth-child(4){transition-delay:2s}
+.sf-js .fin2.is-in .fin2-chat>*:nth-child(5){transition-delay:2.8s}
+.sf-js .fin2.is-in .fin2-chat>*:nth-child(6){transition-delay:3.6s}
+.sf-js .fin2.is-in .fin2-chat>*{opacity:1;transform:none}
+.sf-js .fin2.is-in .fin2-chat>.fc-typ{animation:fcHide .01s 2s forwards}
+@keyframes fcHide{to{display:none;height:0;padding:0;margin:-10px 0 0;opacity:0}}
+@media (max-width:860px){.fin2{grid-template-columns:1fr}.fin2-chat{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.sf-js .fin2 .fin2-chat>*{opacity:1!important;transform:none!important}.fc-typ{display:none!important}.fc-w i,.fc-typ i{animation:none}}
 .offers{counter-reset:o}
 .offer{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .offer::before{counter-increment:o;content:"0" counter(o);font-family:var(--sf-font-mono);font-size:12px;color:var(--sf-muted)}
@@ -1335,16 +1415,15 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
         <h2 class="sf-h2 sf-reveal" style="--i:1">Take what you need. It's free.</h2>
         <p class="sf-lead sf-reveal" style="--i:2">The same guides and tools we use with clients, open for everyone.</p>
       </div>
-      <div class="sx-scene" data-sx="res"><div class="sx-stage"><div class="sx-hud" aria-hidden="true"><span>RESOURCE <b>01</b>/ 06</span><span class="sx-bar"><i></i></span><span>Scroll</span></div><div style="overflow:hidden">
-      <div class="sf-grid sf-grid--3 sx-road">
-        <a class="sf-card res sf-reveal" href="/Hooks"><span class="sf-tag">Content</span><h3 class="sf-h3">51 Viral Hooks Vault</h3><p>51 hooks that make people stop scrolling, plus the PDF to keep.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="sf-card res sf-reveal" style="--i:1" href="/FOUR"><span class="sf-tag">AI roadmap</span><h3 class="sf-h3">Level 4 AI Roadmap</h3><p>From chatting with AI to an AI team that creates, posts, brings clients and handles support, in 4 weeks.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="sf-card res sf-reveal" style="--i:2" href="/Claude-eyes"><span class="sf-tag">Instagram</span><h3 class="sf-h3">Claude Eyes for Instagram</h3><p>Let Claude find what's working in your niche and write your Reels.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="sf-card res sf-reveal" href="/youtube-agent"><span class="sf-tag">YouTube</span><h3 class="sf-h3">YouTube Agent for Claude</h3><p>11 free Claude skills that script, package, edit, plan and research your videos.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="sf-card res sf-reveal" style="--i:1" href="/mcp-guide"><span class="sf-tag">MCP</span><h3 class="sf-h3">The MCP Integration Guide</h3><p>Feed your Instagram insights to Claude or ChatGPT, so AI writes and analyzes like you.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="sf-card res sf-reveal" style="--i:2" href="/FDE"><span class="sf-tag">Career</span><h3 class="sf-h3">FDE Opportunity Vault</h3><p>A free 90-day, 1-hour-a-day plan: 5 resources, then one real AI agent for one real business.</p><span class="go">Open <svg><use href="#i-arrow"/></svg></span></a>
-      </div></div></div></div>
-      <p class="sf-lead sf-reveal" style="margin-top:22px"><b>New:</b> <a href="/guides/comment-to-dm/" style="color:var(--sf-accent)">Comment-to-DM automation, how it works →</a></p>
+      <div class="tb">
+        <a class="res tb-c tb-f sf-reveal" href="/Hooks"><img src="/sf/work/p/hooks-hero-v1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="tb-n">01</span><span class="tb-tag">Content</span><h3>51 Viral Hooks Vault</h3><p>51 hooks that make people stop scrolling, plus the PDF to keep.</p><span class="tb-go">Open the vault <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c sf-reveal" style="--i:1" href="/FOUR"><span class="tb-n">02</span><span class="tb-tag">AI roadmap</span><h3>Level 4 AI Roadmap</h3><p>From chatting with AI to an AI team that creates, posts, brings clients and handles support, in 4 weeks.</p><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c sf-reveal" style="--i:2" href="/Claude-eyes"><span class="tb-n">03</span><span class="tb-tag">Instagram</span><h3>Claude Eyes for Instagram</h3><p>Let Claude find what's working in your niche and write your Reels.</p><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c sf-reveal" style="--i:0" href="/youtube-agent"><span class="tb-n">04</span><span class="tb-tag">YouTube</span><h3>YouTube Agent for Claude</h3><p>11 free Claude skills that script, package, edit, plan and research your videos.</p><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c sf-reveal" style="--i:1" href="/mcp-guide"><span class="tb-n">05</span><span class="tb-tag">MCP</span><h3>The MCP Integration Guide</h3><p>Feed your Instagram insights to Claude or ChatGPT, so AI writes and analyzes like you.</p><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c sf-reveal" style="--i:2" href="/FDE"><span class="tb-n">06</span><span class="tb-tag">Career</span><h3>FDE Opportunity Vault</h3><p>A free 90-day, 1-hour-a-day plan: 5 resources, then one real AI agent for one real business.</p><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res tb-c tb-new sf-reveal" href="/guides/comment-to-dm/"><span class="tb-tag">New guide</span><h3>Comment-to-DM automation, how it works</h3><span class="tb-ar" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
     </div>
   </section>
 
@@ -1369,13 +1448,13 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
         <h2 class="sf-h2 sf-reveal" style="--i:1">Six ways to work together.</h2>
         <p class="sf-lead sf-reveal" style="--i:2">Pick the one that fits where you are. Tap it to message us on Facebook; we'll take it from there.</p>
       </div>
-      <div class="sf-grid sf-grid--3 offers">
-        <article class="sf-card sf-card--hover offer sf-reveal"><h3 class="sf-h3">Learn to do it yourself</h3><p>We teach you, step by step, how to use AI to find your niche, study your competitors, shape your hero offer, build a landing page, and set up hosting and a domain.</p><a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener">I want to learn <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="sf-card sf-card--hover offer featured sf-reveal" style="--i:1"><h3 class="sf-h3">We do it for you</h3><p>Our team does all of it for you: niche, competitors, hero offer, landing page, hosting and domain.</p><a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Do it for me <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="sf-card sf-card--hover offer sf-reveal" style="--i:2"><h3 class="sf-h3">Build it together</h3><p>We set up the system with you and keep building it side by side. A one-time setup fee gets us started.</p><a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Let's build <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="sf-card sf-card--hover offer sf-reveal"><h3 class="sf-h3">Make us an offer</h3><p>For businesses that are already profitable: tell us what you'd propose. We bring 13 years of team experience in social media, websites, blockchain, AI and automation, and grow alongside you.</p><a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Make an offer <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="sf-card sf-card--hover offer sf-reveal" style="--i:1"><h3 class="sf-h3">Join the Sam Foundation Club</h3><p>A monthly membership: new hooks and scripts every week, AI templates, a monthly live Q&amp;A, and early access to our tools.</p><a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Join the Club <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="sf-card sf-card--hover offer sf-reveal" style="--i:2"><h3 class="sf-h3">Refer a business, earn a share</h3><p>Know a business that needs this? Introduce them to us, and you earn a share when they work with us.</p><a class="sf-btn sf-btn--ghost" href="https://m.me/1322082717660422" target="_blank" rel="noopener">Refer someone <svg><use href="#i-arrow"/></svg></a></article>
+      <div class="ways">
+        <a class="way sf-reveal" style="--i:0" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">01</span><h3 class="w-t">Learn to do it yourself</h3><p class="w-d">We teach you, step by step, how to use AI to find your niche, study your competitors, shape your hero offer, build a landing page, and set up hosting and a domain.</p><span class="w-c">I want to learn <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="way way-hot sf-reveal" style="--i:1" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">02</span><h3 class="w-t">We do it for you</h3><p class="w-d">Our team does all of it for you: niche, competitors, hero offer, landing page, hosting and domain.</p><span class="w-c">Do it for me <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="way sf-reveal" style="--i:2" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">03</span><h3 class="w-t">Build it together</h3><p class="w-d">We set up the system with you and keep building it side by side. A one-time setup fee gets us started.</p><span class="w-c">Let's build <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="way sf-reveal" style="--i:0" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">04</span><h3 class="w-t">Make us an offer</h3><p class="w-d">For businesses that are already profitable: tell us what you'd propose. We bring 13 years of team experience in social media, websites, blockchain, AI and automation, and grow alongside you.</p><span class="w-c">Make an offer <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="way sf-reveal" style="--i:1" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">05</span><h3 class="w-t">Join the Sam Foundation Club</h3><p class="w-d">A monthly membership: new hooks and scripts every week, AI templates, a monthly live Q&amp;A, and early access to our tools.</p><span class="w-c">Join the Club <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="way sf-reveal" style="--i:2" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span class="w-n">06</span><h3 class="w-t">Refer a business, earn a share</h3><p class="w-d">Know a business that needs this? Introduce them to us, and you earn a share when they work with us.</p><span class="w-c">Refer someone <svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -1383,13 +1462,23 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
   <!-- Final CTA -->
   <section class="sf-section" style="padding-top:0">
     <div class="sf-wrap">
-      <div class="final built sf-reveal">
-        <span class="kick">Every building starts with a foundation</span>
-        <h2 class="sf-h2">Not sure where to start?</h2>
-        <p class="sf-lead">Send us <b style="color:var(--sf-accent)">AUDIT</b> on Facebook. We'll look at your page and tell you the first thing to fix, for free.</p>
-        <div class="cta">
-          <a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-dm"/></svg>Message us on Facebook</a>
-          <a class="sf-btn sf-btn--ghost" href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>See our posts</a>
+      <div class="fin2 sf-reveal">
+        <div class="fin2-t">
+          <span class="kick">Every building starts with a foundation</span>
+          <h2 class="sf-h2">Not sure where<br>to <span class="sf-grad-text">start?</span></h2>
+          <p class="sf-lead">Send us <b>AUDIT</b> on Facebook. We'll look at your page and tell you the first thing to fix, for free.</p>
+          <div class="cta">
+            <a class="sf-btn" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-dm"/></svg>Message us on Facebook</a>
+            <a class="sf-btn sf-btn--ghost" href="https://www.facebook.com/1322082717660422" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>See our posts</a>
+          </div>
+        </div>
+        <div class="fin2-chat" aria-hidden="true">
+          <div class="fc-h"><span class="mark">SF</span><b>Sam Foundation</b><small>Messenger</small></div>
+          <p class="fc-b me">AUDIT</p>
+          <p class="fc-typ"><i></i><i></i><i></i></p>
+          <p class="fc-b">Thanks! Send us your page link or @ and we'll look at it.</p>
+          <p class="fc-b me">@yourpage</p>
+          <p class="fc-b fc-v"><span class="fc-play"></span><span class="fc-w"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>0:60</small></p>
         </div>
       </div>
     </div>
