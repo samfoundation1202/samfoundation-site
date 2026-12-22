@@ -25,6 +25,52 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Q1PRBX503"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2Q1PRBX503');</script>
 <script defer src="/sf/site-nav.js?v=4"></script>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.wx-hero{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(48px,8vh,96px)}
+.wx-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 340px at var(--mx,72%) var(--my,35%),rgba(254,199,2,.12),transparent 65%)}
+.wx-hero::after{content:"WEBSITES";position:absolute;left:-1vw;bottom:-5vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:22vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.08);pointer-events:none}
+.wx-hero h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,6.4vw,100px);line-height:.92;letter-spacing:.005em;color:#f4efe7}
+main .sf-h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,5vw,74px);line-height:.95;letter-spacing:.005em;color:#f4efe7;max-width:18ch}
+.wx-list{margin-top:clamp(36px,6vw,64px);display:grid;gap:clamp(64px,10vw,120px)}
+.wx-s{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
+.wx-s::before{content:attr(data-n);position:absolute;right:-1vw;top:-6vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:26vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.07);pointer-events:none}
+.wx-flip::before{right:auto;left:-1vw}.wx-flip .wx-txt{order:2}
+.wx-k{font-family:var(--sf-font-mono);font-size:13px;color:var(--sf-muted);letter-spacing:.1em}.wx-k b{color:var(--sf-accent);font-weight:400}
+.wx-h{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,5.2vw,84px);line-height:.92;color:#f4efe7;margin:12px 0 16px}
+.wx-sub{color:var(--sf-muted);font-size:var(--sf-fs-md);max-width:44ch;margin:0 0 22px}
+.wx-days{display:inline-flex;align-items:baseline;gap:10px;margin-bottom:24px;color:var(--sf-muted);font-size:14px}
+.wx-days b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:64px;line-height:.9;color:var(--sf-accent)}
+.wx-buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding-top:22px;border-top:1px solid var(--sf-line)}
+.wx-price{display:flex;align-items:baseline;gap:6px}.wx-price small{color:var(--sf-muted);font-size:14px}
+.wx-price b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(38px,4vw,54px);line-height:1;color:#f4efe7}
+.wx-cta{display:flex;flex-wrap:wrap;gap:10px}
+.wx-pic{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--sf-line);background:#0e0e10;box-shadow:0 40px 90px rgba(0,0,0,.5);color:inherit;text-decoration:none;transform:translateY(40px) rotate(var(--rt,1.5deg));opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,border-color .3s}
+.wx-flip .wx-pic{--rt:-1.5deg}
+.wx-s.is-in .wx-pic{transform:none;opacity:1}
+.wx-pic:hover{border-color:var(--sf-accent-line)}
+.wx-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--sf-line);font-size:12px;color:var(--sf-muted)}
+.wx-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}.wx-bar i:first-child{background:var(--sf-accent)}
+.wx-bar em{font-style:normal;margin-left:auto;font-family:var(--sf-font-mono)}
+.wx-win{display:block;height:clamp(300px,34vw,440px);overflow:hidden}
+.wx-win img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 6s cubic-bezier(.45,0,.2,1)}
+.wx-pic:hover .wx-win img,.wx-pic:focus-visible .wx-win img{transform:translateY(calc(-100% + clamp(300px,34vw,440px)))}
+#styles .prod .shot img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#styles .prod:hover .shot img{transform:scale(1.06)}
+#styles .prod h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;letter-spacing:.01em}
+.tiers .sf-card{position:relative;overflow:hidden}
+.tiers .sf-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tiers .sf-card.is-in::before,.tiers .sf-card.sf-in::before,.tiers .sf-card:hover::before{transform:scaleX(1)}
+.tiers .sf-h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:40px;line-height:1;color:var(--sf-accent);margin-bottom:12px}
+.wx-kick{font-family:var(--sf-font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sf-accent)}
+.wx-fin{position:relative;overflow:hidden;isolation:isolate;padding:clamp(32px,6vw,72px);border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);background:radial-gradient(700px 380px at 0% 0%,rgba(254,199,2,.12),transparent 60%),var(--sf-card)}
+.wx-fin::after{content:"LIVE";position:absolute;right:-2%;bottom:-20%;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(140px,24vw,320px);color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.12);pointer-events:none}
+.wx-fin h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,5.6vw,80px);line-height:.95;color:#f4efe7;margin:12px 0 18px;max-width:16ch}
+.wx-fin .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (hover:none){.wx-bar em{display:none}.wx-s.is-in .wx-win img{transform:translateY(calc(-100% + 300px));transition-duration:9s;transition-delay:.8s}}
+@media (max-width:900px){.wx-s{grid-template-columns:1fr}.wx-flip .wx-txt{order:0}.wx-win{height:300px}.wx-s::before{font-size:48vw}}
+@media (prefers-reduced-motion:reduce){.wx-pic,.wx-win img{transition:none!important;transform:none!important;opacity:1!important}}
+</style>
 </head>
 <body>
 <header class="top"><div class="sf-wrap">
@@ -38,7 +84,7 @@
 </div></header>
 <main id="main">
 
-<section class="hero" data-loop><div class="sf-wrap">
+<section class="hero wx-hero" data-loop><div class="sf-wrap">
   <div>
     <span class="sf-tag"><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></span>
     <h1><span class="l-en">Websites that are <em>live in days</em>, not months.</span><span class="l-de" lang="de">Websites, die in <em>Tagen</em> live sind, nicht in Monaten.</span></h1>
@@ -55,28 +101,55 @@
   <span class="sf-tag sf-reveal"><span class="l-en">Packages</span><span class="l-de" lang="de">Pakete</span></span>
   <h2 class="sf-h2 sf-reveal"><span class="l-en">Three websites. Built, live, ready for your brand.</span><span class="l-de" lang="de">Drei Websites. Gebaut, live, bereit für deine Marke.</span></h2>
   <p class="sf-lead sf-reveal"><span class="l-en">Each one runs for a real client today. You see exactly what you get.</span><span class="l-de" lang="de">Jede läuft heute für einen echten Kunden. Du siehst genau, was du bekommst.</span></p>
-  <div class="products">
-    <article class="prod sf-card sf-card--hover sf-reveal" data-loop>
-      <div class="shot"><img src="/sf/work/event.jpg" alt="Event landing page – live demo" loading="lazy" decoding="async" width="560" height="1400"></div>
-      <h3><span class="l-en">Event landing page</span><span class="l-de" lang="de">Event-Landingpage</span></h3>
-      <p><span class="l-en">One page that fills your event: story, program, proof and a sign-up that works on every phone.</span><span class="l-de" lang="de">Eine Seite, die dein Event füllt: Story, Programm, Beweise und eine Anmeldung, die auf jedem Handy funktioniert.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="690">690 €</span></div><span class="days"><span class="l-en">Live in 2 days</span><span class="l-de" lang="de">Live in 2 Tagen</span></span></div>
-      <div class="btns"><a class="sf-btn" href="/services/websites/event-landing-page/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-foundation/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
-    </article>
-    <article class="prod sf-card sf-card--hover sf-reveal" data-loop>
-      <div class="shot"><img src="/sf/work/coaching.jpg" alt="Coaching brand site – live demo" loading="lazy" decoding="async" width="560" height="1400"></div>
-      <h3><span class="l-en">Coaching brand site</span><span class="l-de" lang="de">Coaching-Markenwebsite</span></h3>
-      <p><span class="l-en">A full personal-brand site: programs, 1:1 booking, client area and a shop for your courses.</span><span class="l-de" lang="de">Eine komplette Personal-Brand-Website: Programme, 1:1-Buchung, Kundenbereich und ein Shop für deine Kurse.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="2490">2.490 €</span></div><span class="days"><span class="l-en">Live in 5 days</span><span class="l-de" lang="de">Live in 5 Tagen</span></span></div>
-      <div class="btns"><a class="sf-btn" href="/services/websites/coaching-brand-site/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
-    </article>
-    <article class="prod sf-card sf-card--hover sf-reveal" data-loop>
-      <div class="shot"><img src="/sf/work/shop.jpg" alt="Online shop – live demo" loading="lazy" decoding="async" width="560" height="1400"></div>
-      <h3><span class="l-en">Online shop</span><span class="l-de" lang="de">Onlineshop</span></h3>
-      <p><span class="l-en">A complete WooCommerce shop for courses, programs, books and events, in German and English.</span><span class="l-de" lang="de">Ein kompletter WooCommerce-Shop für Kurse, Programme, Bücher und Events, auf Deutsch und Englisch.</span></p>
-      <div class="meta"><div><span class="from"><span class="l-en">from</span><span class="l-de" lang="de">ab</span></span> <span class="price" data-price="2990">2.990 €</span></div><span class="days"><span class="l-en">Live in 7 days</span><span class="l-de" lang="de">Live in 7 Tagen</span></span></div>
-      <div class="btns"><a class="sf-btn" href="/services/websites/online-shop/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-shop/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
-    </article>
+  <div class="wx-list">
+  <article class="wx-s" id="w-event" data-n="01">
+    <div class="wx-txt">
+      <span class="wx-k"><b>01</b> / 03</span>
+      <h3 class="wx-h"><span class="l-en">Event landing page</span><span class="l-de" lang="de">Event-Landingpage</span></h3>
+      <p class="wx-sub"><span class="l-en">One page that fills your event: story, program, proof and a sign-up that works on every phone.</span><span class="l-de" lang="de">Eine Seite, die dein Event füllt: Story, Programm, Beweise und eine Anmeldung, die auf jedem Handy funktioniert.</span></p>
+      <div class="wx-days"><b>2</b><span class="l-en">days to live</span><span class="l-de" lang="de">Tage bis live</span></div>
+      <div class="wx-buy">
+        <div class="wx-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="690">690 €</b></div>
+        <div class="wx-cta"><a class="sf-btn" href="/services/websites/event-landing-page/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-foundation/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
+      </div>
+    </div>
+    <a class="wx-pic" href="https://portfolio.samfoundation.tech/lady-nicole-foundation/" target="_blank" rel="noopener" aria-label="Event landing page – live demo">
+      <span class="wx-bar"><i></i><i></i><i></i><em><span class="l-en">live demo · hover to scroll</span><span class="l-de" lang="de">Live-Demo · zum Scrollen hovern</span></em></span>
+      <span class="wx-win"><img src="/sf/work/event.jpg" alt="Event landing page – live demo" loading="lazy" decoding="async" width="560" height="1400"></span>
+    </a>
+  </article>
+  <article class="wx-s wx-flip" id="w-coaching" data-n="02">
+    <div class="wx-txt">
+      <span class="wx-k"><b>02</b> / 03</span>
+      <h3 class="wx-h"><span class="l-en">Coaching brand site</span><span class="l-de" lang="de">Coaching-Markenwebsite</span></h3>
+      <p class="wx-sub"><span class="l-en">A full personal-brand site: programs, 1:1 booking, client area and a shop for your courses.</span><span class="l-de" lang="de">Eine komplette Personal-Brand-Website: Programme, 1:1-Buchung, Kundenbereich und ein Shop für deine Kurse.</span></p>
+      <div class="wx-days"><b>5</b><span class="l-en">days to live</span><span class="l-de" lang="de">Tage bis live</span></div>
+      <div class="wx-buy">
+        <div class="wx-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="2490">2.490 €</b></div>
+        <div class="wx-cta"><a class="sf-btn" href="/services/websites/coaching-brand-site/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
+      </div>
+    </div>
+    <a class="wx-pic" href="https://portfolio.samfoundation.tech/lady-nicole/" target="_blank" rel="noopener" aria-label="Coaching brand site – live demo">
+      <span class="wx-bar"><i></i><i></i><i></i><em><span class="l-en">live demo · hover to scroll</span><span class="l-de" lang="de">Live-Demo · zum Scrollen hovern</span></em></span>
+      <span class="wx-win"><img src="/sf/work/coaching.jpg" alt="Coaching brand site – live demo" loading="lazy" decoding="async" width="560" height="1400"></span>
+    </a>
+  </article>
+  <article class="wx-s" id="w-shop" data-n="03">
+    <div class="wx-txt">
+      <span class="wx-k"><b>03</b> / 03</span>
+      <h3 class="wx-h"><span class="l-en">Online shop</span><span class="l-de" lang="de">Onlineshop</span></h3>
+      <p class="wx-sub"><span class="l-en">A complete WooCommerce shop for courses, programs, books and events, in German and English.</span><span class="l-de" lang="de">Ein kompletter WooCommerce-Shop für Kurse, Programme, Bücher und Events, auf Deutsch und Englisch.</span></p>
+      <div class="wx-days"><b>7</b><span class="l-en">days to live</span><span class="l-de" lang="de">Tage bis live</span></div>
+      <div class="wx-buy">
+        <div class="wx-price"><small><span class="l-en">from</span><span class="l-de" lang="de">ab</span></small><b class="price" data-price="2990">2.990 €</b></div>
+        <div class="wx-cta"><a class="sf-btn" href="/services/websites/online-shop/"><span class="l-en">Details and prices</span><span class="l-de" lang="de">Details und Preise</span></a><a class="sf-btn sf-btn--ghost" href="https://portfolio.samfoundation.tech/lady-nicole-shop/" target="_blank" rel="noopener"><span class="l-en">Live demo</span><span class="l-de" lang="de">Live-Demo</span> ↗</a></div>
+      </div>
+    </div>
+    <a class="wx-pic" href="https://portfolio.samfoundation.tech/lady-nicole-shop/" target="_blank" rel="noopener" aria-label="Online shop – live demo">
+      <span class="wx-bar"><i></i><i></i><i></i><em><span class="l-en">live demo · hover to scroll</span><span class="l-de" lang="de">Live-Demo · zum Scrollen hovern</span></em></span>
+      <span class="wx-win"><img src="/sf/work/shop.jpg" alt="Online shop – live demo" loading="lazy" decoding="async" width="560" height="1400"></span>
+    </a>
+  </article>
   </div>
 </div></section>
 <section class="sf-section" id="styles"><div class="sf-wrap">
@@ -131,10 +204,22 @@
 <details class="sf-reveal"><summary><span class="l-en">Where is the site hosted?</span><span class="l-de" lang="de">Wo wird die Website gehostet?</span></summary><p><span class="l-en">On our own server or on your hosting, as you prefer. We set it up on your domain with SSL.</span><span class="l-de" lang="de">Auf unserem eigenen Server oder bei deinem Hoster, wie du möchtest. Wir richten sie auf deiner Domain mit SSL ein.</span></p></details>
 <details class="sf-reveal"><summary><span class="l-en">What happens after I pay?</span><span class="l-de" lang="de">Was passiert nach der Zahlung?</span></summary><p><span class="l-en">You get an email with a short content checklist and the next steps. When your content is complete, the clock starts.</span><span class="l-de" lang="de">Du bekommst eine E-Mail mit einer kurzen Inhalts-Checkliste und den nächsten Schritten. Sobald deine Inhalte vollständig sind, startet die Uhr.</span></p></details></div>
 </div></section>
+<section class="sf-section"><div class="sf-wrap"><div class="wx-fin sf-reveal">
+  <span class="wx-kick"><span class="l-en">Which one fits?</span><span class="l-de" lang="de">Welche passt?</span></span>
+  <h2><span class="l-en">Send us your page or your idea. We tell you which site fits.</span><span class="l-de" lang="de">Schick uns deine Seite oder Idee. Wir sagen dir, welche Website passt.</span></h2>
+  <div class="cta"><a class="sf-btn" href="https://m.me/1322082717660422"><span class="l-en">Write on Messenger</span><span class="l-de" lang="de">Im Messenger schreiben</span></a><a class="sf-btn sf-btn--ghost" href="#w-event"><span class="l-en">See the 3 websites</span><span class="l-de" lang="de">Die 3 Websites ansehen</span></a></div>
+</div></div></section>
 </main>
 <footer class="foot"><div class="sf-wrap">
   <div>© 2026 Sam Foundation · <span class="l-en">Websites, automation and AI for growing businesses</span><span class="l-de" lang="de">Websites, Automatisierung und KI für wachsende Unternehmen</span></div>
   <div><a href="/contact/"><span class="l-en">Contact</span><span class="l-de" lang="de">Kontakt</span></a><a href="/privacy-policy/"><span class="l-en">Privacy</span><span class="l-de" lang="de">Datenschutz</span></a><a href="/terms/"><span class="l-en">Terms</span><span class="l-de" lang="de">AGB</span></a><a href="/impressum/"><span class="l-en">Imprint</span><span class="l-de" lang="de">Impressum</span></a></div>
 </div></footer>
+<script>
+(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll(".wx-s,.tiers .sf-card").forEach(function(el){io.observe(el)});
+var h=document.querySelector(".wx-hero");if(h&&!rm&&matchMedia("(hover:hover)").matches)h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();h.style.setProperty("--mx",(e.clientX-r.left)+"px");h.style.setProperty("--my",(e.clientY-r.top)+"px")});
+})();
+</script>
 </body>
 </html>
