@@ -1,0 +1,36 @@
+/* Service detail pages, home style (2026-12-22): Anton headings, outline word behind the hero, cursor glow,
+   bigger packages. Loaded after shop.css on /services/social-media/, /services/dm-automation/, /services/ai-follow-up/ */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.svx .hero{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(40px,7vh,88px)}
+.svx .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 340px at var(--mx,74%) var(--my,40%),rgba(254,199,2,.13),transparent 65%)}
+.svx .hero::after{content:attr(data-word);position:absolute;left:-1vw;bottom:-5vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:21vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.08);pointer-events:none;white-space:nowrap}
+.svx .hero h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,6.2vw,96px);line-height:.92;letter-spacing:.005em;color:#f4efe7}
+.svx .hero h1 em{color:var(--sf-accent)}
+.svx main .sf-h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,5vw,74px);line-height:.95;letter-spacing:.005em;color:#f4efe7;max-width:18ch}
+.svx main .sf-card .sf-h3,.svx #fit .sf-h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3vw,42px);line-height:1;color:var(--sf-accent);letter-spacing:.01em;margin-bottom:14px}
+.svx .phone{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+/* reels: numbered, lift and gold edge on hover, muted preview plays on desktop hover (svc-x.js) */
+.svx .reels{counter-reset:r}
+.svx .reel{position:relative;counter-increment:r;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.svx .reel::before{content:"0" counter(r);position:absolute;left:12px;top:10px;z-index:2;font-family:var(--sf-font-mono);font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:99px;pointer-events:none}
+.svx .reel video{transition:border-color .3s,box-shadow .3s}
+.svx .reel:hover{transform:translateY(-6px)}
+.svx .reel:hover video{border-color:var(--sf-accent-line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.svx .reel figcaption{font-family:var(--sf-font-mono);font-size:13px;letter-spacing:.04em}
+/* "who / what" cards: gold bar draws in */
+.svx .two .sf-card{position:relative;overflow:hidden}
+.svx .two .sf-card::before,.svx .tier::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.svx .two .sf-card.x-in::before,.svx .tier.x-in::before{transform:scaleX(1)}
+.svx .tier{overflow:visible}
+.svx .tier::before{border-radius:16px 16px 0 0}
+.svx .tier .tname{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.01em}
+.svx .tier .tprice{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(46px,4.6vw,62px);line-height:1;letter-spacing:0;color:#f4efe7}
+.svx .tier[aria-checked="true"] .tprice{color:var(--sf-accent)}
+.svx .buybar .sum b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.01em}
+.svx .faq summary{font-size:var(--sf-fs-md)}
+.svx .others .other h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:.01em}
+.svx .other .shot img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.svx .other:hover .shot img{transform:scale(1.08)}
+html[data-lang="de"] .svx .hero::after{content:attr(data-word-de)}
+@media (max-width:760px){.svx .hero::after{font-size:30vw;bottom:-3vw}}
+@media (prefers-reduced-motion:reduce){.svx .phone,.svx .reel{transform:none!important;transition:none!important}}
