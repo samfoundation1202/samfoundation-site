@@ -21,19 +21,47 @@
 <link rel="stylesheet" href="/sf/sf-base.css?v=2">
 <link rel="stylesheet" href="/sf/shop.css?v=3">
 <style>
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
-.stat{padding:24px;text-align:left}
-.stat b{display:block;font-size:clamp(34px,5vw,52px);line-height:1;color:var(--sf-accent);letter-spacing:var(--sf-tracking-tight)}
-.stat>span{display:block;margin-top:10px;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
-.about-hero{padding:48px 0 16px}
-.about-hero h1{font-size:var(--sf-fs-hero);line-height:1.04;letter-spacing:var(--sf-tracking-tight);margin:14px 0 16px;max-width:18ch}
-.about-hero h1 em{font-style:normal;color:var(--sf-accent)}
-.about-hero .sf-lead{max-width:62ch}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-.svc a{display:block;padding:20px;text-decoration:none;color:inherit}
-.svc h3{margin:0 0 6px;font-size:var(--sf-fs-md)}
-.svc p{margin:0;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
-@media (max-width:760px){.stats{grid-template-columns:1fr}.svc{grid-template-columns:1fr}}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(48px,8vh,100px) 0 clamp(40px,7vh,80px)}
+.ab-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(560px 360px at var(--mx,70%) var(--my,40%),rgba(254,199,2,.13),transparent 65%)}
+.ab-hero::after{content:"ABOUT";position:absolute;right:-2vw;bottom:-5vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:24vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.08);pointer-events:none}
+html[data-lang="de"] .ab-hero::after{content:"ÜBER UNS";font-size:18vw}
+.ab-hero h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(42px,5.4vw,84px);line-height:.92;letter-spacing:.005em;color:#f4efe7;margin:14px 0 22px;max-width:19ch}
+.ab-hero h1 em{font-style:normal;color:var(--sf-accent)}
+.ab-hero .sf-lead{max-width:60ch}
+main .sf-h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,5vw,74px);line-height:.95;letter-spacing:.005em;color:#f4efe7;max-width:18ch}
+.ab-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sf-line);border-bottom:1px solid var(--sf-line)}
+.ab-f{padding:clamp(24px,4vw,44px) clamp(8px,2vw,28px);border-left:1px solid var(--sf-line)}
+.ab-f:first-child{border-left:0;padding-left:0}
+.ab-f b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(72px,10vw,150px);line-height:.9;color:#f4efe7;font-variant-numeric:tabular-nums}
+.ab-f b i{font-style:normal;color:var(--sf-accent)}
+.ab-f>span{display:block;margin-top:12px;font-family:var(--sf-font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sf-muted)}
+.ab-ways{border-top:1px solid var(--sf-line);margin-top:30px}
+.ab-w{position:relative;isolation:isolate;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr) 26px;gap:24px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--sf-line);color:inherit;text-decoration:none;overflow:hidden}
+.ab-w::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sf-accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.ab-w:hover::before,.ab-w:focus-visible::before{transform:scaleY(1)}
+.ab-w .n{font-family:var(--sf-font-mono);font-size:13px;color:var(--sf-muted)}
+.ab-w h3{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.4vw,48px);line-height:1;color:#f4efe7;transition:transform .4s}
+.ab-w p{margin:0;color:var(--sf-muted);font-size:var(--sf-fs-sm)}
+.ab-w svg{width:22px;height:22px;transition:transform .35s}
+.ab-w:hover *,.ab-w:focus-visible *{color:#111!important}
+.ab-w:hover h3{transform:translateX(10px)}.ab-w:hover svg{transform:translateX(4px)}
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.ab-p{position:relative;overflow:hidden;isolation:isolate;padding:clamp(24px,4vw,40px);border:1px solid var(--sf-line);border-radius:var(--sf-radius-lg);background:var(--sf-card);transition:border-color .3s}
+.ab-p:hover{border-color:var(--sf-accent-line)}
+.ab-p::after{content:attr(data-w);position:absolute;right:-4%;bottom:-18%;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(110px,14vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.1);pointer-events:none}
+.ab-p .k{font-family:var(--sf-font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sf-accent)}
+.ab-p h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.2vw,46px);line-height:1;color:#f4efe7;margin:12px 0 12px}
+.ab-p p{color:var(--sf-muted);margin:0 0 20px;max-width:40ch}
+.ab-fin{position:relative;overflow:hidden;isolation:isolate;padding:clamp(32px,6vw,72px);border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);background:radial-gradient(700px 380px at 0% 0%,rgba(254,199,2,.12),transparent 60%),var(--sf-card)}
+.ab-fin::after{content:"HELLO";position:absolute;right:-2%;bottom:-20%;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(120px,22vw,300px);color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.12);pointer-events:none}
+.ab-fin .sf-h2{margin-top:0}
+.ab-fin .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:760px){
+ .ab-facts{grid-template-columns:1fr}.ab-f{border-left:0;border-top:1px solid var(--sf-line);padding-left:0}.ab-f:first-child{border-top:0}
+ .ab-w{grid-template-columns:36px 1fr 22px;gap:14px;padding:20px 4px}.ab-w p{grid-column:2/3;grid-row:2}
+ .ab-two{grid-template-columns:1fr}
+}
 </style>
 <script defer src="/sf/sf-motion.js?v=2"></script>
 <script defer src="/sf/shop.js?v=3"></script>
@@ -52,7 +80,7 @@
   </nav>
 </div></header>
 <main id="main">
-<section class="about-hero"><div class="sf-wrap">
+<section class="ab-hero"><div class="sf-wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span><span class="l-en">About</span><span class="l-de" lang="de">Über uns</span></span></nav>
   <span class="sf-tag"><span class="l-en">About us</span><span class="l-de" lang="de">Über uns</span></span>
   <h1><span class="l-en">A small team that makes your business <em>easy to find and easy to reach</em>.</span><span class="l-de" lang="de">Ein kleines Team, das dein Unternehmen <em>leicht auffindbar und leicht erreichbar</em> macht.</span></h1>
@@ -60,34 +88,29 @@
   <div class="cta"><a class="sf-btn" href="/services/"><span class="l-en">See our services</span><span class="l-de" lang="de">Unsere Leistungen</span></a><a class="sf-btn sf-btn--ghost" href="/#audit"><span class="l-en">Get a free audit</span><span class="l-de" lang="de">Kostenloses Audit</span> →</a></div>
 </div></section>
 <section class="sf-section" id="facts"><div class="sf-wrap">
-  <div class="stats">
-    <div class="stat sf-card sf-reveal"><b>+<span data-count="13">13</span></b><span><span class="l-en">years of experience</span><span class="l-de" lang="de">Jahre Erfahrung</span></span></div>
-    <div class="stat sf-card sf-reveal" style="--i:1"><b>+<span data-count="51">51</span></b><span><span class="l-en">happy clients from all around the world</span><span class="l-de" lang="de">zufriedene Kunden aus aller Welt</span></span></div>
-    <div class="stat sf-card sf-reveal" style="--i:2"><b>2–10</b><span><span class="l-en">people on the team</span><span class="l-de" lang="de">Menschen im Team</span></span></div>
+  <div class="ab-facts">
+    <div class="ab-f sf-reveal"><b><i>+</i><span data-count="13">13</span></b><span><span class="l-en">years of experience</span><span class="l-de" lang="de">Jahre Erfahrung</span></span></div>
+    <div class="ab-f sf-reveal" style="--i:1"><b><i>+</i><span data-count="51">51</span></b><span><span class="l-en">happy clients from all around the world</span><span class="l-de" lang="de">zufriedene Kunden aus aller Welt</span></span></div>
+    <div class="ab-f sf-reveal" style="--i:2"><b>2<i>–</i>10</b><span><span class="l-en">people on the team</span><span class="l-de" lang="de">Menschen im Team</span></span></div>
   </div>
 </div></section>
 <section class="sf-section" id="what"><div class="sf-wrap">
   <span class="sf-tag sf-reveal"><span class="l-en">What we do</span><span class="l-de" lang="de">Was wir tun</span></span>
   <h2 class="sf-h2 sf-reveal"><span class="l-en">Four services, one team</span><span class="l-de" lang="de">Vier Leistungen, ein Team</span></h2>
   <p class="sf-lead sf-reveal"><span class="l-en">Every service has a live demo, a fixed price and a date, so you know what you get before you buy.</span><span class="l-de" lang="de">Jede Leistung hat eine Live-Demo, einen Festpreis und ein Datum, damit du vor dem Kauf weißt, was du bekommst.</span></p>
-  <div class="svc">
-    <a class="sf-card sf-card--hover sf-reveal" href="/services/websites/"><h3><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></h3><p><span class="l-en">Event page, coaching site or online shop.</span><span class="l-de" lang="de">Event-Seite, Coaching-Seite oder Online-Shop.</span></p></a>
-    <a class="sf-card sf-card--hover sf-reveal" href="/services/social-media/"><h3><span class="l-en">Social media</span><span class="l-de" lang="de">Social Media</span></h3><p><span class="l-en">Reels and posts for your business, every week.</span><span class="l-de" lang="de">Reels und Posts für dein Unternehmen, jede Woche.</span></p></a>
-    <a class="sf-card sf-card--hover sf-reveal" href="/services/dm-automation/"><h3><span class="l-en">Comment-to-DM bot</span><span class="l-de" lang="de">Kommentar-zu-DM-Bot</span></h3><p><span class="l-en">Every keyword comment gets a private reply in seconds.</span><span class="l-de" lang="de">Jeder Keyword-Kommentar bekommt in Sekunden eine private Antwort.</span></p></a>
-    <a class="sf-card sf-card--hover sf-reveal" href="/services/ai-follow-up/"><h3><span class="l-en">AI follow-up agent</span><span class="l-de" lang="de">KI-Follow-up-Agent</span></h3><p><span class="l-en">Leads answered in your voice, sent after you approve.</span><span class="l-de" lang="de">Anfragen in deiner Stimme beantwortet, gesendet nach deiner Freigabe.</span></p></a>
-  </div>
+  <div class="ab-ways"><a class="ab-w sf-reveal" href="/services/websites/"><span class="n">01</span><h3><span class="l-en">Websites</span><span class="l-de" lang="de">Websites</span></h3><p><span class="l-en">Event page, coaching site or online shop.</span><span class="l-de" lang="de">Event-Seite, Coaching-Seite oder Online-Shop.</span></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ab-w sf-reveal" href="/services/social-media/"><span class="n">02</span><h3><span class="l-en">Social media</span><span class="l-de" lang="de">Social Media</span></h3><p><span class="l-en">Reels and posts for your business, every week.</span><span class="l-de" lang="de">Reels und Posts für dein Unternehmen, jede Woche.</span></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ab-w sf-reveal" href="/services/dm-automation/"><span class="n">03</span><h3><span class="l-en">Comment-to-DM bot</span><span class="l-de" lang="de">Kommentar-zu-DM-Bot</span></h3><p><span class="l-en">Every keyword comment gets a private reply in seconds.</span><span class="l-de" lang="de">Jeder Keyword-Kommentar bekommt in Sekunden eine private Antwort.</span></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ab-w sf-reveal" href="/services/ai-follow-up/"><span class="n">04</span><h3><span class="l-en">AI follow-up agent</span><span class="l-de" lang="de">KI-Follow-up-Agent</span></h3><p><span class="l-en">Leads answered in your voice, sent after you approve.</span><span class="l-de" lang="de">Anfragen in deiner Stimme beantwortet, gesendet nach deiner Freigabe.</span></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 <section class="sf-section" id="where"><div class="sf-wrap">
   <span class="sf-tag sf-reveal"><span class="l-en">Where we are</span><span class="l-de" lang="de">Wo wir sind</span></span>
   <h2 class="sf-h2 sf-reveal"><span class="l-en">Local in Stade, open to the world</span><span class="l-de" lang="de">Lokal in Stade, offen für die Welt</span></h2>
-  <div class="two">
-    <div class="sf-card sf-reveal" style="padding:24px"><h3 class="sf-h3"><span class="l-en">Stade, Buxtehude and Landkreis Stade</span><span class="l-de" lang="de">Stade, Buxtehude und Landkreis Stade</span></h3><p class="sf-muted"><span class="l-en">Businesses nearby get a German page made for them, with a live demo of the automation.</span><span class="l-de" lang="de">Betriebe in der Nähe bekommen eine deutsche Seite nur für sie, mit Live-Demo der Automatisierung.</span></p><div class="cta"><a class="sf-btn sf-btn--ghost" href="/stade/"><span class="l-en">For businesses in Stade</span><span class="l-de" lang="de">Für Betriebe in Stade</span> →</a></div></div>
-    <div class="sf-card sf-reveal" style="padding:24px"><h3 class="sf-h3"><span class="l-en">Online, worldwide</span><span class="l-de" lang="de">Online, weltweit</span></h3><p class="sf-muted"><span class="l-en">Most of our work happens online, so we work with clients in any country, in English or German.</span><span class="l-de" lang="de">Der größte Teil unserer Arbeit läuft online, deshalb arbeiten wir mit Kunden in jedem Land, auf Englisch oder Deutsch.</span></p><div class="cta"><a class="sf-btn sf-btn--ghost" href="/#projects"><span class="l-en">See our work</span><span class="l-de" lang="de">Unsere Projekte</span> →</a></div></div>
+  <div class="ab-two">
+    <div class="ab-p sf-reveal" data-w="STADE"><span class="k"><span class="l-en">Local</span><span class="l-de" lang="de">Lokal</span></span><h3><span class="l-en">Stade, Buxtehude and Landkreis Stade</span><span class="l-de" lang="de">Stade, Buxtehude und Landkreis Stade</span></h3><p><span class="l-en">Businesses nearby get a German page made for them, with a live demo of the automation.</span><span class="l-de" lang="de">Betriebe in der Nähe bekommen eine deutsche Seite nur für sie, mit Live-Demo der Automatisierung.</span></p><a class="sf-btn sf-btn--ghost" href="/stade/"><span class="l-en">For businesses in Stade</span><span class="l-de" lang="de">Für Betriebe in Stade</span> →</a></div>
+    <div class="ab-p sf-reveal" data-w="WORLD"><span class="k"><span class="l-en">Online</span><span class="l-de" lang="de">Online</span></span><h3><span class="l-en">Online, worldwide</span><span class="l-de" lang="de">Online, weltweit</span></h3><p><span class="l-en">Most of our work happens online, so we work with clients in any country, in English or German.</span><span class="l-de" lang="de">Der größte Teil unserer Arbeit läuft online, deshalb arbeiten wir mit Kunden in jedem Land, auf Englisch oder Deutsch.</span></p><a class="sf-btn sf-btn--ghost" href="/#projects"><span class="l-en">See our work</span><span class="l-de" lang="de">Unsere Projekte</span> →</a></div>
   </div>
 </div></section>
 <section class="sf-section" id="next"><div class="sf-wrap">
-  <div class="sf-card sf-reveal" style="padding:28px">
-    <h2 class="sf-h2" style="margin-top:0"><span class="l-en">Start with something small</span><span class="l-de" lang="de">Starte mit etwas Kleinem</span></h2>
+  <div class="ab-fin sf-reveal">
+    <h2 class="sf-h2"><span class="l-en">Start with something small</span><span class="l-de" lang="de">Starte mit etwas Kleinem</span></h2>
     <p class="sf-lead"><span class="l-en">Get a free audit of your business page, try the comment-to-DM demo, or browse the free hook vault.</span><span class="l-de" lang="de">Hol dir ein kostenloses Audit deiner Unternehmensseite, teste die Kommentar-zu-DM-Demo oder stöbere im kostenlosen Hook-Vault.</span></p>
     <div class="cta"><a class="sf-btn" href="/#audit"><span class="l-en">Get a free audit</span><span class="l-de" lang="de">Kostenloses Audit</span></a><a class="sf-btn sf-btn--ghost" href="/#bot"><span class="l-en">Try the demo</span><span class="l-de" lang="de">Demo testen</span></a><a class="sf-btn sf-btn--ghost" href="/Hooks/"><span class="l-en">Free hook vault</span><span class="l-de" lang="de">Kostenloser Hook-Vault</span></a></div>
   </div>
@@ -97,5 +120,6 @@
   <div>© 2026 Sam Foundation · <span class="l-en">Websites, automation and AI for growing businesses</span><span class="l-de" lang="de">Websites, Automatisierung und KI für wachsende Unternehmen</span></div>
   <div><a href="/about/"><span class="l-en">About</span><span class="l-de" lang="de">Über uns</span></a><a href="/contact/"><span class="l-en">Contact</span><span class="l-de" lang="de">Kontakt</span></a><a href="/privacy-policy/"><span class="l-en">Privacy</span><span class="l-de" lang="de">Datenschutz</span></a><a href="/terms/"><span class="l-en">Terms</span><span class="l-de" lang="de">AGB</span></a><a href="/impressum/"><span class="l-en">Imprint</span><span class="l-de" lang="de">Impressum</span></a></div>
 </div></footer>
+<script>(function(){var h=document.querySelector(".ab-hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(hover:hover)").matches)return;h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();h.style.setProperty("--mx",(e.clientX-r.left)+"px");h.style.setProperty("--my",(e.clientY-r.top)+"px")})})();</script>
 </body>
 </html>
