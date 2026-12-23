@@ -21,6 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FEC702'/%3E%3Cstop offset='.5' stop-color='%23FA7E1E'/%3E%3Cstop offset='1' stop-color='%23D62976'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%231a0f00'%3ESF%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/sf/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://samfoundation.tech/#org","name":"Sam Foundation","alternateName":["SamFoundation","samfoundation","samfoundation.tech"],"url":"https://samfoundation.tech/","logo":"https://samfoundation.tech/sf/apple-touch-icon.png","image":"https://samfoundation.tech/sf/og-image.png","description":"Sam Foundation grows businesses with AI, automation, websites and social media.","email":"sayed@samfoundation.tech","areaServed":["DE","Worldwide"],"knowsAbout":["AI agents","Comment-to-DM automation","Website development","Social media management","Short-form video hooks"],"sameAs":["https://www.facebook.com/1322082717660422","https://www.instagram.com/samfoudation/","https://www.threads.net/@samfoudation","https://www.tiktok.com/@samfoundation1202"]},{"@type":"WebSite","@id":"https://samfoundation.tech/#website","name":"Sam Foundation","alternateName":["SamFoundation","samfoundation.tech"],"url":"https://samfoundation.tech/","inLanguage":"en","publisher":{"@id":"https://samfoundation.tech/#org"}}]}</script>
+<link rel="preload" as="image" href="/sf/home/hero/film-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/sf/sf-tokens.css?v=2">
 <link rel="stylesheet" href="/sf/sf-base.css?v=2">
 <script defer src="/sf/sf-motion.js?v=2"></script>
@@ -79,9 +80,7 @@ section[id]{scroll-margin-top:72px}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
 .hx{position:relative;height:400vh;background:var(--sf-bg,#0d0908)}
 .hx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hx-wall{position:absolute;inset:-20% -30%;display:flex;flex-direction:column;justify-content:center;gap:2.2vw;transform:rotate(-8deg);opacity:.34;will-change:opacity}
-.hx-row{display:flex;gap:2.2vw;will-change:transform}
-.hx-row img{width:30vw;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08);flex:none;filter:saturate(.75)}
+.hx-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.62;will-change:opacity;background:#0d0908}
 .hx-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 42%,rgba(13,9,8,.25),rgba(13,9,8,.85)),linear-gradient(0deg,rgba(13,9,8,.95) 0%,rgba(13,9,8,0) 45%)}
 .hx-big{position:absolute;left:0;right:0;top:33%;transform:translateY(-50%);text-align:center;z-index:4;pointer-events:none}
 .hx-big span{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:min(22vw,34svh);line-height:.86;color:#f4efe7;letter-spacing:.005em;transform-origin:50% 50%;will-change:transform,opacity}
@@ -140,8 +139,6 @@ section[id]{scroll-margin-top:72px}
 .hx-tiles a span{display:block;color:var(--sf-muted);font-size:13px;margin-top:3px}
 @media (max-width:860px){
 .hx{height:420vh}
-.hx-row img{width:62vw}
-.hx-wall{gap:4vw}.hx-row{gap:4vw}
 .hx-big{top:30%}
 .hx-big span{font-size:31vw}
 .hx-copy{right:16px;bottom:26px}
@@ -1007,11 +1004,7 @@ footer .sf-wrap>span{grid-row:3;grid-column:1}
   <!-- Hero -->
   <div class="hx" id="hx">
   <div class="hx-stage">
-    <div class="hx-wall" aria-hidden="true">
-      <div class="hx-row"><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""></div>
-      <div class="hx-row"><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""></div>
-      <div class="hx-row"><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""><img src="/sf/demos/shots/juwelier.webp" alt=""><img src="/sf/demos/shots/baeckerei.webp" alt=""><img src="/sf/demos/shots/therme-spa.webp" alt=""><img src="/sf/demos/shots/pizzeria.webp" alt=""></div>
-    </div>
+    <video class="hx-film" muted playsinline loop preload="none" poster="/sf/home/hero/film-poster.jpg" aria-hidden="true" tabindex="-1" data-d="/sf/home/hero/film-d.mp4" data-m="/sf/home/hero/film-m.mp4"></video>
     <div class="hx-shade"></div>
     <div class="hx-phone" aria-hidden="true">
       <div class="scr hx-post">
@@ -1548,16 +1541,19 @@ plat.classList.toggle("on",ph===2);
 tip.classList.toggle("on",B!==null&&a>0&&k>=B&&ph===0);place()}
 var q=0;addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(function(){q=0;tick()})}},{passive:true});addEventListener("resize",tick);tick();
 }).catch(function(){sc.classList.add("px-off")})})();</script>
+<script>(function(){var v=document.querySelector(".hx-film");if(!v||matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;
+function go(){v.src=matchMedia("(max-width:860px)").matches?v.dataset.m:v.dataset.d;var r=v.play();if(r&&r.catch)r.catch(function(){});
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(document.getElementById("hx"))}
+if(document.readyState==="complete")setTimeout(go,200);else addEventListener("load",function(){setTimeout(go,200)})})();</script>
 <script>(function(){var sc=document.getElementById("hx");if(!sc)return;var rm=matchMedia("(prefers-reduced-motion:reduce)");if(rm.matches)return;
-var st=sc.querySelector(".hx-stage"),big=sc.querySelector(".hx-big span"),tg=sc.querySelector(".hx-target"),ph=sc.querySelector(".hx-phone"),post=sc.querySelector(".hx-post"),dm=sc.querySelector(".hx-dm"),cp=sc.querySelector(".hx-copy"),scr=sc.querySelector(".hx-scroll"),wall=sc.querySelector(".hx-wall"),rows=sc.querySelectorAll(".hx-row"),caps=sc.querySelectorAll(".hx-cap"),end=sc.querySelector(".hx-end"),at=sc.querySelectorAll("[data-at]"),wv=sc.querySelector(".hx-wave"),wt=sc.querySelector(".hx-voice small");
+var st=sc.querySelector(".hx-stage"),big=sc.querySelector(".hx-big span"),tg=sc.querySelector(".hx-target"),ph=sc.querySelector(".hx-phone"),post=sc.querySelector(".hx-post"),dm=sc.querySelector(".hx-dm"),cp=sc.querySelector(".hx-copy"),scr=sc.querySelector(".hx-scroll"),wall=sc.querySelector(".hx-film"),caps=sc.querySelectorAll(".hx-cap"),end=sc.querySelector(".hx-end"),at=sc.querySelectorAll("[data-at]"),wv=sc.querySelector(".hx-wave"),wt=sc.querySelector(".hx-voice small");
 var N=26,bars=[];for(var i=0;i<N;i++){var b=document.createElement("i");b.style.height=(5+Math.round(17*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+"px";wv.appendChild(b);bars.push(b)}
 function c(v){return v<0?0:v>1?1:v}function s(a,b,p){return c((p-a)/(b-a))}function e(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 var M={dx:0,dy:0,k:.1};
 function measure(){var a=big.style.transform,b=ph.style.transform;big.style.transform="none";ph.style.transform="";ph.style.visibility="hidden";var br=big.getBoundingClientRect(),tr=tg.getBoundingClientRect();M.k=tr.height/br.height;M.dx=(tr.left+tr.width/2)-(br.left+br.width/2);M.dy=(tr.top+tr.height/2)-(br.top+br.height/2);big.style.transform=a;ph.style.transform=b;tick()}
 var mob=matchMedia("(max-width:860px)");
 function tick(){var r=sc.getBoundingClientRect(),H=sc.offsetHeight-innerHeight;if(H<50)return;var p=c(-r.top/H);
-rows.forEach(function(w,i){w.style.transform="translateX("+((i%2?-1:1)*(p*18)-(i%2?0:9))+"vw)"});
-wall.style.opacity=(.34-.24*s(.06,.25,p)+.2*s(.86,.97,p)).toFixed(3);
+wall.style.opacity=(.62-.44*s(.06,.25,p)+.2*s(.86,.97,p)).toFixed(3);
 var co=1-s(.03,.13,p);cp.style.opacity=co;cp.style.transform="translateY("+(-40*(1-co))+"px)";cp.style.visibility=co<.02?"hidden":"";scr.style.opacity=co;
 var pin=e(s(.05,.24,p)),pout=s(.84,.93,p);ph.style.visibility=pin>0&&pout<1?"visible":"hidden";
 var base=mob.matches?"":"translateY(-50%) ";ph.style.transform=base+"translateY("+((1-pin)*110)+"vh) scale("+(1-.08*pout)+")";ph.style.opacity=1-pout;
