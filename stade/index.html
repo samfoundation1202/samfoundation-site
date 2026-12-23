@@ -134,6 +134,32 @@ footer a:hover{color:var(--sf-text)}
 }
 </style>
 <script defer src="/sf/site-nav.js?v=4"></script>
+<style>
+/* 2026-12-23: home style layer (Anton headings, outline word, cursor glow, gold instead of gradient text) */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(48px,8vh,96px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(540px 360px at var(--mx,72%) var(--my,40%),rgba(254,199,2,.13),transparent 65%)}
+.hero::after{content:"STADE";position:absolute;left:-1vw;bottom:-5vw;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:24vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.08);pointer-events:none}
+.hero .sf-h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.6vw,88px);line-height:.92;letter-spacing:.005em;color:#f4efe7;overflow-wrap:break-word}
+.hero .sf-grad-text{background:none;-webkit-text-fill-color:var(--sf-accent);color:var(--sf-accent)}
+main .sf-h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.8vw,70px);line-height:.95;letter-spacing:.005em;color:#f4efe7;max-width:20ch;overflow-wrap:break-word}
+.final .sf-h2{margin-left:auto;margin-right:auto}
+.svc{counter-reset:s}
+.svc .sf-card{position:relative;counter-increment:s;overflow:hidden}
+.svc .sf-card::after{content:"0" counter(s);position:absolute;right:16px;top:12px;font-family:'Anton',Impact,sans-serif;font-size:56px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.3);pointer-events:none}
+.svc .sf-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.svc .sf-card:hover::before{transform:scaleX(1)}
+.svc .sf-h3,.step .sf-h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.4vw,34px);line-height:1;letter-spacing:.01em;color:#f4efe7}
+.step .n{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:22px}
+.wl div{position:relative;isolation:isolate;overflow:hidden;transition:color .3s}
+.wl div::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sf-accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.wl div:hover{color:#111}.wl div:hover::before{transform:scaleX(1)}.wl div:hover b{color:#111}
+.wl b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;letter-spacing:.02em}
+.final .sf-wrap{position:relative;overflow:hidden;isolation:isolate;padding:clamp(32px,6vw,72px) clamp(20px,5vw,64px);border:1px solid rgba(254,199,2,.3);border-radius:var(--sf-radius-lg);background:radial-gradient(700px 380px at 50% 0%,rgba(254,199,2,.12),transparent 60%),var(--sf-card)}
+.final .sf-wrap::after{content:"MOIN";position:absolute;left:50%;bottom:-22%;transform:translateX(-50%);z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(130px,24vw,320px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(254,199,2,.12);pointer-events:none}
+@media (max-width:900px){.final .sf-wrap{margin:0 16px;width:auto}}
+@media (max-width:760px){.hero::after{font-size:34vw;bottom:-2vw}}
+</style>
 </head>
 <body id="top">
 <div class="sf-glow" aria-hidden="true"></div>
@@ -278,5 +304,6 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
+<script>(function(){var h=document.querySelector(".hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(hover:hover)").matches)return;h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();h.style.setProperty("--mx",(e.clientX-r.left)+"px");h.style.setProperty("--my",(e.clientY-r.top)+"px")})})();</script>
 </body>
 </html>
