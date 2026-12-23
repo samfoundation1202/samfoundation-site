@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Konzert-Tickets 2027 – interaktive Demo | Sam Foundation</title>
+<meta name="description" content="Interaktive Demo: Halle von oben, Block anklicken, Platz wählen, Blick vom Platz sehen. Erfundene Künstlerin und Halle, keine echte Buchung.">
+<link rel="canonical" href="https://samfoundation.tech/fuer/ticket-2027/">
+<meta name="theme-color" content="#07080d">
+<link rel="preload" href="/sf/demos/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/sf/demos/fonts/inter-var.woff2) format('woff2')}
+:root{--bg:#07080d;--card:#10121b;--line:rgba(255,255,255,.12);--txt:#f1f2f7;--mut:#9aa0b4;--acc:#ff3d8b;--v:#ffc14d;--k1:#ff3d8b;--k2:#9b6bff;--k3:#2fd0e6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:min(1100px,100% - 28px);margin:0 auto}
+.draft{background:var(--acc);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:9px 14px}
+.draft a{color:#fff;font-weight:800}
+header{padding:36px 0 18px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-size:clamp(30px,5.4vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);max-width:640px;margin-top:14px}
+.stagebox{position:relative;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 90% at 50% 0,#171a2b,#07080d 70%);overflow:hidden;margin-top:18px}
+#cv{display:block;width:100%;height:clamp(420px,62vw,640px);touch-action:manipulation;cursor:pointer}
+.hud{position:absolute;left:12px;top:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.crumb{background:rgba(7,8,13,.8);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;pointer-events:auto}
+.crumb button{background:none;border:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;margin-right:8px}
+.tip{position:absolute;pointer-events:none;background:rgba(7,8,13,.92);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tip b{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--c)}
+.chip.go{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.blocks button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 11px;min-height:40px;font:inherit;font-size:13px;cursor:pointer;border-left:4px solid var(--c)}
+/* seat view overlay */
+.seatview{position:absolute;inset:0;background:#05060a;display:none;flex-direction:column}
+.seatview.on{display:flex}
+#sv{flex:1;width:100%;min-height:0;display:block}
+.panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:rgba(16,18,27,.97);border-top:1px solid var(--line)}
+.panel strong{font-size:18px}
+.panel span{color:var(--mut);font-size:14px;display:block}
+.panel .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;background:rgba(255,255,255,.1);color:#fff}
+.btn.buy{background:var(--acc)}
+.ticket{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,6,10,.88);padding:16px}
+.ticket.on{display:grid}
+.tk{width:min(420px,100%);background:#fff;color:#111;border-radius:16px;padding:22px;position:relative}
+.tk h3{font-size:24px;line-height:1.1}
+.tk p{color:#555;font-size:14px;margin-top:4px}
+.tk dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.tk dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#888}
+.tk dd{font-weight:700}
+.bars{height:54px;display:flex;gap:2px;align-items:stretch}
+.bars i{background:#111;display:block}
+.tk .demo{margin-top:12px;font-size:12px;font-weight:700;color:var(--acc);text-align:center}
+.tk button{margin-top:14px;width:100%;background:#111;color:#fff}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:34px 0}
+.points div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.points b{display:block;margin-bottom:6px}
+.points p{color:var(--mut);font-size:15px}
+footer{padding:10px 0 50px;color:var(--mut);font-size:13px}
+@media (max-width:600px){.panel .acts{width:100%}.panel .btn{flex:1;padding:12px 8px}.panel strong{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="draft">Demo von Sam Foundation – erfundene Künstlerin, erfundene Halle, Beispielpreise. Es wird nichts gebucht und nichts gespeichert. <a href="https://samfoundation.tech/" target="_blank" rel="noopener">samfoundation.tech</a></div>
+<header class="wrap">
+<p class="eyebrow">Ticketshop 2027 · Demo</p>
+<h1>Plätze nicht <em>raten</em> – <em>sehen</em>.</h1>
+<p class="lead">Halle von oben, Block antippen, Platz wählen und den Blick von genau diesem Sitz sehen. So könnte Ihr Ticketshop 2027 aussehen. Hier: die erfundene Künstlerin „Nova Kai“ in der erfundenen „Lichthalle“.</p>
+</header>
+<main class="wrap">
+<div class="stagebox" id="box">
+<canvas id="cv" role="img" aria-label="Hallenplan von oben. Blöcke antippen oder unten aus der Liste wählen."></canvas>
+<div class="hud"><div class="crumb" id="crumb"></div></div>
+<div class="tip" id="tip"></div>
+<div class="seatview" id="seatview" aria-live="polite">
+<canvas id="sv" role="img" aria-label="Blick von Ihrem Platz auf die Bühne"></canvas>
+<div class="panel"><div><strong id="pt"></strong><span id="ps"></span></div>
+<div class="acts"><button class="btn" id="back" type="button">Zurück zum Block</button><button class="btn buy" id="buy" type="button">Ticket kaufen (Demo)</button></div></div>
+<div class="ticket" id="ticket"><div class="tk" role="dialog" aria-label="Demo-Ticket"><h3>Nova Kai – Live 2027</h3><p>Lichthalle (erfunden)</p>
+<dl><div><dt>Block</dt><dd id="tb"></dd></div><div><dt>Reihe / Platz</dt><dd id="tr"></dd></div><div><dt>Kategorie</dt><dd id="tc"></dd></div><div><dt>Preis</dt><dd id="tp"></dd></div></dl>
+<div class="bars" id="bars" aria-hidden="true"></div>
+<p class="demo">DEMO – nicht gültig, keine Zahlung, keine Daten gespeichert</p>
+<button class="btn" id="tclose" type="button">Schließen</button></div></div>
+</div>
+</div>
+<div class="legend" id="legend" role="group" aria-label="Kategorien"></div>
+<div class="blocks" id="blocks" role="group" aria-label="Block wählen"></div>
+<section class="points">
+<div><b>1 · Überblick</b><p>Die ganze Halle auf einen Blick: Kategorien als Farben, Preise ab sofort sichtbar.</p></div>
+<div><b>2 · Platz wählen</b><p>Freie und vergebene Plätze als Punkte, Reihe und Platz beim Antippen.</p></div>
+<div><b>3 · Blick vom Platz</b><p>Vor dem Kauf sehen, was man später sieht. Weniger Rückfragen, mehr Vertrauen.</p></div>
+</section>
+</main>
+<footer class="wrap">Demo-Entwurf. Alle Namen, Preise und Plätze sind erfunden. Der Kauf ist nur simuliert. Gebaut von Sam Foundation.</footer>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),box=document.getElementById('box');
+var RX=400,RY=270,CATS={V:{n:'VIP Innenraum',c:'#ffc14d',p:129},1:{n:'Kategorie 1',c:'#ff3d8b',p:89},2:{n:'Kategorie 2',c:'#9b6bff',p:59},3:{n:'Kategorie 3',c:'#2fd0e6',p:39}};
+var blocks=[],W=0,H=0,dpr=1;
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
+function P(t,r){return [Math.sin(t)*r*RX,-Math.cos(t)*r*RY]}
+// floor block (rect)
+blocks.push({id:'V',cat:'V',kind:'rect',x0:-150,x1:150,y0:-60,y1:110,rows:6,cols:14,label:'Innenraum'});
+var rings=[{cat:1,r0:.6,r1:.76,n:6,rows:4,cols:10,base:100},{cat:2,r0:.8,r1:.94,n:8,rows:4,cols:8,base:200},{cat:3,r0:.98,r1:1.14,n:10,rows:5,cols:6,base:300}];
+rings.forEach(function(g){var a0=.22*Math.PI,a1=2*Math.PI-.22*Math.PI,step=(a1-a0)/g.n;for(var i=0;i<g.n;i++){blocks.push({id:String(g.base+i+1),cat:g.cat,kind:'arc',t0:a0+i*step+.012,t1:a0+(i+1)*step-.012,r0:g.r0,r1:g.r1,rows:g.rows,cols:g.cols})}});
+blocks.forEach(function(b){var seats=[];for(var r=0;r<b.rows;r++)for(var c=0;c<b.cols;c++){var u=(c+.5)/b.cols,v=(r+.5)/b.rows,x,y;
+ if(b.kind==='rect'){x=b.x0+(b.x1-b.x0)*u;y=b.y0+(b.y1-b.y0)*v}else{var p=P(b.t0+(b.t1-b.t0)*u,b.r0+(b.r1-b.r0)*v);x=p[0];y=p[1]}
+ seats.push({x:x,y:y,r:r+1,n:c+1,taken:hash(b.id+'-'+r+'-'+c)<.38})}
+ b.seats=seats;var sx=0,sy=0;seats.forEach(function(s){sx+=s.x;sy+=s.y});b.cx=sx/seats.length;b.cy=sy/seats.length;
+ var mx=0;seats.forEach(function(s){mx=Math.max(mx,Math.abs(s.x-b.cx),Math.abs(s.y-b.cy))});b.ext=mx+22;});
+function path(b,pad){ctx.beginPath();if(b.kind==='rect'){ctx.rect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0)}else{var N=14,i,p;for(i=0;i<=N;i++){p=P(b.t0+(b.t1-b.t0)*i/N,b.r1);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}for(i=N;i>=0;i--){p=P(b.t0+(b.t1-b.t0)*i/N,b.r0);ctx.lineTo(p[0],p[1])}ctx.closePath()}}
+function inBlock(b,x,y){if(b.kind==='rect')return x>=b.x0&&x<=b.x1&&y>=b.y0&&y<=b.y1;var nx=x/RX,ny=y/RY,r=Math.hypot(nx,ny),t=Math.atan2(nx,-ny);if(t<0)t+=2*Math.PI;return r>=b.r0&&r<=b.r1&&t>=b.t0&&t<=b.t1}
+// camera
+var cam={x:0,y:20,z:1,t:.6},tgt=null,view='arena',cur=null,hover=null,filter=null,dim=0;
+function fitZ(){return Math.min(W/980,H/(640*.62))}
+function s2w(px,py){return [(px-W/2)/cam.z+cam.x,(py-H/2)/(cam.z*cam.t)+cam.y]}
+function w2s(x,y){return [W/2+(x-cam.x)*cam.z,H/2+(y-cam.y)*cam.z*cam.t]}
+function fly(x,y,z,t,done){tgt={x:x,y:y,z:z,t:t,done:done};if(RM){Object.assign(cam,{x:x,y:y,z:z,t:t});tgt=null;done&&done();draw()}else loop()}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(view==='arena'){cam.z=fitZ()}else if(cur){cam.z=blockZ(cur)}draw();}
+function blockZ(b){return Math.min(W,H/.85)/(b.ext*2.3)}
+var raf=0;function loop(){if(!raf)raf=requestAnimationFrame(step)}
+function step(){raf=0;var moving=false;if(tgt){var k=.12,d=0;['x','y','z','t'].forEach(function(p){var diff=tgt[p]-cam[p];cam[p]+=diff*k;d+=Math.abs(diff)/(p==='z'?Math.max(cam.z,.01):p==='t'?1:100)});if(d<.004){Object.assign(cam,tgt);var f=tgt.done;tgt=null;f&&f()}else moving=true}
+ draw();if(moving||(!RM&&view==='arena'))loop()}
+function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);var time=RM?0:performance.now()/1000;
+ ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam.z,cam.z*cam.t);ctx.translate(-cam.x,-cam.y);
+ // floor
+ ctx.beginPath();ctx.ellipse(0,0,RX*1.22,RY*1.22,0,0,7);ctx.fillStyle='#0d0f19';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.08)';ctx.stroke();
+ // stage
+ var sg=ctx.createLinearGradient(0,-300,0,-190);sg.addColorStop(0,'#2a2f4d');sg.addColorStop(1,'#151829');ctx.fillStyle=sg;ctx.beginPath();ctx.rect(-130,-300,260,95);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.2)';ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='700 15px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('BÜHNE',0,-248);
+ // beams on stage
+ for(var i=0;i<5;i++){var a=Math.sin(time*.9+i*1.7)*.35;ctx.fillStyle=['rgba(255,61,139,.10)','rgba(155,107,255,.10)','rgba(47,208,230,.10)'][i%3];ctx.beginPath();ctx.moveTo(-100+i*50,-300);ctx.lineTo(-100+i*50+a*160-50,-90);ctx.lineTo(-100+i*50+a*160+50,-90);ctx.closePath();ctx.fill()}
+ var zoomIn=Math.max(0,Math.min(1,(cam.z/fitZ()-1.5)/1.2));
+ blocks.forEach(function(b){var col=CATS[b.cat].c,off=filter&&String(b.cat)!==String(filter),isH=(hover===b)&&view==='arena',isC=cur===b;
+  var a=off?.18:1;ctx.save();ctx.globalAlpha=a*(view!=='arena'&&!isC?.28:1);
+  ctx.save();ctx.translate(0,8);path(b);ctx.fillStyle=shade(col,.35);ctx.fill();ctx.restore();
+  path(b);ctx.fillStyle=isC?shade(col,.3):isH?col:shade(col,.62);ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='rgba(255,255,255,'+(isH?.9:.25)+')';ctx.stroke();
+  if(!isC||zoomIn<.5){ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='700 '+(b.kind==='rect'?18:14)+'px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.id==='V'?'VIP':b.id,b.cx,b.cy)}
+  ctx.restore()});
+ // seats
+ if(cur&&zoomIn>0){ctx.globalAlpha=zoomIn;var rr=cur.kind==='rect'?6:3.6;cur.seats.forEach(function(s){ctx.beginPath();ctx.arc(s.x,s.y,rr,0,7);if(s.taken){ctx.fillStyle='rgba(120,125,145,.35)'}else{ctx.fillStyle=CATS[cur.cat].c}ctx.fill();if(s===hs){ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()}});ctx.globalAlpha=1}
+ ctx.restore()}
+function shade(hex,k){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+Math.round(r*k+10)+','+Math.round(g*k+12)+','+Math.round(b*k+22)+')'}
+var hs=null,tip=document.getElementById('tip'),crumb=document.getElementById('crumb');
+function price(b){return CATS[b.cat].p}
+function setCrumb(){crumb.innerHTML='';if(view==='arena'){crumb.textContent='Lichthalle · Block antippen'}else{var bk=document.createElement('button');bk.type='button';bk.textContent='← Halle';bk.onclick=toArena;crumb.appendChild(bk);crumb.appendChild(document.createTextNode('Block '+(cur.id==='V'?'VIP':cur.id)+' · Platz antippen'))}}
+function pos(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function pick(px,py){var w=s2w(px,py);for(var i=0;i<blocks.length;i++)if(inBlock(blocks[i],w[0],w[1]))return blocks[i];return null}
+function pickSeat(px,py){var best=null,bd=1e9;cur.seats.forEach(function(s){var q=w2s(s.x,s.y),d=Math.hypot(q[0]-px,q[1]-py);if(d<bd){bd=d;best=s}});return bd<22?best:null}
+cv.addEventListener('pointermove',function(e){if(tgt)return;var p=pos(e);if(view==='arena'){var b=pick(p[0],p[1]);if(b!==hover){hover=b;draw()}if(b){tip.innerHTML='<b>'+(b.id==='V'?'VIP Innenraum':'Block '+b.id)+'</b>'+CATS[b.cat].n+' · '+price(b)+' € (Beispiel)';tip.style.left=p[0]+'px';tip.style.top=p[1]+'px';tip.classList.add('on')}else tip.classList.remove('on')}
+ else if(cur){var s=pickSeat(p[0],p[1]);if(s!==hs){hs=s;draw()}if(s){tip.innerHTML='<b>Reihe '+s.r+' · Platz '+s.n+'</b>'+(s.taken?'vergeben':'frei · '+price(cur)+' €');tip.style.left=p[0]+'px';tip.style.top=p[1]+'px';tip.classList.add('on')}else tip.classList.remove('on')}});
+cv.addEventListener('pointerleave',function(){hover=null;hs=null;tip.classList.remove('on');draw()});
+cv.addEventListener('click',function(e){stopTour();if(tgt)return;var p=pos(e);if(view==='arena'){var b=pick(p[0],p[1]);if(b)toBlock(b)}else if(cur){var s=pickSeat(p[0],p[1]);if(s&&!s.taken)toSeat(s);else if(!s&&!pick(p[0],p[1]))toArena()}});
+function toBlock(b){tip.classList.remove('on');cur=b;view='block';hover=null;setCrumb();fly(b.cx,b.cy,blockZ(b),.85)}
+function toArena(){tip.classList.remove('on');cur=null;view='arena';hs=null;setCrumb();fly(0,20,fitZ(),.6)}
+// seat view
+var sv=document.getElementById('sv'),sc=sv.getContext('2d'),svb=document.getElementById('seatview'),seat=null,svRaf=0;
+function toSeat(s){seat=s;tip.classList.remove('on');document.getElementById('pt').textContent='Block '+(cur.id==='V'?'VIP':cur.id)+' · Reihe '+s.r+' · Platz '+s.n;document.getElementById('ps').textContent=CATS[cur.cat].n+' · '+price(cur)+' € (Beispielpreis) · Blick auf die Bühne';svb.classList.add('on');drawSV();if(!RM)svLoop()}
+function svLoop(){cancelAnimationFrame(svRaf);svRaf=requestAnimationFrame(function(){if(!svb.classList.contains('on'))return;drawSV();svLoop()})}
+function drawSV(){var r=sv.getBoundingClientRect(),w=r.width,h=r.height,d=Math.min(devicePixelRatio||1,2);if(sv.width!==Math.round(w*d)){sv.width=w*d;sv.height=h*d}sc.setTransform(d,0,0,d,0,0);
+ var t=RM?0:performance.now()/1000,dx=seat.x-0,dy=seat.y+250,dist=Math.hypot(dx,dy),sc0=Math.max(.35,Math.min(2.4,330/dist)),ang=Math.atan2(dx,dy);
+ sc.fillStyle='#05060a';sc.fillRect(0,0,w,h);var g=sc.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a0c18');g.addColorStop(1,'#04050a');sc.fillStyle=g;sc.fillRect(0,0,w,h);
+ var sw=Math.min(w*.5*sc0*.9,w*.8),sh=Math.min(sw*.3,h*.3),hz=h*.62,cx=w/2-ang*w*.6;
+ for(var i=0;i<6;i++){var a=Math.sin(t*1.1+i*1.3)*.5,col=['255,61,139','155,107,255','47,208,230'][i%3],x0=cx-sw/2+sw*i/5;sc.fillStyle='rgba('+col+',.16)';sc.beginPath();sc.moveTo(x0,hz-sh);sc.lineTo(x0+a*w*.4-w*.09,0);sc.lineTo(x0+a*w*.4+w*.09,0);sc.closePath();sc.fill()}
+ sc.fillStyle='#1d2140';sc.fillRect(cx-sw/2,hz-sh,sw,sh);sc.fillStyle='rgba(255,255,255,.12)';sc.fillRect(cx-sw/2,hz-sh,sw,4);
+ var gl=sc.createRadialGradient(cx,hz-sh*.5,0,cx,hz-sh*.5,sw*.6);gl.addColorStop(0,'rgba(255,61,139,.35)');gl.addColorStop(1,'rgba(255,61,139,0)');sc.fillStyle=gl;sc.fillRect(0,0,w,h);
+ sc.fillStyle='#fff';sc.font='800 '+Math.max(11,sw*.06)+'px Inter,sans-serif';sc.textAlign='center';sc.fillText('NOVA KAI',cx,hz-sh*.45);
+ // heads of rows in front
+ var rows=Math.min(5,seat.r+1);for(var k=rows;k>=1;k--){var y=h-k*h*.07-10,sz=h*.035*(1+(rows-k)*.25);sc.fillStyle='rgba(2,3,6,'+(.95-k*.05)+')';for(var x=-10;x<w+30;x+=sz*1.9){var hx=x+((k*37)%11)+Math.sin(t*2+x+k)*(RM?0:1.5);sc.beginPath();sc.arc(hx,y,sz*.55,0,7);sc.fill();sc.fillRect(hx-sz*.8,y+sz*.4,sz*1.6,h)}}}
+function closeSV(){svb.classList.remove('on');document.getElementById('ticket').classList.remove('on');cancelAnimationFrame(svRaf)}
+document.getElementById('back').onclick=function(){stopTour();closeSV()};
+document.getElementById('buy').onclick=function(){stopTour();showTicket()};
+document.getElementById('tclose').onclick=function(){document.getElementById('ticket').classList.remove('on')};
+function showTicket(){var b=cur,s=seat;document.getElementById('tb').textContent=b.id==='V'?'VIP':b.id;document.getElementById('tr').textContent=s.r+' / '+s.n;document.getElementById('tc').textContent=CATS[b.cat].n;document.getElementById('tp').textContent=price(b)+' € (Beispiel)';
+ var bars=document.getElementById('bars');bars.innerHTML='';var seed=hash(b.id+s.r+'-'+s.n);for(var i=0;i<46;i++){var e=document.createElement('i');e.style.width=(1+Math.floor(hash('b'+i+seed)*4))+'px';e.style.marginRight=(hash('m'+i+seed)>.5?'2px':'0');bars.appendChild(e)}
+ document.getElementById('ticket').classList.add('on');document.getElementById('tclose').focus()}
+// legend + list
+var lg=document.getElementById('legend');
+Object.keys(CATS).forEach(function(k){var c=CATS[k],bt=document.createElement('button');bt.type='button';bt.className='chip';bt.style.setProperty('--c',c.c);bt.setAttribute('aria-pressed','false');bt.innerHTML='<i></i>'+c.n+' · '+c.p+' €';bt.onclick=function(){stopTour();var on=filter===k;filter=on?null:k;[].forEach.call(lg.querySelectorAll('.chip[data-k]'),function(x){x.setAttribute('aria-pressed',x.dataset.k===filter?'true':'false')});draw()};bt.dataset.k=k;lg.appendChild(bt)});
+var go=document.createElement('button');go.type='button';go.className='chip go';go.textContent='▶ Tour starten';lg.appendChild(go);
+var bl=document.getElementById('blocks');blocks.forEach(function(b){var x=document.createElement('button');x.type='button';x.style.setProperty('--c',CATS[b.cat].c);x.textContent=b.id==='V'?'VIP':'Block '+b.id;x.onclick=function(){stopTour();closeSV();toBlock(b)};bl.appendChild(x)});
+// tour
+var tt=[],touring=false;function stopTour(){tt.forEach(clearTimeout);tt=[];touring=false}
+go.onclick=function(){stopTour();closeSV();if(view!=='arena')toArena();touring=true;var b=blocks.filter(function(x){return x.id==='204'})[0],s=b.seats.filter(function(x){return !x.taken&&x.r===3})[0];
+ var T=RM?[200,700,1400,2400]:[1200,3800,6800,10000];tt.push(setTimeout(function(){if(touring)toBlock(b)},T[0]),setTimeout(function(){if(touring){hs=s;draw()}},T[1]),setTimeout(function(){if(touring)toSeat(s)},T[2]),setTimeout(function(){if(touring)showTicket()},T[3]))};
+addEventListener('resize',resize);
+document.fonts&&document.fonts.ready.then(draw);
+setCrumb();resize();if(!RM)loop();
+})();
+</script>
+</body>
+</html>
