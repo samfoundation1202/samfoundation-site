@@ -1,3 +1,8 @@
+## 2026-12-23 evening (OPEN [site], Sam via Telegram): 3D booking demo for a clinic, /fuer/klinik-2027/
+- What: new noindex page, not linked. Real WebGL (self-hosted three.js 0.160 already in sf/demos/vendor): practice as open dollhouse with 4 rooms, hover lights a room, click flies the camera through the door to the treatment chair, drag to look, tap device/lamp for one line, lights dim and free times glow on the wall, chosen time turns gold, appointment card with sample code and DEMO stamp. `?tour=1` plays the whole path alone (~21 s, no page chrome, sets window.__tourDone). Optional name only from `#name=` (text only), default "Ihre Klinik".
+- Why: Sam wants a booking demo for an aesthetics clinic in the style of the ascenta.studio cinema reel. No clinic name, photo, price or fact is in the code (NDA, public repo). Everything is marked Beispiel, no result promises.
+- Checked: Playwright + SwiftShader screenshots of every beat at 1280 and 375 px, reduced motion, no-WebGL fallback (?gl=0), no horizontal scroll, no console errors, tour finishes.
+
 ## 2026-12-23 (daily run)
 No site change shipped. check.mjs fails identically on untouched main (ws-card / pj-hud scrollers, audit-main.js blocked). Deploy status was healthy (a0174f7 live), no Undo. See Needs Sam in .site/backlog.md.
 
