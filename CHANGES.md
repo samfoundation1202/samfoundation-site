@@ -4,6 +4,9 @@
 - Checked: Playwright + SwiftShader screenshots of every beat at 1280 and 375 px, reduced motion, no-WebGL fallback (?gl=0), no horizontal scroll, no console errors, tour finishes.
 
 ## 2026-12-23 (daily run)
+
+## 2026-12-23: /fuer/stadeum-2027/ (lead demo, noindex, not linked)
+WebGL 3D ticket demo (three.js 0.160.0 self-hosted in sf/vendor/): hall from above, hover block, camera flight into block, free/taken seats, view from seat with look-around, simulated ticket. Beispiel-Saalplan, invented events and prices, '?tour=1' plays the path without page chrome. Checked in headless Chromium desktop, 375px, reduced motion; no errors, no horizontal scroll.
 No site change shipped. check.mjs fails identically on untouched main (ws-card / pj-hud scrollers, audit-main.js blocked). Deploy status was healthy (a0174f7 live), no Undo. See Needs Sam in .site/backlog.md.
 
 ## 2026-12-09 (by hand, DM-bot chat, Sam: "live beshe"): Home scroll story (style of the weblove/VIGA TikTok)
