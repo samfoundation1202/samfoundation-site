@@ -1,3 +1,7 @@
+## 2026-12-24 (OPEN [site]): klinik-2027 polish, 4 fixes
+- What: (1) time slots slide away from the device (grid narrower, shifted per room) so no slot is covered; (2) lamp rods now reach the ceiling; (3) walls get plaster texture, baseboards, a soft glowing cove under the ceiling and a wood slat panel; (4) phone 375 px: overview camera is steeper and closer, dollhouse is larger. ?tour=1 timing unchanged.
+- Checked: Playwright + SwiftShader screenshots of all 4 rooms (room view + time view) at 1280 and 375 px, no console errors. tests/check.mjs covers only the home page and fails in the sandbox on untouched main (known); home page not touched.
+
 ## 2026-12-23 evening (OPEN [site], Sam via Telegram): 3D booking demo for a clinic, /fuer/klinik-2027/
 - What: new noindex page, not linked. Real WebGL (self-hosted three.js 0.160 already in sf/demos/vendor): practice as open dollhouse with 4 rooms, hover lights a room, click flies the camera through the door to the treatment chair, drag to look, tap device/lamp for one line, lights dim and free times glow on the wall, chosen time turns gold, appointment card with sample code and DEMO stamp. `?tour=1` plays the whole path alone (~21 s, no page chrome, sets window.__tourDone). Optional name only from `#name=` (text only), default "Ihre Klinik".
 - Why: Sam wants a booking demo for an aesthetics clinic in the style of the ascenta.studio cinema reel. No clinic name, photo, price or fact is in the code (NDA, public repo). Everything is marked Beispiel, no result promises.

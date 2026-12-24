@@ -272,7 +272,10 @@ function build(THREE,RoomEnvironment){
 
   /* ---------- rooms ---------- */
   const WH=2.7,TH=.15;
-  const wallMat=M(0xf0ebe1,.85);
+  const plaster=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=200+Math.random()*55|0;g.fillStyle=`rgba(${v},${v-6},${v-14},${Math.random()*.16})`;g.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*7,1+Math.random()*3)}});
+  plaster.wrapS=plaster.wrapT=THREE.RepeatWrapping;plaster.repeat.set(3,2);
+  const wallMat=M(0xf0ebe1,.85,0,{map:plaster});
+  const trimMat=M(0xe4dccb,.55),slatMat=M(0xa87a4c,.55);
   function buildRoom(i){
     const back=i<2,cx=(i%2===0?-2.6:2.6),cz=back?-3.25:3.25;
     const g=new THREE.Group();g.position.set(cx,0,cz);if(!back)g.rotation.y=Math.PI;root.add(g);
@@ -281,7 +284,7 @@ function build(THREE,RoomEnvironment){
     const fm=M(0xffffff,.55,0,{map:woodTex,emissive:0xffc860,emissiveIntensity:0});R.floorM=fm;
     g.add(box(5,.08,4.5,fm,0,.04,0,false,true));
     // walls
-    const accM=M(ACC[i],.9);
+    const accM=M(ACC[i],.9,0,{map:plaster});
     // far wall
     const far=new THREE.Group();far.position.set(0,0,-2.25+TH/2);g.add(far);
     const fw=box(5,WH,TH,accM,0,WH/2,0);far.add(fw);R.far=far;
@@ -291,6 +294,11 @@ function build(THREE,RoomEnvironment){
     g.add(box(seg,WH,TH,wallMat,-(gap/2+seg/2),WH/2,dw));g.add(box(seg,WH,TH,wallMat,gap/2+seg/2,WH/2,dw));g.add(box(gap,WH-2.1,TH,wallMat,0,2.1+(WH-2.1)/2,dw));
     // door frame glow strip
     g.add(box(gap+.1,.04,.05,M(0x222222,.5,.5,{emissive:GLOW[i],emissiveIntensity:1.2}),0,2.1,dw+.08,false,false));
+    // baseboards, glowing cove under the ceiling, wood slat panel
+    g.add(box(4.7,.12,.04,trimMat,0,.14,-2.25+TH+.02,false,false));
+    [-1,1].forEach(s=>g.add(box(.04,.12,4.3,trimMat,s*(2.5-TH-.02),.14,0,false,false)));
+    g.add(box(4.5,.03,.05,M(0x222222,.5,.2,{emissive:GLOW[i],emissiveIntensity:.5}),0,WH-.07,-2.25+TH+.03,false,false));
+    for(let k=0;k<9;k++)g.add(box(.05,2.0,.06,slatMat,2.5-TH-.03,1.22,-2.0+k*.14,false,false));
     // ceiling (single sided, faces down => invisible from above)
     const ceil=new THREE.Mesh(new THREE.PlaneGeometry(5,4.5),M(0xf6f1e8,.9,0,{side:THREE.FrontSide,emissive:0xa89a82,emissiveIntensity:.55}));ceil.rotation.x=Math.PI/2;ceil.position.y=WH;ceil.receiveShadow=false;g.add(ceil);
     // ring light
@@ -326,7 +334,7 @@ function build(THREE,RoomEnvironment){
     g.add(cyl(.05,.05,.08,gm,x,WH-.04,z));
     const a=box(.04,.04,.9,gm,x,2.45,z-.2);a.rotation.x=.18;g.add(a);
     const head=new THREE.Group();head.position.set(x,2.02,z-.55);g.add(head);
-    head.add(box(.05,.35,.05,gm,0,.2,0));
+    head.add(box(.05,.74,.05,gm,0,.37,0));
     head.add(mesh(new THREE.CylinderGeometry(.32,.26,.1,36),M(0xf4f2ee,.35,0,{emissive:0x8d867a,emissiveIntensity:.6}),0,0,0));
     const disc=new THREE.Mesh(new THREE.CircleGeometry(.24,32),new THREE.MeshBasicMaterial({color:0xfff2d6}));disc.rotation.x=Math.PI/2;disc.position.y=-.052;head.add(disc);
     const sp=new THREE.SpotLight(0xfff0d8,0,6,.7,.6,1.6);sp.position.copy(head.position);sp.target.position.set(x,.7,z-.7);g.add(sp,sp.target);R.lamp=sp;
@@ -397,7 +405,7 @@ function build(THREE,RoomEnvironment){
       [[1.1,1.4],[1.35,1.4],[1.6,1.8]].forEach(([x,y])=>g.add(cyl(.07,.07,.2,M(0xeae3d3,.6),x,y+.12,-2.1)));
       // pendant lamp
       const pg=new THREE.Group();pg.position.set(0,1.85,-.9);g.add(pg);
-      pg.add(cyl(.01,.01,.85,dark,0,.4,0));pg.add(mesh(new THREE.SphereGeometry(.2,28,18,0,Math.PI*2,0,Math.PI*.62),M(0xf4efe6,.5,0,{emissive:0xffd9a0,emissiveIntensity:.6,side:THREE.DoubleSide}),0,0,0,false,false));
+      pg.add(cyl(.01,.01,.9,dark,0,.43,0));pg.add(mesh(new THREE.SphereGeometry(.2,28,18,0,Math.PI*2,0,Math.PI*.62),M(0xf4efe6,.5,0,{emissive:0xffd9a0,emissiveIntensity:.6,side:THREE.DoubleSide}),0,0,0,false,false));
       const sp=new THREE.SpotLight(0xfff0d8,0,6,.9,.7,1.6);sp.position.set(0,1.85,-.9);sp.target.position.set(0,.76,-.9);g.add(sp,sp.target);R.lamp=sp;
       hotspot(R,'lamp',pg,V(0,-.1,0));
     }
@@ -410,7 +418,7 @@ function build(THREE,RoomEnvironment){
   /* slots on far wall (local) */
   const slotGroup=[];
   function makeSlots(R){
-    const cols=innerWidth/innerHeight<.8?2:3,rowsN=Math.ceil(SLOTS.length/cols),dx=cols===2?.82:1.28,dy=cols===2?.46:.52,kk=cols===2?1:1.25;
+    const cols=innerWidth/innerHeight<.8?2:3,rowsN=Math.ceil(SLOTS.length/cols),dx=cols===2?.82:1.04,dy=cols===2?.46:.52,kk=cols===2?1:1.12,sx=cols===2?0:[-.5,.5,-.5,0][R.i];
     R.slotMeshes.forEach(m=>R.g.remove(m));R.slotMeshes=[];
     SLOTS.forEach((t,k)=>{
       const c=k%cols,r=Math.floor(k/cols);
@@ -418,7 +426,7 @@ function build(THREE,RoomEnvironment){
       const grp=new THREE.Group();
       const pill=new THREE.Mesh(new THREE.PlaneGeometry(.78,.29),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false,color:0xffffff}));
       const halo=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.6),new THREE.MeshBasicMaterial({map:haloTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:GLOW[R.i],opacity:.55,toneMapped:false}));halo.position.z=-.005;
-      grp.add(halo,pill);grp.position.set((c-(cols-1)/2)*dx,1.5+((rowsN-1)/2-r)*dy,-2.25+TH+.05);
+      grp.add(halo,pill);grp.position.set(sx+(c-(cols-1)/2)*dx,1.5+((rowsN-1)/2-r)*dy,-2.25+TH+.05);
       grp.scale.setScalar(.001);grp.visible=false;grp.userData={kk,k,pill,halo,sel:false,hov:false,tgt:0,cur:0,base:GLOW[R.i]};
       R.g.add(grp);R.slotMeshes.push(grp);
     });
@@ -437,7 +445,7 @@ function build(THREE,RoomEnvironment){
   let aspectFix=1;
   function resize(){const r=stageEl.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);cam.aspect=w/h;
     // portrait: wider vertical fov so rooms stay in frame; inside room we want a natural look
-    const a=w/h;cam.fov=a<.8?(inRoom?78:60):42;if(!inRoom){const k=a<.8?1.25:a<1.2?1.12:1;OV.pos.set(0,14.5*k,12.5*k)}cam.updateProjectionMatrix();need=true;
+    const a=w/h;cam.fov=a<.8?(inRoom?78:60):42;if(!inRoom){if(a<.8)OV.pos.set(0,21.5,10.2);else{const k=a<1.2?1.12:1;OV.pos.set(0,14.5*k,12.5*k)}}cam.updateProjectionMatrix();need=true;
     if(!flying&&!inRoom){cam.position.copy(OV.pos);cam.lookAt(OV.look)}
   }
   let inRoom=false,flying=false,need=true,yaw=0,pitch=.04,yawT=0,pitchT=.04,yaw0=0,curRoom=-1;
