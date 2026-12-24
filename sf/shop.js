@@ -27,8 +27,8 @@
   function note(it) {
     if (it.setup) return t("Ready in 3 working days after your page is connected", "Fertig in 3 Werktagen nach Verbindung deiner Seite");
     if (it.trial) return t(it.trial + " days free from the day your page is connected, then monthly. Cancel anytime.", it.trial + " Tage kostenlos ab dem Tag, an dem deine Seite verbunden ist, dann monatlich. Jederzeit kündbar.");
-    if (it.m) return t("Monthly · first reels 7 days after your clips arrive", "Monatlich · erste Reels 7 Tage nach Eingang deiner Clips");
-    return t("Live in " + it.days + " days after your content arrives", "Live in " + it.days + " Tagen nach Eingang deiner Inhalte");
+    if (it.m) return t("Monthly · free test reel in under 12 h (working days)", "Monatlich · Gratis-Test-Reel in unter 12 h (an Werktagen)");
+    return t("Live in " + it.days + " days after your approval and complete content", "Live in " + it.days + " Tagen nach deiner Freigabe und vollständigen Inhalten");
   }
   function short(it) { return it.trial ? t(it.trial + " days free, then monthly", it.trial + " Tage kostenlos, dann monatlich") : it.m ? t("Monthly, cancel anytime", "Monatlich, jederzeit kündbar") : t("Live in " + it.days + " days", "Live in " + it.days + " Tagen"); }
   function per(it) { return it.m ? t(" / month", " / Monat") : ""; }
@@ -52,7 +52,7 @@
   document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
 
   /* Cart */
-  function load() { try { var c = JSON.parse(store(KEY) || "[]"); return Array.isArray(c) ? c.filter(function (id) { return CATALOG[id]; }) : []; } catch (e) { return []; } }
+  function load() { try { var c = JSON.parse(store(KEY) || "[]"); return Array.isArray(c) ? c.filter(function (id) { return CATALOG[id] && !/^(event|coaching|shop)-/.test(id); }) : []; /* websites: request a free demo, no cart (2026-12-24) */ } catch (e) { return []; } }
   function save(c) { store(KEY, JSON.stringify(c)); }
   var cart = load();
 
