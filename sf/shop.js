@@ -4,9 +4,9 @@
 (function () {
   var API = "https://bot.samfoundation.tech/api/shop/checkout";
   var CATALOG = {
-    "event-start":     { p: 690,  en: "Event landing page · Start",     de: "Event-Landingpage · Start",     days: 2 },
-    "event-business":  { p: 1190, en: "Event landing page · Business",  de: "Event-Landingpage · Business",  days: 3 },
-    "event-premium":   { p: 1890, en: "Event landing page · Premium",   de: "Event-Landingpage · Premium",   days: 5 },
+    "event-start":     { p: 690,  en: "One-page website · Start",     de: "One-Page-Website · Start",     days: 2 },
+    "event-business":  { p: 1190, en: "One-page website · Business",  de: "One-Page-Website · Business",  days: 3 },
+    "event-premium":   { p: 1890, en: "One-page website · Premium",   de: "One-Page-Website · Premium",   days: 5 },
     "coaching-start":    { p: 2490, en: "Coaching brand site · Start",    de: "Coaching-Markenwebsite · Start",    days: 5 },
     "coaching-business": { p: 3990, en: "Coaching brand site · Business", de: "Coaching-Markenwebsite · Business", days: 7 },
     "coaching-premium":  { p: 5990, en: "Coaching brand site · Premium",  de: "Coaching-Markenwebsite · Premium",  days: 10 },
