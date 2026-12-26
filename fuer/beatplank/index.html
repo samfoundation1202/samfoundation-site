@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>BeatPlank – Liegestütze im Takt | Sam Foundation</title>
+<meta name="description" content="BeatPlank: Liegestütz- und Plank-Workout als Rhythmusspiel im Browser. Prototyp von Sam Foundation.">
+<link rel="canonical" href="https://samfoundation.tech/fuer/beatplank/">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="/sf/apple-touch-icon.png">
+<link rel="preload" href="/sf/demos/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url(/sf/demos/fonts/inter-var.woff2) format('woff2')}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/sf/demos/fonts/anton-400.woff2) format('woff2')}
+:root{--bg:#0b0b0c;--line:rgba(255,255,255,.10);--txt:#ededed;--mut:#a1a1aa;--y:#FEC702;--o:#FA7E1E;--p:#D62976;--c:#35e0ff;--g:#3ecf8e}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font:16px/1.5 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.draft{background:#161618;border-bottom:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center;padding:7px 12px}
+.draft b{color:var(--y)}
+.app{position:relative;max-width:520px;margin:0 auto;height:calc(100svh - 33px);min-height:560px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:radial-gradient(120% 70% at 50% 0%,#1c1530 0,#0e0d14 55%,#0b0b0c 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 14px;pointer-events:none}
+.brand{font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand i{font-style:normal;background:linear-gradient(135deg,#FEC702,#FA7E1E 48%,#D62976);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--mut);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.reps{text-align:right;font-family:'Anton',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.02em}
+.reps small{display:block;font-family:'Inter';font-size:10.5px;color:var(--mut);letter-spacing:.16em;font-weight:700}
+.reps b{color:var(--y);font-weight:400}
+.score{position:absolute;left:14px;top:58px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.08em;pointer-events:none}
+.score span{color:var(--txt)}
+.big{position:absolute;left:0;right:0;top:30%;text-align:center;font-family:'Anton',Impact,sans-serif;font-size:clamp(44px,13vw,74px);line-height:1;text-transform:uppercase;letter-spacing:.01em;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .18s,transform .25s cubic-bezier(.2,1.4,.4,1);text-shadow:0 0 30px rgba(254,199,2,.45)}
+.big.on{opacity:1;transform:none}
+.big small{display:block;font-family:'Inter';font-weight:800;font-size:15px;letter-spacing:.2em;color:var(--mut);margin-top:10px;text-shadow:none}
+.judge{position:absolute;left:0;right:0;bottom:31%;text-align:center;font-weight:900;font-size:22px;letter-spacing:.1em;pointer-events:none;opacity:0}
+.judge.on{animation:jp .5s ease-out}
+@keyframes jp{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.pads{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;padding:10px 10px calc(12px + env(safe-area-inset-bottom))}
+.pad{height:74px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s,background .12s,border-color .12s}
+.pad svg{width:22px;height:22px}
+.pad.l{color:var(--c)}.pad.m{color:var(--y)}.pad.r{color:var(--p)}
+.pad.down{transform:scale(.95);background:rgba(255,255,255,.12);border-color:currentColor}
+.pad kbd{font:600 10px 'Inter';color:var(--mut);letter-spacing:.06em}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 22px;background:rgba(11,11,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .3s}
+.panel[hidden]{display:none}
+.logo{font-family:'Anton',Impact,sans-serif;font-size:clamp(54px,16vw,84px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.logo span{color:var(--y);text-shadow:0 0 28px rgba(254,199,2,.5)}
+.tag{color:var(--mut);margin:12px auto 18px;max-width:340px;font-size:15px}
+.lv{display:grid;gap:8px;width:100%;max-width:340px;margin-bottom:16px}
+.lv button{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;transition:transform .12s,border-color .12s,background .12s}
+.lv button small{color:var(--mut);font-weight:600;font-size:12.5px}
+.lv button:hover{transform:translateY(-2px)}
+.lv button[aria-pressed=true]{border-color:var(--y);background:rgba(254,199,2,.08)}
+.lv button[aria-pressed=true] small{color:var(--y)}
+.go{background:var(--y);color:#111;font-weight:900;font-size:17px;letter-spacing:.06em;text-transform:uppercase;padding:15px 38px;border-radius:999px;box-shadow:0 0 0 0 rgba(254,199,2,.6);animation:pulse 1.8s infinite;transition:transform .1s}
+.go:active{transform:scale(.96)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(254,199,2,.55)}70%{box-shadow:0 0 0 16px rgba(254,199,2,0)}100%{box-shadow:0 0 0 0 rgba(254,199,2,0)}}
+.hint{margin-top:16px;color:var(--mut);font-size:12.5px;max-width:330px}
+.hint b{color:var(--txt)}
+.soon{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--c);border:1px solid rgba(53,224,255,.35);border-radius:999px;padding:4px 10px}
+.res{font-family:'Anton',Impact,sans-serif;font-size:clamp(50px,15vw,78px);line-height:1;text-transform:uppercase;color:var(--y);text-shadow:0 0 30px rgba(254,199,2,.5)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px;margin:18px 0 12px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:10px 4px;background:rgba(255,255,255,.04)}
+.stats b{display:block;font-size:24px;font-weight:900}
+.stats small{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.honest{font-weight:800;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ghost{border:1.5px solid var(--line);border-radius:999px;padding:13px 22px;font-weight:700}
+.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);opacity:0;background:#1d1d20;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13.5px;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.info{max-width:520px;margin:0 auto;padding:34px 18px 50px}
+.info h2{font-size:22px;font-weight:800;margin-bottom:14px}
+.cards{display:grid;gap:10px}
+.card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.03);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.card.in{opacity:1;transform:none}
+.card i{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900}
+.card p{color:var(--mut);font-size:14px}.card b{display:block;color:var(--txt)}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;padding:0 18px 30px}
+.foot a{color:var(--mut)}
+body.rec .draft,body.rec .info,body.rec .foot{display:none}
+body.rec .app{height:100vh}
+@media (hover:none){.pad kbd{display:none}}
+@media (prefers-reduced-motion:reduce){.go{animation:none}.big,.card{transition:none}.judge.on{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="draft"><b>Prototyp</b> · BeatPlank von Sam Foundation · Ton an, Handy vor dich legen</div>
+
+<main class="app" id="app">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hud">
+    <div class="brand"><i>Beat</i>Plank<small>Sam Foundation</small></div>
+    <div class="reps" aria-live="polite"><small>WDH.</small><b id="rep">0</b>/<span id="repN">16</span></div>
+  </div>
+  <div class="score">PUNKTE <span id="pts">0</span> · COMBO <span id="cmb">0</span></div>
+  <div class="big" id="big"></div>
+  <div class="judge" id="judge"></div>
+
+  <div class="pads" role="group" aria-label="Steuerung">
+    <button class="pad l" data-lane="0" aria-label="Links lehnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Links<kbd>A / ←</kbd></button>
+    <button class="pad m" data-lane="1" aria-label="Runter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg>Runter<kbd>Leertaste</kbd></button>
+    <button class="pad r" data-lane="2" aria-label="Rechts lehnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>Rechts<kbd>D / →</kbd></button>
+  </div>
+
+  <section class="panel" id="start">
+    <div class="logo"><span>Beat</span><br>Plank</div>
+    <p class="tag">Liegestütze im Takt. Die Noten fallen zur Musik: <b>Runter</b> = ein Liegestütz, <b>Halten</b> = unten bleiben, <b>Links/Rechts</b> = in der Plank zur Seite lehnen.</p>
+    <div class="lv" id="levels">
+      <button data-lv="0" aria-pressed="true">Anfänger <small>90 BPM · 12 Wdh.</small></button>
+      <button data-lv="1" aria-pressed="false">Fortgeschritten <small>108 BPM · 20 Wdh.</small></button>
+      <button data-lv="2" aria-pressed="false">Profi <small>124 BPM · 30 Wdh.</small></button>
+    </div>
+    <button class="go" id="go">Workout starten</button>
+    <p class="hint">Tippe die Felder unten im Takt – oder Tastatur <b>A · Leertaste · D</b>. Wer ehrlich ist, macht jede Wiederholung wirklich mit.</p>
+    <span class="soon">Kamera-Wiederholungscheck kommt bald</span>
+  </section>
+
+  <section class="panel" id="end" hidden>
+    <div class="res">Geschafft!</div>
+    <div class="stats">
+      <div><b id="eScore">0</b><small>Punkte</small></div>
+      <div><b id="eReps">0</b><small>Wdh.</small></div>
+      <div><b id="eAcc">0%</b><small>Treffer</small></div>
+    </div>
+    <p class="honest">Knie am Boden? Ehrlich bleiben. 😉</p>
+    <div class="row">
+      <button class="go" id="again">Nochmal</button>
+      <button class="ghost" id="share">Score teilen</button>
+    </div>
+    <p class="hint">Schreib deinen Score in die Kommentare – schaffst du Profi ohne Pause?</p>
+  </section>
+  <div class="toast" id="toast"></div>
+</main>
+
+<section class="info">
+  <h2>So funktioniert BeatPlank</h2>
+  <div class="cards">
+    <div class="card"><i style="background:rgba(254,199,2,.12);color:var(--y)">↓</i><p><b>Runter</b>Gelbe Note: ein sauberer Liegestütz genau auf den Beat.</p></div>
+    <div class="card"><i style="background:rgba(254,199,2,.12);color:var(--y)">▮</i><p><b>Halten</b>Lange Note: unten bleiben und das Feld gedrückt halten, bis der Balken endet.</p></div>
+    <div class="card"><i style="background:rgba(53,224,255,.12);color:var(--c)">←</i><p><b>Links / Rechts lehnen</b>Blaue und pinke Noten: in der Plank das Gewicht zur Seite verlagern.</p></div>
+    <div class="card"><i style="background:rgba(214,41,118,.12);color:var(--p)">5</i><p><b>Finale Plank</b>Zum Schluss 5 Sekunden halten. Dann zählt dein Score.</p></div>
+  </div>
+</section>
+<p class="foot">Prototyp · kein Gesundheits- oder Trainingsversprechen · bei Schmerzen sofort aufhören · <a href="/impressum/">Impressum</a></p>
+
+<script>
+(()=>{
+'use strict';
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.has('demo');            // auto-play (for screen recordings)
+if(Q.has('rec'))document.body.classList.add('rec');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LV=[{bpm:90,reps:12,name:'Anfänger'},{bpm:108,reps:20,name:'Fortgeschritten'},{bpm:124,reps:30,name:'Profi'}];
+let lv=Math.min(2,Math.max(0,+(Q.get('level')||0)||0));
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',size);size();
+
+/* ---------- audio ---------- */
+let ac=null,master=null;
+function audio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination)}
+function now(){return ac?ac.currentTime:performance.now()/1000}
+function env(g,t,a,d,v){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function kick(t){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g,t,.002,.22,1);o.connect(g).connect(master);o.start(t);o.stop(t+.3)}
+let nb=null;function noise(){if(nb)return nb;nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb}
+function hat(t,v){if(!ac)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise();f.type='highpass';f.frequency.value=7000;env(g,t,.001,.05,v||.25);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.1)}
+function clap(t){if(!ac)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise();f.type='bandpass';f.frequency.value=1500;env(g,t,.002,.14,.45);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.2)}
+const BASS=[55,55,65.4,49];
+function bass(t,f,d){if(!ac)return;const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=420;env(g,t,.01,d,.22);o.connect(fl).connect(g).connect(master);o.start(t);o.stop(t+d+.05)}
+function blip(f,v){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;env(g,t,.003,.12,v||.18);o.connect(g).connect(master);o.start(t);o.stop(t+.16)}
+function voiceBeep(hi){blip(hi?1320:880,.3)}
+
+/* ---------- chart ---------- */
+// note: {t (beat), lane 0/1/2, type 'push'|'hold'|'lean', len (beats), hit, done}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function makeChart(L){
+  const r=rng(7+L*31),notes=[];let pushes=0,beat=8;const reps=LV[L].reps;
+  while(pushes<reps){
+    const bar=Math.floor((beat-8)/4)%4, roll=r();
+    if(bar===3&&roll<.55&&pushes<reps-1){notes.push({t:beat,lane:1,type:'hold',len:L===0?2:1.5});pushes++;beat+=4;continue}
+    if(roll<.30){notes.push({t:beat,lane:r()<.5?0:2,type:'lean',len:0});beat+=L===2?1:2;continue}
+    notes.push({t:beat,lane:1,type:'push',len:0});pushes++;
+    beat+=L===0?2:(L===1?(r()<.35?1:2):(r()<.6?1:2));
+  }
+  const end=Math.ceil(beat)+2;
+  return{notes,end,reps};
+}
+
+/* ---------- state ---------- */
+let st='menu',chart=null,t0=0,spb=.6,pts=0,cmb=0,maxC=0,reps=0,hits=0,judged=0,schedUpTo=0,held=[false,false,false],finalAt=0,lastCount=-1,pose={down:0,lean:0},flash=[0,0,0],parts=[];
+const big=$('big'),judge=$('judge');
+function say(txt,sub){big.innerHTML=txt+(sub?'<small>'+sub+'</small>':'');big.classList.add('on')}
+function hush(){big.classList.remove('on')}
+function showJudge(txt,col){judge.textContent=txt;judge.style.color=col;judge.classList.remove('on');void judge.offsetWidth;judge.classList.add('on')}
+function beatNow(){return (now()-t0)/spb}
+
+document.querySelectorAll('#levels button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.lv===lv);b.onclick=()=>{lv=+b.dataset.lv;document.querySelectorAll('#levels button').forEach(x=>x.setAttribute('aria-pressed',x===b));blip(660)}});
+$('go').onclick=start;$('again').onclick=()=>{$('end').hidden=true;$('start').hidden=false};
+$('share').onclick=async()=>{const txt=`BeatPlank ${LV[lv].name}: ${pts} Punkte, ${reps} Liegestütze. Schaffst du mehr? https://samfoundation.tech/fuer/beatplank/`;try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast('Score kopiert ✓')}}catch(e){}};
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+
+function start(){
+  audio();if(ac&&ac.state==='suspended')ac.resume();
+  $('start').hidden=true;$('end').hidden=true;
+  chart=makeChart(lv);spb=60/LV[lv].bpm;pts=cmb=maxC=reps=hits=judged=0;
+  chart.notes.forEach(n=>{n.hit=false;n.done=false;n.holding=false});
+  $('repN').textContent=chart.reps;upd();
+  t0=now()+.25;schedUpTo=0;st='count';lastCount=-1;finalAt=0;
+}
+function upd(){$('rep').textContent=reps;$('pts').textContent=pts;$('cmb').textContent=cmb}
+
+function schedule(){ // schedule music up to 1 s ahead
+  if(!ac)return;const ahead=beatNow()+1/spb*1;
+  while(schedUpTo<ahead&&schedUpTo<chart.end+8){
+    const b=schedUpTo,t=t0+b*spb;
+    if(t>=ac.currentTime-.01){
+      if(b<8){ if(b>=4&&b%1===0)hat(t,.15) }
+      else{
+        if(b%1===0)kick(t);
+        if(b%2===1)clap(t);
+        hat(t+spb/2,.18);
+        if(b%1===0)bass(t,BASS[Math.floor(b/4)%4]*(b%2?2:1),spb*.8);
+      }
+    }
+    schedUpTo+=1;
+  }
+}
+
+/* ---------- input ---------- */
+const WIN=.16,PERF=.06;
+function press(lane){
+  flash[lane]=1;padEl[lane].classList.add('down');held[lane]=true;
+  if(st!=='play')return;
+  const b=beatNow();let best=null,bd=1e9;
+  for(const n of chart.notes){if(n.done||n.hit||n.lane!==lane)continue;const d=Math.abs(n.t-b)*spb;if(d<bd){bd=d;best=n}if(n.t-b>2)break}
+  if(best&&bd<=WIN){
+    best.hit=true;const perf=bd<=PERF;
+    if(best.type==='hold'){best.holding=true;}
+    else{best.done=true;score(perf,best)}
+    if(best.type!=='lean')pose.down=1;
+  }else{blip(220,.08)}
+}
+function release(lane){
+  padEl[lane].classList.remove('down');held[lane]=false;
+  if(st!=='play'||lane!==1)return;
+  for(const n of chart.notes){if(n.type==='hold'&&n.holding&&!n.done){const b=beatNow();n.holding=false;n.done=true;
+    if(b>=n.t+n.len-.35)score(true,n,true);else miss(n,'Zu früh hoch')}}
+}
+function score(perf,n,hold){
+  judged++;hits++;cmb++;maxC=Math.max(maxC,cmb);
+  pts+=(perf?100:60)*(1+Math.min(cmb,20)/20)|0;
+  if(n.type!=='lean')reps++;
+  showJudge(hold?'GEHALTEN!':(perf?'PERFEKT':'GUT'),perf?'#FEC702':'#3ecf8e');
+  blip(perf?1046:784,.16);burst(n.lane);upd();
+}
+function miss(n,txt){judged++;cmb=0;showJudge(txt||'VERPASST','#D62976');upd()}
+const padEl=[...document.querySelectorAll('.pad')];
+padEl.forEach((p,i)=>{
+  p.addEventListener('pointerdown',e=>{e.preventDefault();p.setPointerCapture&&p.setPointerCapture(e.pointerId);press(i)});
+  p.addEventListener('pointerup',()=>release(i));p.addEventListener('pointercancel',()=>release(i));
+  p.addEventListener('contextmenu',e=>e.preventDefault());
+});
+const KEYS={a:0,arrowleft:0,' ':1,s:1,arrowdown:1,d:2,arrowright:2};
+addEventListener('keydown',e=>{const k=KEYS[e.key.toLowerCase()];if(k===undefined||e.repeat)return;if(st==='menu'&&e.key===' '&&!$('start').hidden)return;e.preventDefault();press(k)});
+addEventListener('keyup',e=>{const k=KEYS[e.key.toLowerCase()];if(k!==undefined)release(k)});
+
+/* ---------- particles ---------- */
+const LC=['#35e0ff','#FEC702','#D62976'];
+function burst(l){if(RM)return;const x=laneX(l,1),y=hitY();for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,s=1.5+Math.random()*4;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,c:LC[l]})}}
+
+/* ---------- drawing ---------- */
+function hitY(){return H-128}
+function topY(){return H*.27}
+function laneX(l,p){ // p: 0 at top(far) .. 1 at hit line
+  const cxm=W/2,wTop=W*.16,wBot=W*.92,w=wTop+(wBot-wTop)*p;return cxm+(l-1)*w/3}
+function persp(z){return Math.pow(Math.max(0,Math.min(1.25,z)),1.6)} // z linear time fraction -> screen fraction
+const LOOK=4; // beats visible
+function yAt(db){const z=1-db/LOOK;const p=persp(z);return{p,y:topY()+(hitY()-topY())*p}}
+
+function drawHighway(b){
+  const ty=topY(),hy=hitY(),pulse=st==='play'||st==='final'?Math.pow(1-((b%1+1)%1),3):0;
+  // road
+  const g=cx.createLinearGradient(0,ty,0,hy);g.addColorStop(0,'rgba(40,24,70,.0)');g.addColorStop(1,'rgba(60,30,90,.55)');
+  cx.fillStyle=g;cx.beginPath();cx.moveTo(W/2-W*.08,ty);cx.lineTo(W/2+W*.08,ty);cx.lineTo(W/2+W*.46,hy+40);cx.lineTo(W/2-W*.46,hy+40);cx.closePath();cx.fill();
+  // beat lines
+  for(let k=Math.ceil(b);k<b+LOOK;k++){const {p,y}=yAt(k-b);if(p<=0)continue;cx.strokeStyle=`rgba(255,255,255,${.04+.12*p})`;cx.lineWidth=k%4===0?2:1;const w=(W*.16+(W*.92-W*.16)*p)/2;cx.beginPath();cx.moveTo(W/2-w,y);cx.lineTo(W/2+w,y);cx.stroke()}
+  // lane dividers
+  for(let i=0;i<4;i++){const off=i-1.5;cx.strokeStyle='rgba(255,255,255,.12)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(W/2+off*W*.16/3,ty);cx.lineTo(W/2+off*W*.92/3,hy+40);cx.stroke()}
+  // edges glow
+  cx.save();cx.shadowBlur=RM?0:18;
+  [[-1,'#35e0ff'],[1,'#D62976']].forEach(([s,c])=>{cx.strokeStyle=c;cx.shadowColor=c;cx.lineWidth=3;cx.beginPath();cx.moveTo(W/2+s*W*.08,ty);cx.lineTo(W/2+s*W*.46,hy+40);cx.stroke()});
+  cx.restore();
+  // hit line
+  cx.save();cx.shadowBlur=RM?0:20+pulse*20;cx.shadowColor='#FEC702';cx.strokeStyle=`rgba(254,199,2,${.55+.45*pulse})`;cx.lineWidth=3+pulse*2;cx.beginPath();cx.moveTo(W/2-W*.46,hy);cx.lineTo(W/2+W*.46,hy);cx.stroke();cx.restore();
+  // lane targets
+  for(let l=0;l<3;l++){const x=laneX(l,1);flash[l]*=.86;cx.strokeStyle=LC[l];cx.globalAlpha=.35+flash[l]*.65;cx.lineWidth=2.5;rr(x-W*.13,hy-16,W*.26,32,10);cx.stroke();if(flash[l]>.05){cx.fillStyle=LC[l];cx.globalAlpha=flash[l]*.35;rr(x-W*.13,hy-16,W*.26,32,10);cx.fill()}cx.globalAlpha=1}
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+
+function drawNotes(b){
+  if(!chart)return;
+  for(const n of chart.notes){
+    const db=n.t-b;if(db>LOOK)break;
+    if(n.done&&!(n.type==='hold'&&n.holding))continue;
+    const endB=n.t+(n.len||0)-b;if(endB<-.6)continue;
+    const c=LC[n.lane];
+    if(n.type==='hold'){
+      const a=yAt(Math.max(n.holding?0:db,-.3)),z=yAt(Math.min(endB,LOOK));
+      const wA=(W*.16+(W*.92-W*.16)*a.p)/3*.62,wZ=(W*.16+(W*.92-W*.16)*z.p)/3*.62,xa=laneX(1,a.p),xz=laneX(1,z.p);
+      cx.save();cx.fillStyle=n.holding?'rgba(254,199,2,.55)':'rgba(254,199,2,.28)';cx.shadowBlur=RM?0:16;cx.shadowColor='#FEC702';
+      cx.beginPath();cx.moveTo(xz-wZ/2,z.y);cx.lineTo(xz+wZ/2,z.y);cx.lineTo(xa+wA/2,a.y);cx.lineTo(xa-wA/2,a.y);cx.closePath();cx.fill();cx.restore();
+      if(!n.holding)gem(1,a.p,a.y,'HALTEN',c);
+      else{cx.fillStyle='#FEC702';cx.font='900 13px Inter';cx.textAlign='center';cx.fillText('HALTEN!',W/2,a.y-26)}
+    }else{const {p,y}=yAt(db);if(p<=0)continue;gem(n.lane,p,y,n.type==='push'?'RUNTER':(n.lane===0?'LINKS':'RECHTS'),c)}
+  }
+}
+function gem(l,p,y,label,c){
+  const w=(W*.16+(W*.92-W*.16)*p)/3*.78,h=Math.max(8,30*p),x=laneX(l,p);
+  cx.save();cx.shadowBlur=RM?0:22*p;cx.shadowColor=c;cx.fillStyle=c;rr(x-w/2,y-h/2,w,h,Math.min(10,h/2));cx.fill();cx.restore();
+  if(p>.35){cx.fillStyle='#111';cx.font=`900 ${Math.round(11+4*p)}px Inter`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(label,x,y+1)}
+}
+
+// athlete: stylised plank figure, own drawing
+function drawAthlete(b){
+  const s=Math.min(W,520)/420*.9,ox=W/2,oy=H*.27-40*s;
+  const tgtDown=held[1]||pose.down>0?1:0;pose.down=Math.max(0,pose.down-.06);
+  let lean=0;if(held[0])lean=-1;if(held[2])lean=1;
+  drawAthlete.d=(drawAthlete.d||0)+((tgtDown?1:0)-(drawAthlete.d||0))*.35;
+  drawAthlete.l=(drawAthlete.l||0)+(lean-(drawAthlete.l||0))*.25;
+  const d=drawAthlete.d,L=drawAthlete.l;
+  cx.save();cx.translate(ox+L*14*s,oy);cx.scale(s,s);
+  // floor
+  cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=2;cx.beginPath();cx.moveTo(-120,40);cx.lineTo(120,40);cx.stroke();
+  const handX=-55,handY=40,footX=95,footY=40;
+  const sh={x:-52,y:-6+d*26},hip={x:20,y:4+d*24+L*2};
+  const head={x:-78,y:-14+d*26};
+  const elbow={x:-40-d*10,y:12+d*8};
+  cx.lineCap='round';cx.lineJoin='round';
+  cx.save();cx.shadowBlur=RM?0:14;cx.shadowColor='#FEC702';
+  cx.strokeStyle='#ededed';cx.lineWidth=13;
+  cx.beginPath();cx.moveTo(footX,footY-4);cx.lineTo(hip.x,hip.y);cx.lineTo(sh.x,sh.y);cx.stroke(); // legs + torso
+  cx.lineWidth=9;cx.beginPath();cx.moveTo(sh.x,sh.y);cx.lineTo(elbow.x,elbow.y);cx.lineTo(handX,handY-4);cx.stroke(); // arm
+  cx.restore();
+  cx.fillStyle='#FEC702';cx.beginPath();cx.arc(head.x,head.y,11,0,7);cx.fill(); // head
+  cx.fillStyle='#FA7E1E';cx.fillRect(hip.x-30,hip.y-8,22,6); // shirt stripe
+  cx.restore();
+}
+function drawParts(){for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.15;q.life-=.03;if(q.life<=0){parts.splice(i,1);continue}cx.globalAlpha=q.life;cx.fillStyle=q.c;cx.fillRect(q.x-2,q.y-2,4,4)}cx.globalAlpha=1}
+function bg(b){
+  cx.clearRect(0,0,W,H);
+  if(RM)return;const t=performance.now()/1000;
+  for(let i=0;i<26;i++){const x=(i*97.3%W),y=((i*53.7+t*20*(1+i%3))%H);cx.fillStyle=`rgba(255,255,255,${.04+.04*(i%3)})`;cx.fillRect(x,y,2,2)}
+}
+
+/* ---------- loop ---------- */
+function demoBot(b){
+  if(!DEMO||st!=='play')return;
+  for(const n of chart.notes){
+    if(n.done)continue;if(n.t-b>1)break;
+    const tt=n.t+(n.botOff??(n.botOff=(Math.random()-.5)*.08/spb));
+    if(!n.hit&&b>=tt){press(n.lane);if(n.type!=='hold')setTimeout(()=>release(n.lane),90)}
+    if(n.type==='hold'&&n.holding&&b>=n.t+n.len)release(1);
+  }
+  if(st==='final'){}
+}
+function frame(){
+  requestAnimationFrame(frame);
+  const b=chart?beatNow():performance.now()/1000*1.5;
+  bg(b);drawHighway(st==='menu'?b:b);drawNotes(b);drawAthlete(b);drawParts();
+  if(st==='menu')return;
+  schedule();
+  if(st==='count'){
+    const c=Math.floor(b);
+    if(c!==lastCount&&c>=0){lastCount=c;
+      if(c<4){say('In die Plank!','Hände unter die Schultern');if(c===0)voiceBeep(false)}
+      else if(c<7){say(String(7-c));voiceBeep(false)}
+      else{say('Los!');voiceBeep(true)}
+    }
+    if(b>=8){st='play';setTimeout(hush,spb*1000*.9)}
+  }
+  if(st==='play'){
+    demoBot(b);
+    for(const n of chart.notes){
+      if(n.done)continue;if(n.t-b>.5)break;
+      if(!n.hit&&(b-n.t)*spb>WIN){n.done=true;miss(n)}
+      if(n.type==='hold'&&n.holding&&b>=n.t+n.len){n.holding=false;n.done=true;score(true,n,true)}
+    }
+    if(b>=chart.end){st='final';finalAt=now();lastCount=-1;say('Finale Plank','halten!');blip(1320,.3)}
+  }
+  if(st==='final'){
+    const el=now()-finalAt,c=Math.floor(el)-1;
+    if(el>=1&&c!==lastCount&&c<5){lastCount=c;say(String(5-c),'Finale Plank – halten!');voiceBeep(false)}
+    if(el>=6){st='done';hush();finish()}
+  }
+}
+function finish(){
+  const acc=judged?Math.round(hits/judged*100):0;
+  $('eScore').textContent=pts;$('eReps').textContent=reps+'/'+chart.reps;$('eAcc').textContent=acc+'%';
+  $('end').hidden=false;voiceBeep(true);setTimeout(()=>voiceBeep(true),160);
+  st='menu';chart=null;
+}
+requestAnimationFrame(frame);
+if(DEMO)setTimeout(()=>{$('go').click()},Q.has('rec')?1500:400);
+
+/* info cards reveal */
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2}):null;
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=i*80+'ms';if(io&&!RM)io.observe(c);else c.classList.add('in')});
+})();
+</script>
+</body>
+</html>
