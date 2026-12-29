@@ -1,4 +1,4 @@
 {
-  "title": "Privacy policy: client area and sign-in log",
-  "summary": "The privacy policy now names the client area and the sign-in log: full IP address, provider and browser, deleted after 90 days. Nothing else on the page changed."
+  "title": "Privacy policy: server log",
+  "summary": "The privacy policy now names the server log: full IP address, page and browser, deleted after about 30 days, used only against attacks and errors."
 }
