@@ -61,7 +61,8 @@ export async function planCheck() {
       must((await page.locator(`.chip[data-id=${id}]`).getAttribute("aria-pressed")) === "false", `${id} got selected`);
     }
     for (const id of ["ig", "yt", "fb", "tg"]) must(await page.locator(`.chip[data-id=${id}]`).isEnabled(), `${id} must be selectable`);
-    must(/Warm-up/.test(await page.locator(".pnote").innerText()), "the Facebook / Telegram note is missing");
+    must(/Warm-up/.test(await page.locator(".pnote").first().innerText()), "the Facebook / Telegram note is missing");
+    must(/VIP-Schnitt/.test(await page.locator("[data-th=vip]").innerText()) && /extra/.test(await page.locator("[data-th=vip]").innerText()), "the VIP note is missing");
     // 2. Facebook alone: no story sets, and the list says what is not included
     await page.click(".chip[data-id=ig]"); // cannot remove the last one
     await page.click(".chip[data-id=fb]");

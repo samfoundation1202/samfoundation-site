@@ -287,3 +287,4 @@ Newest first. One entry per day, written by the daily routine (or by hand). Each
 - Not changed: prices and the formula. Page stays noindex,nofollow.
 - Safe by default: `CONFIG.shopApi` is empty, so the pay step says "payment is not open" and offers Messenger. `CONFIG.testMode` shows "test mode". Step counting (`CONFIG.count`) is on but sends nothing while `shopApi` is empty: step, language and source only, no cookie, no id.
 - Checked: new `tests/plan-check.mjs` (shop server faked) passes; `tests/check.mjs` now covers the plan page and runs that test. The other failures of check.mjs (home page width, audit page) are the same on main.
+- 2026-12-29 evening: VIP note added (DE/EN) under the video slider, in "what is inside" and in the questions: all plan videos are automatic edits; a more professional VIP edit can be ordered and is charged separately per video. No VIP price and no buy button.
