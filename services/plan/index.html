@@ -532,7 +532,13 @@ var CONFIG = {
   var QS = new URLSearchParams(location.search);
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   // the shop address can be swapped with ?api= ONLY on a developer's own machine (tests, preview)
-  var API = ((LOCAL && QS.get("api")) || C.shopApi || "").replace(/\/+$/, "");
+  // (the override is remembered for this tab, because the way back from the payment page has no ?api=)
+  var API = C.shopApi;
+  if (LOCAL) try {
+    var qa = QS.get("api"); if (qa) sessionStorage.setItem("sf-plan-api", qa);
+    API = sessionStorage.getItem("sf-plan-api") || API;
+  } catch (e) { API = QS.get("api") || API; }
+  API = (API || "").replace(/\/+$/, "");
   var st = { plats: ["ig"], v: 2, story: false, s: 8 };
   var over = null; // { key, price }: the server's price when it differed from the page
 
@@ -744,6 +750,8 @@ var CONFIG = {
     var t = L(), n = 0;
     function set(h, p, s, login) { $("okh").textContent = h; $("okp").textContent = p; $("oks").textContent = s || ""; $("okl").hidden = !login; if (login) $("okl").href = login; }
     set(t.okchkh, t.okchk); show($("ok"));
+    // no shop address or no usable payment id: never the plain page without a word, say the payment is being checked
+    if (!API || !/^cs_[A-Za-z0-9_]{1,200}$/.test(sid)) return set(t.okwaith, t.okwait);
     (function ask() {
       n++;
       fetch(API + "/api/shop/studio/order/" + encodeURIComponent(sid))
@@ -765,7 +773,7 @@ var CONFIG = {
   if (paid !== null && history.replaceState) { QS.delete("paid"); QS.delete("sid"); var rest = QS.toString(); history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash); }
   render();
   track("view");
-  if (paid === "1" && API && /^cs_[A-Za-z0-9_]{1,200}$/.test(sid)) thanks(sid);
+  if (paid === "1") thanks(sid);
   else if (paid === "0") { $("back").hidden = false; track("cancelled"); }
 })();
 </script>

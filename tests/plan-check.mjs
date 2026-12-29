@@ -132,6 +132,17 @@ export async function planCheck() {
     must((await page.locator("#okm").getAttribute("href")) === "https://billing.stripe.com/p/session/test_1", "the thank-you step must offer manage / cancel");
     must(!/paid=|sid=/.test(page.url()), "paid and sid must leave the address bar");
     await ctx.close();
+    // back from paying WITHOUT ?api= in the address (the shop server sends the buyer to the plain page): same tab still knows it
+    const tab = await open("?api=" + API, (req, n) => ({ status: 200, body: { paid: true, platforms: ["ig"], videos: 16, stories: 0, price: 149 } }));
+    await tab.page.goto(PAGE + "?paid=1&sid=cs_test_tab", { waitUntil: "load" });
+    await tab.page.waitForSelector("#okl:not([hidden])", { timeout: 9000 }).catch(() => {});
+    must(tab.sent[0]?.url === API + "/api/shop/studio/order/cs_test_tab", "the return without ?api= must still ask the shop server (local test)");
+    await tab.ctx.close();
+    // shop address empty on return: the buyer is told the payment is being checked, never the plain page without a word
+    const blank = await open("?paid=1&sid=cs_test_x", () => ({ status: 500, body: {} }));
+    must(await blank.page.locator("#ok").evaluate((d) => d.open) && /bestätigt/.test(await blank.page.locator("#okp").innerText()), "return with no shop address must say the payment is being checked");
+    must(blank.sent.length === 0, "return with no shop address must not call anything");
+    await blank.ctx.close();
     const no = await open("?paid=0&api=" + API, () => ({ status: 500, body: {} }));
     must(await no.page.locator("#back").isVisible(), "a cancelled payment must show a note");
     must(no.sent.length === 0, "a cancelled payment must not call the server");
