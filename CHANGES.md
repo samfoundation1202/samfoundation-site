@@ -1,3 +1,7 @@
+## 2026-12-29 night (DM-bot chat, Sam "4. ok"): privacy policy s.7, YouTube
+- What: new point "Our own YouTube channel only": search of public videos, analysis comments under other creators' videos (max 3 a day, each text approved first), one first comment under our own new videos; search data deleted after 30 days. The sentence "nothing is posted automatically" now speaks only about replies, because the first comment is posted without a click.
+- Why: the published text must match what the bot does before Google is told about the new use.
+
 ## 2026-12-26 evening (OPEN [site], Sam on card app-2026-12-26-beatplank-2): BeatPlank v3 = frame-exact coach + premium look
 - What: fuer/beatplank/index.html. Coach pose is now a pure function of the song clock (keyframe timeline per note: depth + lean, eased, arrives with zero speed exactly on the hit time, holds for the exact hold length), no springs. Look: neon highway, bloom, rim-lit materials, new athlete model, stage/floor, smoother easing, UI.
 - Why: Sam: much better, but animation not 100% in sync with the moves and the picture has no beauty.
