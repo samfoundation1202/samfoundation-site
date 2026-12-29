@@ -31,18 +31,19 @@ export async function planCheck() {
   async function open(query, answer) {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    const sent = [];
+    const sent = [], steps = [];
     page.on("pageerror", (e) => problems.push("plan page: page error: " + e.message));
     await ctx.route(API + "/**", async (route) => {
       const req = route.request();
       if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type" } });
+      if (req.url() === API + "/api/shop/studio/step") { steps.push(JSON.parse(req.postData() || "{}")); return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*" } }); }
       sent.push({ url: req.url(), method: req.method(), body: req.postData() ? JSON.parse(req.postData()) : null });
       const a = answer(req, sent.length);
       return route.fulfill({ status: a.status, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify(a.body) });
     });
     await ctx.route("https://checkout.test/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>pay</title>" }));
     await page.goto(PAGE + query, { waitUntil: "load" });
-    return { ctx, page, sent };
+    return { ctx, page, sent, steps };
   }
   const fill = async (page, email, consent) => {
     if (!(await page.locator("#co").evaluate((d) => d.open))) await page.click("#cta");
@@ -77,7 +78,7 @@ export async function planCheck() {
 
   // 3. e-mail and consent are checked before anything is sent; then the agreed data goes out
   {
-    const { ctx, page, sent } = await open("?api=" + API + "&utm_source=instagram", (req, n) =>
+    const { ctx, page, sent, steps } = await open("?api=" + API + "&utm_source=instagram", (req, n) =>
       n === 1 ? { status: 400, body: { error: "price", price: 159 } } : { status: 200, body: { url: "https://checkout.test/pay" } });
     await fill(page, "not-an-email", true);
     must(await page.locator("#coerr").isVisible(), "a wrong e-mail must show a message");
@@ -93,6 +94,10 @@ export async function planCheck() {
     must(JSON.stringify(b.platforms) === '["ig"]' && b.videos === 16 && b.stories === 0, "wrong plan in the data: " + JSON.stringify(b));
     must(b.email === "buyer@example.com" && b.lang === "de" && b.consent === true && b.price === 149, "wrong buyer data: " + JSON.stringify(b));
     must(b.back === PAGE && !("name" in b) && b.terms && b.utm?.utm_source === "instagram", "wrong back / name / terms / utm: " + JSON.stringify(b));
+    // anonymous step counting: step, language and source only, each step once
+    const names = steps.map((x) => x.step);
+    must(names.includes("view") && names.includes("open") && new Set(names).size === names.length, "steps counted wrong: " + names.join(","));
+    must(steps.every((x) => Object.keys(x).sort().join() === "lang,src,step" && x.src === "instagram"), "a step may hold only step, lang and src");
     // the server knows a different price: the page shows it and sends it the second time
     must(/159/.test(await page.locator("#coerr").innerText()) && /159/.test(await page.locator("#cop").innerText()), "the server's price must be shown");
     await page.click("#cob");

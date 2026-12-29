@@ -495,7 +495,7 @@ var CONFIG = {
   // Empty = online payment closed: the pay button explains it and offers Messenger. The server recalculates every price itself.
   shopApi: "",
   testMode: true,                           // shows "Test mode: no real payment" in the pay step; set false only when Sam goes live
-  count: false,                             // anonymous step counting (no cookie, no id) to shopApi + /api/shop/studio/step
+  count: true,                              // anonymous step counting (no cookie, no id) to shopApi + /api/shop/studio/step
   terms: "draft-2026-12-29",                // version label of the consent text the buyer saw (DRAFT until the lawyer has checked it)
   sample: "https://team.samfoundation.tech/sample",
   login: "https://team.samfoundation.tech/studio",
@@ -750,7 +750,7 @@ var CONFIG = {
             var names = (j.platforms || []).map(function (id) { var p = plat(id); return p ? p.name : ""; }).filter(Boolean).join(", ");
             var s = names && j.videos ? names + ", " + (+j.videos) + " " + t.videos + (+j.stories ? ", " + (+j.stories) + " " + t.stories : "") + (+j.price ? ", " + money(+j.price) + t.perMonth : "") : "";
             set(t.okh, t.okp, s, login); track("paid");
-            if (/^https:\/\//.test(String(j.manage || ""))) { $("okm").href = j.manage; $("okm").hidden = false; }
+            if (/^https:\/\//.test(String(j.manage || "")) || (LOCAL && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(String(j.manage || "")))) { $("okm").href = j.manage; $("okm").hidden = false; }
           } else if (n < 5) setTimeout(ask, 3000); else set(t.okwaith, t.okwait);
         })
         .catch(function () { if (n < 5) setTimeout(ask, 3000); else set(L().okwaith, L().okwait); });
