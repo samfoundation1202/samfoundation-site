@@ -26,7 +26,7 @@ const BASE = "http://127.0.0.1:8811/";
 const problems = [];
 const browser = await chromium.launch({executablePath:process.env.PW_EXE||undefined});
 // Pages in this repo: the home page and the Trade guides hub (/trade/)
-for (const PAGE of ["", "guides/comment-to-dm/", "trade/", "stade/", "services/websites/", "services/websites/event-landing-page/", "services/websites/coaching-brand-site/", "services/websites/online-shop/", "services/", "services/social-media/", "services/dm-automation/", "services/ai-follow-up/", "services/ai-follow-up/demo/"]) {
+for (const PAGE of ["", "services/plan/", "guides/comment-to-dm/", "trade/", "stade/", "services/websites/", "services/websites/event-landing-page/", "services/websites/coaching-brand-site/", "services/websites/online-shop/", "services/", "services/social-media/", "services/dm-automation/", "services/ai-follow-up/", "services/ai-follow-up/demo/"]) {
 for (const [label0, viewport, reduced] of [["desktop", { width: 1280, height: 800 }, false], ["mobile", { width: 375, height: 812 }, false], ["mobile-reduced", { width: 375, height: 812 }, true]]) {
   const label = (PAGE ? PAGE.replace(/\/$/, "") + "-" : "") + label0;
   const ctx = await browser.newContext({ viewport, reducedMotion: reduced ? "reduce" : "no-preference", isMobile: viewport.width < 768, hasTouch: viewport.width < 768 });
@@ -81,6 +81,10 @@ for (const [label0, viewport, reduced] of [["desktop", { width: 1280, height: 80
 }
 await browser.close();
 server.close();
+
+// SAM Studio plan page: the buying path up to the pay button (tests/plan-check.mjs, shop server faked)
+const { planCheck } = await import("./plan-check.mjs");
+problems.push(...(await planCheck()));
 
 // Audit pages must stay living too (tests/audit-check.mjs)
 const { auditCheck } = await import("./audit-check.mjs");

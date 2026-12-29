@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Content-Plan zusammenstellen | Sam Foundation</title>
-<meta name="description" content="Stell deinen monatlichen Content-Plan zusammen: Plattformen, Videos und Stories wählen und den Preis sofort sehen.">
+<title>SAM Studio: Content-Plan zusammenstellen | Sam Foundation</title>
+<meta name="description" content="SAM Studio: regelmäßiger Content aus deinen eigenen Clips. Plattformen, Videos und Stories wählen, den Monatspreis sofort sehen und direkt starten.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FEC702'/%3E%3Cstop offset='.5' stop-color='%23FA7E1E'/%3E%3Cstop offset='1' stop-color='%23D62976'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%231a0f00'%3ESF%3C/text%3E%3C/svg%3E">
@@ -28,7 +28,7 @@ a{color:inherit}
 @keyframes glow{to{transform:translateX(-42%) scale(1.12);opacity:.7}}
 @keyframes grid{to{transform:translate(60px,60px)}}
 
-header.hero{padding:clamp(56px,10vh,110px) 0 28px;text-align:center}
+header.hero{padding:clamp(56px,10vh,110px) 16px 28px;text-align:center}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc);border:1px solid rgba(254,199,2,.35);background:rgba(254,199,2,.08);padding:5px 14px;border-radius:99px}
 .kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(254,199,2,.6);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(254,199,2,0)}100%{box-shadow:0 0 0 0 rgba(254,199,2,0)}}
@@ -125,9 +125,104 @@ footer a{color:var(--mut)}
 .bar .bs{font-size:12px;color:var(--mut);line-height:1.3}
 .bar a{margin-left:auto;padding:12px 18px;border-radius:12px;background:var(--acc);color:#111;font-weight:900;text-decoration:none;white-space:nowrap}
 
-@media (max-width:900px){.calc{grid-template-columns:1fr}.res{position:relative;top:auto}.pgrid{grid-template-columns:1fr 1fr}.bar{display:flex}}
-@media (max-width:560px){.pgrid{grid-template-columns:1fr}.chip{padding:9px 12px;font-size:14px}.ticks button{min-width:34px;font-size:12.5px}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* platforms that cannot be bought yet + the Facebook / Telegram note */
+.chip[disabled]{opacity:.5;cursor:not-allowed;border-style:dashed}
+.chip[disabled]:hover{transform:none}
+.chip small{font-size:11px;font-weight:700;color:var(--mut)}
+.pnote{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);font-size:13px}
+.pnote b{color:var(--sf-text,#ededed)}
+.toggle[disabled]{opacity:.4;cursor:not-allowed}
+.inc li.less:before{background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.back{margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(254,199,2,.45);background:rgba(254,199,2,.06);font-size:13.5px}
+.back[hidden]{display:none}
+
+/* hero: buttons + a small moving SAM Studio window (script -> edit -> calendar) */
+.hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hcta a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s}
+.hcta a:hover{transform:translateY(-2px)}
+.hcta .pri{background:var(--acc);color:#111}
+.hcta .sec{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.demo{max-width:560px;margin:28px auto 0;text-align:left}
+.win{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--mut)}
+.wbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.wbar span{margin-left:8px}
+.panes{position:relative;height:152px}
+.pane{position:absolute;inset:0;padding:14px 16px;opacity:0;animation:pane 12s infinite backwards}
+.pane.p2{animation-delay:4s}
+.pane.p3{animation-delay:8s;opacity:1}
+@keyframes pane{0%{opacity:0;transform:translateY(8px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+.pane .cap{font-size:12px;font-weight:800;color:var(--acc);margin-bottom:12px}
+.ln{height:9px;border-radius:6px;background:rgba(255,255,255,.16);margin-top:10px;transform-origin:left;animation:grow 12s infinite backwards;animation-delay:calc(var(--i)*.3s)}
+.ln:first-of-type{background:rgba(254,199,2,.55)}
+@keyframes grow{0%{transform:scaleX(0)}7%,100%{transform:scaleX(1)}}
+.tl{display:flex;gap:6px;height:56px;position:relative;overflow:hidden;border-radius:10px}
+.tl b{border-radius:8px;background:rgba(255,255,255,.13);animation:pop 12s infinite backwards;animation-delay:calc(4s + var(--i)*.25s)}
+.tl b:nth-child(2){background:rgba(254,199,2,.3)}
+@keyframes pop{0%{opacity:0;transform:scale(.8)}5%,100%{opacity:1;transform:none}}
+.tl .ph{position:absolute;inset:0;border-right:2px solid var(--acc);background:rgba(254,199,2,.08);transform-origin:left;animation:head 12s infinite backwards;animation-delay:4s}
+@keyframes head{0%,4%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.pg{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:16px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--acc);transform-origin:left;animation:fill 12s infinite backwards;animation-delay:4s}
+@keyframes fill{0%,4%{transform:scaleX(0)}28%,100%{transform:scaleX(1)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal span{height:40px;border-radius:8px;background:rgba(255,255,255,.06);display:grid;place-items:center}
+.cal svg{width:18px;height:18px;color:var(--acc);animation:pop 12s infinite backwards;animation-delay:calc(8s + var(--i)*.3s)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;text-align:center}
+.flow li{padding:8px 6px;border-radius:10px;border:1px solid var(--line);opacity:.5;animation:fl 12s infinite backwards}
+.flow li:nth-child(2){animation-delay:4s}
+.flow li:nth-child(3){animation-delay:8s;opacity:1}
+@keyframes fl{0%{opacity:.5}4%,30%{opacity:1}34%,100%{opacity:.5}}
+
+/* what is inside + questions */
+section.more{padding:56px 0 0}
+section.more:last-of-type{padding-bottom:40px}
+section.more h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-align:center}
+section.more .lead{text-align:center;margin-bottom:24px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat div{padding:20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.feat i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(254,199,2,.12);color:var(--acc);font-style:normal;font-weight:800;font-size:13px;margin-bottom:10px}
+.feat h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+.feat p{color:var(--mut);font-size:14px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:15px 26px 15px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:12px;color:var(--acc);font-size:20px;font-weight:700;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--mut);font-size:14.5px;padding:0 0 16px}
+.faq a{color:var(--acc)}
+
+/* step before paying: e-mail + consent, then the pay button */
+dialog.co{border:1px solid var(--line);border-radius:22px;background:#121214;color:inherit;padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;overflow:auto}
+dialog.co::backdrop{background:rgba(0,0,0,.68)}
+dialog.co[open]{animation:rise .3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.co form,.co .inn{padding:24px;position:relative}
+.co h2{font-size:21px;font-weight:900;margin:0 40px 6px 0}
+.co label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+.co input[type=email],.co input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:16px}
+.co input[aria-invalid=true]{border-color:var(--sf-warn,#FA7E1E)}
+.co .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mut);font-size:13px;margin-top:16px}
+.co .ck input{width:20px;height:20px;margin-top:1px;accent-color:#FEC702;flex:none}
+.co .x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;font-size:20px;line-height:1}
+.co .err{margin-top:14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(250,126,30,.55);background:rgba(250,126,30,.08);font-size:13.5px}
+.co .err[hidden]{display:none}
+.co .tm{display:inline-block;font-size:11.5px;font-weight:800;color:#111;background:var(--acc);padding:2px 9px;border-radius:99px;margin-bottom:10px}
+.co .tm[hidden]{display:none}
+.co .cosum{color:var(--mut);font-size:14px}
+.co .cosum b{color:#fff;font-size:19px;margin-right:6px}
+.co .note a{color:var(--acc)}
+.co .note a[hidden]{display:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.draft{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--acc);border:1px solid rgba(254,199,2,.5);padding:0 6px;border-radius:6px;margin-right:6px}
+.bar button{margin-left:auto;padding:12px 18px;border-radius:12px;background:var(--acc);color:#111;font-weight:900;border:0;white-space:nowrap}
+
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.res{position:relative;top:auto}.pgrid{grid-template-columns:1fr 1fr}.bar{display:flex}}
+@media (max-width:560px){.feat{grid-template-columns:1fr}.panes{height:146px}.pgrid{grid-template-columns:1fr}.chip{padding:9px 12px;font-size:14px}.ticks button{min-width:34px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <script defer src="/sf/site-nav.js?v=4"></script>
 </head>
@@ -150,6 +245,18 @@ footer a{color:var(--mut)}
   <span class="kick"><i></i><span data-t="kick"></span></span>
   <h1 data-th="h1"></h1>
   <p class="lead" data-t="lead"></p>
+  <div class="hcta"><a class="pri" href="#controls" data-t="ha"></a><a class="sec" id="sample" target="_blank" rel="noopener" data-t="hb"></a></div>
+  <div class="demo" id="demo" role="img" data-ta="demo">
+    <div class="win">
+      <div class="wbar"><i></i><i></i><i></i><span>SAM Studio</span></div>
+      <div class="panes">
+        <div class="pane p1"><p class="cap" data-t="c1"></p><div class="ln" style="--i:1;width:62%"></div><div class="ln" style="--i:2;width:92%"></div><div class="ln" style="--i:3;width:80%"></div><div class="ln" style="--i:4;width:70%"></div></div>
+        <div class="pane p2"><p class="cap" data-t="c2"></p><div class="tl"><b style="--i:1;flex:3"></b><b style="--i:2;flex:2"></b><b style="--i:3;flex:4"></b><b style="--i:4;flex:2"></b><div class="ph"></div></div><div class="pg"><i></i></div></div>
+        <div class="pane p3"><p class="cap" data-t="c3"></p><div class="cal"><span><svg style="--i:1"><use href="#p-ig"/></svg></span><span></span><span><svg style="--i:2"><use href="#p-yt"/></svg></span><span></span><span><svg style="--i:3"><use href="#p-fb"/></svg></span><span></span><span></span><span></span><span><svg style="--i:4"><use href="#p-ig"/></svg></span><span></span><span><svg style="--i:5"><use href="#p-tg"/></svg></span><span></span><span><svg style="--i:6"><use href="#p-yt"/></svg></span><span></span></div></div>
+      </div>
+    </div>
+    <ol class="flow"><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ol>
+  </div>
 </header>
 
 <div class="wrap calc">
@@ -159,6 +266,7 @@ footer a{color:var(--mut)}
       <p class="hint" data-t="s1h"></p>
       <p class="hint" id="xp" style="margin-top:-8px"></p>
       <div class="chips" id="plats" role="group" data-ta="s1"></div>
+      <p class="pnote" data-th="pnote"></p>
     </div>
     <div class="step">
       <h2><b>2</b><span data-t="s2"></span></h2>
@@ -168,7 +276,7 @@ footer a{color:var(--mut)}
     </div>
     <div class="step">
       <div class="sw">
-        <div><h2><b>3</b><span data-t="s3"></span></h2><p class="hint" style="margin:0" data-t="s3h"></p></div>
+        <div><h2><b>3</b><span data-t="s3"></span></h2><p class="hint" style="margin:0" id="s3h"></p></div>
         <button type="button" class="toggle" id="st" role="switch" aria-checked="false" data-ta="s3"></button>
       </div>
       <div class="seg" id="stn" hidden role="group" data-ta="s3"></div>
@@ -176,13 +284,14 @@ footer a{color:var(--mut)}
   </div>
 
   <aside class="card res" id="res" aria-live="polite">
+    <p class="back" id="back" hidden data-t="cancelled"></p>
     <p class="lbl" data-t="lbl"></p>
     <div class="price"><div class="now" id="now"><span class="e1">€</span><b>0</b><span class="e2"> €</span></div></div>
     <p class="per" data-t="vat"></p>
     <p class="per" id="per"></p>
     <div class="gift"><svg><use href="#i-gift"/></svg><div><span data-t="g1"></span> <b id="gift"></b> <span data-t="g2"></span><br><small style="color:var(--mut)" data-t="g3"></small></div></div>
     <ul class="inc" id="inc"></ul>
-    <a class="btn" id="cta" href="https://m.me/1322082717660422" target="_blank" rel="noopener"><span data-t="cta"></span> <svg><use href="#i-arr"/></svg></a>
+    <button type="button" class="btn" id="cta"><span data-t="cta"></span> <svg><use href="#i-arr"/></svg></button>
     <p class="note" data-t="note"></p>
     <p class="note" data-th="split"></p>
   </aside>
@@ -193,9 +302,49 @@ footer a{color:var(--mut)}
   <p class="lead" data-t="pl"></p>
   <div class="pgrid" id="plans"></div>
 </section>
+
+<section class="more wrap" aria-labelledby="fh">
+  <h2 id="fh" data-t="fh"></h2>
+  <p class="lead" data-t="fl"></p>
+  <div class="feat" id="feat"></div>
+</section>
+
+<section class="more wrap" aria-labelledby="qh">
+  <h2 id="qh" data-t="qh" style="margin-bottom:24px"></h2>
+  <div class="faq" id="faq"></div>
+</section>
 </main>
 
-<div class="bar" id="bar" aria-hidden="true"><div><div class="bp" id="bp"></div><div class="bs" id="bs"></div></div><a href="https://m.me/1322082717660422" target="_blank" rel="noopener" id="bcta" tabindex="-1" data-t="bcta"></a></div>
+<div class="bar" id="bar" aria-hidden="true"><div><div class="bp" id="bp"></div><div class="bs" id="bs"></div></div><button type="button" id="bcta" tabindex="-1" data-t="bcta"></button></div>
+
+<dialog class="co" id="co" aria-labelledby="coh">
+  <form id="cof" novalidate>
+    <button type="button" class="x" id="cox" data-ta="close">×</button>
+    <p class="tm" id="cotm" data-t="tm"></p>
+    <h2 id="coh" data-t="coh"></h2>
+    <p class="cosum"><b id="cop"></b><span id="cos"></span></p>
+    <label for="coe" data-t="coe"></label>
+    <input id="coe" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+    <label for="con" data-t="con"></label>
+    <input id="con" type="text" autocomplete="name" maxlength="100">
+    <label class="ck"><input type="checkbox" id="coc"><span data-th="coc"></span></label>
+    <p class="err" id="coerr" role="alert" hidden></p>
+    <button class="btn" id="cob" type="submit"><span id="cobt"></span> <svg><use href="#i-arr"/></svg></button>
+    <p class="note" data-t="conote"></p>
+    <p class="note"><a id="comsg" target="_blank" rel="noopener" data-t="comsg"></a></p>
+  </form>
+</dialog>
+
+<dialog class="co" id="ok" aria-labelledby="okh">
+  <div class="inn">
+    <button type="button" class="x" id="okx" data-ta="close">×</button>
+    <h2 id="okh"></h2>
+    <p class="cosum" id="okp"></p>
+    <p class="cosum" id="oks" style="margin-top:8px"></p>
+    <a class="btn" id="okl" hidden rel="noopener"><span data-t="oklogin"></span> <svg><use href="#i-arr"/></svg></a>
+    <p class="note"><a id="okm" hidden target="_blank" rel="noopener" data-t="okmanage"></a></p>
+  </div>
+</dialog>
 
 <footer class="wrap"><p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy-policy/" data-t="priv"></a></p></footer>
 
@@ -203,48 +352,138 @@ footer a{color:var(--mut)}
 /* ===== TEXTS: German is the default (clients come from Kleinanzeigen), EN via the toggle or ?lang=en ===== */
 var T = {
   de: {
-    kick: "Sam Foundation · Content-Plan", h1: "Stell <em>deinen</em> Content-Plan zusammen",
-    lead: "Wähle Plattformen, Videos und Stories. Der Monatspreis passt sich sofort an.",
+    kick: "SAM Studio · Content-Plan", h1: "Stell <em>deinen</em> Content-Plan zusammen",
+    lead: "Regelmäßiger Content aus deinen eigenen Clips: Skripte, Schnitt, Captions und geplante Posts in einem Panel. Wähle Plattformen, Videos und Stories, der Monatspreis passt sich sofort an.",
+    ha: "Plan zusammenstellen", hb: "Kostenlose Probe ohne Anmeldung",
+    demo: "So arbeitet SAM Studio: Skript, automatischer Schnitt, geplante Posts im Kalender",
+    c1: "Skript, Wort für Wort", c2: "Schnitt aus deinen Clips", c3: "Kalender: geplante Posts",
+    f1: "Skript und Drehanleitung", f2: "Automatischer Schnitt", f3: "Geplant und gepostet",
     s1: "Plattformen", s1h: "Mindestens eine. Nur die Anzahl der Plattformen ändert den Preis.",
-    s2: "Videos pro Monat", s2h: "Jedes Video inkl. Cover/Thumbnail und Kommentar-Warm-up.",
-    s3: "Gezielte Story-Sets", s3h: "Skript und Drehanleitung, erstellt von unserem System.",
+    off: "noch nicht buchbar",
+    pnote: "<b>Facebook und Telegram:</b> Videos mit Caption, geplant und gepostet. Dort gibt es kein Kommentar-Warm-up, keine Story-Sets und kein Cover/Thumbnail.",
+    s2: "Videos pro Monat", s2h: "Auf Instagram und YouTube jedes Video inkl. Cover/Thumbnail und Kommentar-Warm-up.",
+    s3: "Gezielte Story-Sets", s3h: "Skript und Drehanleitung, erstellt von unserem System.", s3off: "Story-Sets gibt es nur mit Instagram oder YouTube.",
     lbl: "Monatspreis", vat: "pro Monat · keine USt. (Kleinunternehmer, § 19 UStG)",
-    g1: "Geschenk:", g2: "in Projekt-Brain-Tokens", g3: "für die KI-Tools deines Projekts",
-    split: "Kostenloses Test-Reel in unter 12 Stunden (an Werktagen). Hier schneiden und veröffentlichen wir deine eigenen Clips. Mit Planung, Hooks und Betreuung: <a href=\"/services/social-media/\">Full-Care-Pakete ab 490 € / Monat</a>.",
-    cta: "Diesen Plan anfragen", bcta: "Anfragen", note: "Schreib uns kurz, dann klären wir die Details und den Start gemeinsam.",
+    g1: "Geschenk:", g2: "SAM-AI-Guthaben", g3: "für die KI-Tools in deinem Panel",
+    split: "Kostenloses Test-Reel in unter 12 Stunden (an Werktagen). SAM Studio schneidet deine eigenen Clips und postet sie zur geplanten Zeit über deine verbundene Seite. Mit Planung, Hooks und Betreuung durch unser Team: <a href=\"/services/social-media/\">Full-Care-Pakete ab 490 € / Monat</a>.",
+    cta: "Diesen Plan starten", bcta: "Starten", note: "Nächster Schritt: E-Mail eingeben, dann sicher bezahlen.",
     ph: "Fertige Pläne", pl: "Tipp auf einen Plan und der Rechner oben ist sofort eingestellt.", priv: "Datenschutz",
     daily: "täglich", stories: "Story-Sets", plan: "Plan", top: "Meistes Wachstum",
-    plat1: "Plattform", platN: "Plattformen", videos: "Videos", noStories: "Keine Stories", gift: "Token-Geschenk",
+    plat1: "Plattform", platN: "Plattformen", videos: "Videos", noStories: "Keine Stories", gift: "SAM-AI-Guthaben geschenkt",
     customN: "Individuell", customH: "Etwas anderes nötig?", customS: "Lange Videos, mehr Output oder ein komplettes Content-Team.", customA: "Sprich mit uns",
     xp: function (e, v) { return "Jede weitere Plattform: +33 % vom Videopreis (z.\u00a0B. +" + e + " € bei " + v + " Videos)"; },
     perMonth: " / Monat", eur: function (n) { return n + " €"; },
     inc: function (v, names, daily) { return (daily ? "Täglich ein Video (" + v + " Videos/Monat)" : v + " Videos/Monat") + " für " + names + ", inkl. Kommentar-Warm-up und Cover/Thumbnail"; },
+    incLite: function (v, names, alone) { return (alone ? v + " Videos/Monat für " : "Auch für ") + names + ": mit Caption, geplant und gepostet. Ohne Kommentar-Warm-up, Story-Sets und Cover/Thumbnail"; },
     inc2: "Jedes Video mit Caption", inc3: function (s) { return s + " gezielte Story-Sets inkl. Skript und Drehanleitung"; },
-    inc4: function (g) { return "Geschenk: " + g + " € in Projekt-Brain-Tokens"; },
-    msg: function (names, v, s, pr) { return "Hallo! Ich möchte diesen Plan anfragen: " + names + ", " + v + " Videos" + (s ? ", " + s + " Story-Sets" : "") + ", " + pr + " € pro Monat"; },
-    vtext: function (v) { return v + " Videos pro Monat"; }
+    inc4: function (g) { return "Geschenk: " + g + " € SAM-AI-Guthaben"; },
+    msg: function (names, v, s, pr) { return "Hallo! Ich habe eine Frage zu diesem SAM-Studio-Plan: " + names + ", " + v + " Videos" + (s ? ", " + s + " Story-Sets" : "") + ", " + pr + " € pro Monat"; },
+    vtext: function (v) { return v + " Videos pro Monat"; },
+    fh: "Das steckt in SAM Studio", fl: "Ein Login, alles an einem Ort. Panel auf Deutsch, Englisch und Persisch.",
+    feats: [
+      ["Content-Plan mit Skripten", "Wort-für-Wort-Skripte und Dreh-Setup für jedes Video, auch als PDF."],
+      ["Automatischer Schnitt", "Aus deinen eigenen Clips, in mehr als 15 Stilen. Dazu VIP-Schnitte."],
+      ["Captions, Hooks, Hashtags", "Zu jedem Video. Auf Instagram und YouTube auch Cover und Thumbnail."],
+      ["Kalender und geplante Posts", "Du planst im Kalender, gepostet wird zur geplanten Zeit über deine verbundene Seite."],
+      ["Kommentar-Warm-up", "Tägliche Kommentare für Instagram und YouTube, die du selbst postest."],
+      ["Statistik und Monatsbericht", "Du siehst jeden Monat, was gelaufen ist. Dazu 13 Anleitungsvideos und Hilfe-Tickets."]
+    ],
+    qh: "Häufige Fragen",
+    faq: [
+      ["Für wen ist SAM Studio?", "Für Inhaber kleiner Unternehmen, Coaches und Creator, die ihre Clips selbst filmen und regelmäßig Content wollen, ohne ein Team aufzubauen. Ein Login pro Kunde."],
+      ["Was mache ich selbst?", "Du filmst deine Clips nach Skript und Drehanleitung und lädst sie hoch. Schnitt, Caption und Planung laufen in SAM Studio."],
+      ["Wer veröffentlicht die Videos?", "Du verbindest deine Seite einmal und planst die Posts im Kalender. SAM Studio postet sie dann zur geplanten Zeit."],
+      ["Welche Plattformen gehen?", "Instagram, YouTube Shorts, Facebook und Telegram. TikTok und Threads sind noch nicht buchbar."],
+      ["Was ist bei Facebook und Telegram anders?", "Dort bekommst du Schnitt, Caption und geplante Posts. Kommentar-Warm-up, Story-Sets und Cover/Thumbnail gibt es nur für Instagram und YouTube."],
+      ["Kann ich vorher testen?", "Ja. Die <a href=\"https://team.samfoundation.tech/sample\" target=\"_blank\" rel=\"noopener\">kostenlose Probe</a> läuft ohne Anmeldung, und wir schneiden dir ein kostenloses Test-Reel in unter 12 Stunden (an Werktagen)."],
+      ["Und wenn ich alles abgeben will?", "Dann passen unsere <a href=\"/services/social-media/\">Full-Care-Pakete ab 490 € / Monat</a>: unser Team plant und betreut alles."]
+    ],
+    close: "Schließen", tm: "Testmodus: keine echte Zahlung", coh: "Fast geschafft",
+    coe: "Deine E-Mail (dorthin kommen die Zugangsdaten)", con: "Name (optional)",
+    coc: "<span class=\"draft\">ENTWURF</span>Ich stimme den AGB zu und habe die Widerrufsbelehrung zur Kenntnis genommen.",
+    cob: "Weiter zur sicheren Zahlung", busy: "Einen Moment …",
+    conote: "Monatliches Abo. Bezahlt wird im nächsten Schritt sicher über Stripe.", comsg: "Lieber erst eine Frage stellen? Schreib uns.",
+    cancelled: "Die Zahlung wurde abgebrochen. Dein Plan ist noch eingestellt, du kannst jederzeit weitermachen.",
+    okh: "Danke! Deine Zahlung ist da.", okchk: "Wir prüfen deine Zahlung …", okchkh: "Einen Moment …",
+    okp: "Deine Zugangsdaten kommen per E-Mail. Danach meldest du dich hier an:", oklogin: "Zu SAM Studio", okmanage: "Abo verwalten oder kündigen",
+    okwaith: "Fast fertig", okwait: "Deine Zahlung wird noch bestätigt. Du bekommst eine E-Mail, sobald dein Zugang bereit ist.",
+    err: {
+      email: "Bitte gib eine gültige E-Mail-Adresse ein.", consent: "Bitte bestätige die Bedingungen.",
+      platforms: "Bitte wähle mindestens eine verfügbare Plattform.", videos: "Diese Videoanzahl ist nicht verfügbar. Bitte wähle neu.",
+      stories: "Diese Story-Auswahl ist nicht verfügbar. Bitte wähle neu.", stories_platform: "Story-Sets gibt es nur mit Instagram oder YouTube.",
+      price: function (p) { return "Der Preis für diesen Plan ist jetzt " + p + " € pro Monat. Bitte prüfe ihn und bestätige noch einmal."; },
+      limit: "Zu viele Versuche. Bitte warte kurz und probiere es noch einmal.",
+      closed: "Die Online-Zahlung ist gerade nicht geöffnet. Schreib uns, dann starten wir deinen Plan direkt.",
+      failed: "Das hat leider nicht geklappt. Bitte probiere es noch einmal oder schreib uns.",
+      net: "Keine Verbindung. Bitte prüfe dein Internet und probiere es noch einmal."
+    }
   },
   en: {
-    kick: "Sam Foundation · Content plan", h1: "Build <em>your</em> content plan",
-    lead: "Pick your platforms, videos and stories. The monthly price updates as you go.",
+    kick: "SAM Studio · Content plan", h1: "Build <em>your</em> content plan",
+    lead: "Regular content from your own clips: scripts, edits, captions and scheduled posts in one panel. Pick your platforms, videos and stories. The monthly price updates as you go.",
+    ha: "Build my plan", hb: "Free sample, no sign-in",
+    demo: "How SAM Studio works: script, automatic edit, scheduled posts in the calendar",
+    c1: "Script, word for word", c2: "Edit from your clips", c3: "Calendar: scheduled posts",
+    f1: "Script and filming guide", f2: "Automatic edit", f3: "Scheduled and posted",
     s1: "Platforms", s1h: "At least one. Only the number of platforms changes the price.",
-    s2: "Videos per month", s2h: "Every video comes with a cover and a comment warm-up task.",
-    s3: "Targeted stories", s3h: "Script and filming setup, done by our system.",
+    off: "not available yet",
+    pnote: "<b>Facebook and Telegram:</b> videos with a caption, scheduled and posted. No comment warm-up, no story sets and no cover / thumbnail there.",
+    s2: "Videos per month", s2h: "On Instagram and YouTube every video comes with a cover / thumbnail and a comment warm-up.",
+    s3: "Targeted story sets", s3h: "Script and filming setup, done by our system.", s3off: "Story sets are only available with Instagram or YouTube.",
     lbl: "Monthly price", vat: "per month · no VAT (small business, §19 UStG)",
-    g1: "Gift:", g2: "in project brain tokens", g3: "for your project's AI tools",
-    split: "Free test reel in under 12 hours (working days). Here we edit and publish your own clips. With planning, hooks and support: <a href=\"/services/social-media/\">full-care packages from €490 / month</a>.",
-    cta: "I want this plan", bcta: "I want it", note: "Send us a message and we sort out the details and the start together.",
+    g1: "Gift:", g2: "SAM AI credit", g3: "for the AI tools in your panel",
+    split: "Free test reel in under 12 hours (working days). SAM Studio edits your own clips and posts them at the scheduled time through your connected page. With planning, hooks and support from our team: <a href=\"/services/social-media/\">full-care packages from €490 / month</a>.",
+    cta: "Start this plan", bcta: "Start", note: "Next step: enter your e-mail, then pay securely.",
     ph: "Ready-made plans", pl: "Tap a plan and the calculator above is set for you.", priv: "Privacy",
-    daily: "daily", stories: "stories", plan: "Plan", top: "Most growth",
-    plat1: "platform", platN: "platforms", videos: "videos", noStories: "No stories", gift: "token gift",
+    daily: "daily", stories: "story sets", plan: "Plan", top: "Most growth",
+    plat1: "platform", platN: "platforms", videos: "videos", noStories: "No stories", gift: "SAM AI credit as a gift",
     customN: "Custom", customH: "Need something else?", customS: "Long videos, more output or a full content team.", customA: "Talk to us",
     xp: function (e, v) { return "Each extra platform: +33% of the video price (e.g. +€" + e + " with " + v + " videos)"; },
     perMonth: " / month", eur: function (n) { return "€" + n; },
     inc: function (v, names, daily) { return v + " videos a month" + (daily ? " (one a day)" : "") + " for " + names + ", with comment warm-up and cover / thumbnail"; },
-    inc2: "Every video with a caption", inc3: function (s) { return s + " targeted stories a month, with script and filming setup"; },
-    inc4: function (g) { return "Gift: €" + g + " in project brain tokens"; },
-    msg: function (names, v, s, pr) { return "Hi! I want this plan: " + names + ", " + v + " videos" + (s ? ", " + s + " stories" : "") + ", €" + pr + " per month"; },
-    vtext: function (v) { return v + " videos per month"; }
+    incLite: function (v, names, alone) { return (alone ? v + " videos a month for " : "Also for ") + names + ": with a caption, scheduled and posted. No comment warm-up, story sets or cover / thumbnail"; },
+    inc2: "Every video with a caption", inc3: function (s) { return s + " targeted story sets a month, with script and filming setup"; },
+    inc4: function (g) { return "Gift: €" + g + " SAM AI credit"; },
+    msg: function (names, v, s, pr) { return "Hi! I have a question about this SAM Studio plan: " + names + ", " + v + " videos" + (s ? ", " + s + " story sets" : "") + ", €" + pr + " per month"; },
+    vtext: function (v) { return v + " videos per month"; },
+    fh: "What is inside SAM Studio", fl: "One login, everything in one place. Panel in German, English and Persian.",
+    feats: [
+      ["Content plan with scripts", "Word-for-word scripts and a filming setup for every video, also as a PDF."],
+      ["Automatic edits", "From your own clips, in more than 15 styles. Plus VIP edits."],
+      ["Captions, hooks, hashtags", "For every video. On Instagram and YouTube also cover and thumbnail."],
+      ["Calendar and scheduled posts", "You plan in the calendar, posts go out at the scheduled time through your connected page."],
+      ["Comment warm-up", "Daily comments for Instagram and YouTube that you post yourself."],
+      ["Statistics and monthly report", "See every month what happened. Plus 13 guide videos and help tickets."]
+    ],
+    qh: "Common questions",
+    faq: [
+      ["Who is SAM Studio for?", "For owners of small businesses, coaches and creators who film their own clips and want regular content without building a team. One login per customer."],
+      ["What do I do myself?", "You film your clips with the script and filming guide and upload them. Editing, captions and planning happen in SAM Studio."],
+      ["Who publishes the videos?", "You connect your page once and plan the posts in the calendar. SAM Studio then posts them at the scheduled time."],
+      ["Which platforms work?", "Instagram, YouTube Shorts, Facebook and Telegram. TikTok and Threads are not available yet."],
+      ["What is different on Facebook and Telegram?", "There you get edits, captions and scheduled posts. Comment warm-up, story sets and cover / thumbnail are only for Instagram and YouTube."],
+      ["Can I try it first?", "Yes. The <a href=\"https://team.samfoundation.tech/sample\" target=\"_blank\" rel=\"noopener\">free sample</a> runs without sign-in, and we edit a free test reel for you in under 12 hours (working days)."],
+      ["What if I want to hand over everything?", "Then our <a href=\"/services/social-media/\">full-care packages from €490 / month</a> fit: our team plans and looks after everything."]
+    ],
+    close: "Close", tm: "Test mode: no real payment", coh: "Almost there",
+    coe: "Your e-mail (your sign-in details go there)", con: "Name (optional)",
+    coc: "<span class=\"draft\">DRAFT</span>I agree to the terms and have read the information on my right of withdrawal.",
+    cob: "Continue to secure payment", busy: "One moment …",
+    conote: "Monthly subscription. You pay in the next step, securely through Stripe.", comsg: "Rather ask a question first? Message us.",
+    cancelled: "The payment was cancelled. Your plan is still set, you can continue any time.",
+    okh: "Thank you! Your payment arrived.", okchk: "We are checking your payment …", okchkh: "One moment …",
+    okp: "Your sign-in details come by e-mail. Then sign in here:", oklogin: "Open SAM Studio", okmanage: "Manage or cancel subscription",
+    okwaith: "Almost done", okwait: "Your payment is still being confirmed. You get an e-mail as soon as your access is ready.",
+    err: {
+      email: "Please enter a valid e-mail address.", consent: "Please confirm the terms.",
+      platforms: "Please pick at least one available platform.", videos: "This number of videos is not available. Please pick again.",
+      stories: "This story choice is not available. Please pick again.", stories_platform: "Story sets are only available with Instagram or YouTube.",
+      price: function (p) { return "The price for this plan is now €" + p + " per month. Please check it and confirm again."; },
+      limit: "Too many tries. Please wait a moment and try again.",
+      closed: "Online payment is not open right now. Message us and we start your plan directly.",
+      failed: "That did not work. Please try again or message us.",
+      net: "No connection. Please check your internet and try again."
+    }
   }
 };
 var LANG = (function () { var q = (location.search.match(/[?&]lang=(de|en)/) || [])[1]; if (q) return q; try { return localStorage.getItem("sf-plan-lang") || "de"; } catch (e) { return "de"; } })();
@@ -252,16 +491,26 @@ var LANG = (function () { var q = (location.search.match(/[?&]lang=(de|en)/) || 
 /* ===== CONFIG: Sam, change prices here (euro per month, no VAT: §19 UStG) ===== */
 var CONFIG = {
   contact: "https://m.me/1322082717660422",
+  // Shop server that makes the Stripe Checkout (contract: POST /api/shop/studio/checkout, GET /api/shop/studio/order/{sid}).
+  // Empty = online payment closed: the pay button explains it and offers Messenger. The server recalculates every price itself.
+  shopApi: "",
+  testMode: true,                           // shows "Test mode: no real payment" in the pay step; set false only when Sam goes live
+  count: false,                             // anonymous step counting (no cookie, no id) to shopApi + /api/shop/studio/step
+  terms: "draft-2026-12-29",                // version label of the consent text the buyer saw (DRAFT until the lawyer has checked it)
+  sample: "https://team.samfoundation.tech/sample",
+  login: "https://team.samfoundation.tech/studio",
+  // lite = edits, captions and scheduled posts only (no warm-up, story sets, cover). off = cannot be bought yet.
   platforms: [
-    { id: "ig", name: "Instagram" }, { id: "tt", name: "TikTok" }, { id: "fb", name: "Facebook" },
-    { id: "yt", name: "YouTube Shorts" }, { id: "tg", name: "Telegram" }, { id: "th", name: "Threads" }
+    { id: "ig", name: "Instagram" }, { id: "yt", name: "YouTube Shorts" },
+    { id: "fb", name: "Facebook", lite: true }, { id: "tg", name: "Telegram", lite: true },
+    { id: "tt", name: "TikTok", off: true }, { id: "th", name: "Threads", off: true }
   ],
   videoSteps: [8, 12, 16, 20, 30],          // slider positions; 30 = "every day"
   video: { 8: 79, 12: 119, 16: 149, 20: 189, 30: 298 },
   storySteps: [8, 16],
-  story: { 0: 0, 8: 100, 16: 180 },          // counted once, not per platform
+  story: { 0: 0, 8: 100, 16: 180 },          // counted once, not per platform; only with Instagram or YouTube
   extraPlatform: 0.33,                      // each extra platform: +33% of the VIDEO price
-  giftShare: 0.05,                          // brain-project token gift: 5% of the monthly price, rounded down to 5 €, at least 5 €
+  giftShare: 0.05,                          // SAM AI credit gift: 5% of the monthly price, rounded down to 5 €, at least 5 €
   // ready plans: the price always comes from the formula above (no fixed or strike-through prices)
   plans: [
     { n: 1, p: 1, v: 16, s: 0 },
@@ -275,7 +524,26 @@ var CONFIG = {
 (function () {
   var C = CONFIG, $ = function (id) { return document.getElementById(id); };
   var fa = function (n) { return Math.round(n).toLocaleString(LANG === "de" ? "de-DE" : "en-US"); };
+  var QS = new URLSearchParams(location.search);
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // the shop address can be swapped with ?api= ONLY on a developer's own machine (tests, preview)
+  var API = ((LOCAL && QS.get("api")) || C.shopApi || "").replace(/\/+$/, "");
   var st = { plats: ["ig"], v: 2, story: false, s: 8 };
+  var over = null; // { key, price }: the server's price when it differed from the page
+
+  function plat(id) { return C.platforms.filter(function (x) { return x.id === id; })[0]; }
+  function full() { return st.plats.some(function (id) { return !plat(id).lite; }); }
+  // the chosen plan survives the trip to the payment page and back (this tab only)
+  try {
+    var sv = JSON.parse(sessionStorage.getItem("sf-plan-state") || "null");
+    if (sv && Array.isArray(sv.plats)) {
+      var ok = sv.plats.filter(function (id, i) { var p = plat(id); return p && !p.off && sv.plats.indexOf(id) === i; });
+      if (ok.length) st.plats = ok;
+      if (C.videoSteps[sv.v] !== undefined) st.v = +sv.v;
+      if (C.storySteps.indexOf(sv.s) > -1) st.s = sv.s;
+      st.story = !!sv.story;
+    }
+  } catch (e) {}
 
   // round to a price that ends in 8 or 9 (nearest)
   function nice(x) {
@@ -286,11 +554,24 @@ var CONFIG = {
   function gift(pr) { return Math.max(5, Math.floor(pr * C.giftShare / 5) * 5); }
   function extra(v) { return Math.round(C.video[v] * C.extraPlatform); }
   function calc() {
-    var p = st.plats.length, v = C.videoSteps[st.v], s = st.story ? st.s : 0, pr = price(p, v, s), plan = null;
+    var p = st.plats.length, v = C.videoSteps[st.v], s = st.story && full() ? st.s : 0, pr = price(p, v, s), plan = null;
     C.plans.forEach(function (x) { if (x.p === p && x.v === v && x.s === s) plan = x; });
-    return { p: p, v: v, s: s, price: pr, gift: gift(pr), plan: plan };
+    return { p: p, v: v, s: s, price: pr, gift: gift(pr), plan: plan, key: st.plats.slice().sort().join("+") + "/" + v + "/" + s };
   }
 
+  // anonymous counting of the steps, so we see where people stop: no cookie, no id, each step once per page view
+  var seen = {}, utm = {};
+  try {
+    utm = JSON.parse(sessionStorage.getItem("sf-plan-utm") || "{}") || {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { var v = QS.get(k); if (v) utm[k] = v.slice(0, 100); });
+    if (Object.keys(utm).length && !utm.landing) utm.landing = location.pathname;
+    sessionStorage.setItem("sf-plan-utm", JSON.stringify(utm));
+  } catch (e) {}
+  function track(step) {
+    if (seen[step]) return; seen[step] = 1;
+    if (!C.count || !API || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(API + "/api/shop/studio/step", new Blob([JSON.stringify({ step: step, lang: LANG, src: utm.utm_source || "" })], { type: "text/plain" })); } catch (e) {}
+  }
 
   function L() { return T[LANG]; }
   function statics() {
@@ -299,6 +580,9 @@ var CONFIG = {
     [].forEach.call(document.querySelectorAll("[data-th]"), function (e) { e.innerHTML = t[e.getAttribute("data-th")]; });
     [].forEach.call(document.querySelectorAll("[data-ta]"), function (e) { e.setAttribute("aria-label", t[e.getAttribute("data-ta")]); });
     [].forEach.call(document.querySelectorAll(".lng button"), function (b) { b.setAttribute("aria-pressed", b.dataset.l === LANG); });
+    $("plats").innerHTML = C.platforms.map(function (x) {
+      return '<button type="button" class="chip" data-id="' + x.id + '" aria-pressed="false"' + (x.off ? " disabled" : "") + '><svg><use href="#p-' + x.id + '"/></svg>' + x.name + (x.off ? " <small>" + t.off + "</small>" : "") + "</button>";
+    }).join("");
     $("ticks").innerHTML = C.videoSteps.map(function (v, i) {
       return '<button type="button" data-i="' + i + '">' + fa(v) + (v === 30 ? "<small>" + t.daily + "</small>" : "") + "</button>";
     }).join("");
@@ -313,10 +597,23 @@ var CONFIG = {
         '<span class="pp">' + t.eur(fa(pr)) + "</span>" +
         '<span class="g">+ ' + t.eur(fa(gift(pr))) + " " + t.gift + "</span></button>";
     }).join("") + '<div class="plan custom"><span class="n">' + t.customN + "</span><h3>" + t.customH + '</h3><span class="spec">' + t.customS + '</span><a href="' + C.contact + '" target="_blank" rel="noopener">' + t.customA + "</a></div>";
+    $("feat").innerHTML = t.feats.map(function (f, i) {
+      return '<div class="rv' + (revealed ? " in" : "") + '" style="--i:' + (i % 3) + '"><i>' + (i + 1) + "</i><h3>" + f[0] + "</h3><p>" + f[1] + "</p></div>";
+    }).join("");
+    $("faq").innerHTML = t.faq.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("");
+    $("sample").href = C.sample;
+    $("cotm").hidden = !C.testMode;
+    $("cobt").textContent = t.cob;
+    watch();
   }
-  $("plats").innerHTML = C.platforms.map(function (x) {
-    return '<button type="button" class="chip" data-id="' + x.id + '" aria-pressed="false"><svg><use href="#p-' + x.id + '"/></svg>' + x.name + "</button>";
-  }).join("");
+  // cards rise in when they come into view
+  var revealed = false, io = null;
+  function watch() {
+    var els = document.querySelectorAll(".rv:not(.in)");
+    if (!("IntersectionObserver" in window)) { [].forEach.call(els, function (e) { e.classList.add("in"); }); return; }
+    if (!io) io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); revealed = true; } }); }, { rootMargin: "0px 0px -8% 0px" });
+    [].forEach.call(els, function (e) { io.observe(e); });
+  }
   statics();
 
   var shown = 0, raf = 0, lastInc = "";
@@ -330,54 +627,141 @@ var CONFIG = {
     })(t0);
   }
   function sum(r) { var t = L(); return r.p + " " + (r.p > 1 ? t.platN : t.plat1) + ", " + r.v + " " + t.videos + (r.s ? ", " + r.s + " " + t.stories : ""); }
+  function names(lite) { return st.plats.filter(function (id) { return !!plat(id).lite === lite; }).map(function (id) { return plat(id).name; }); }
+  function money(n) { return LANG === "de" ? fa(n) + " €" : "€" + fa(n); }
   function render() {
-    var r = calc(), t = L();
+    var r = calc(), t = L(), can = full();
     [].forEach.call($("plats").children, function (b) { b.setAttribute("aria-pressed", st.plats.indexOf(b.dataset.id) > -1); });
     var inp = $("vid"); inp.value = st.v; inp.style.setProperty("--p", (st.v / 4 * 100) + "%");
     inp.setAttribute("aria-valuetext", t.vtext(r.v));
     [].forEach.call($("ticks").children, function (b, i) { b.classList.toggle("on", i === st.v); });
-    $("st").setAttribute("aria-checked", st.story); $("stn").hidden = !st.story;
+    // story sets exist only for Instagram and YouTube: without one of them the switch is off and says why
+    $("st").disabled = !can; $("st").setAttribute("aria-checked", st.story && can); $("stn").hidden = !(st.story && can);
+    $("s3h").textContent = can ? t.s3h : t.s3off;
     [].forEach.call($("stn").children, function (b) { b.setAttribute("aria-pressed", +b.dataset.s === st.s); });
     tween(r.price);
     $("xp").textContent = t.xp(fa(extra(r.v)), r.v);
     $("per").textContent = sum(r) + (r.plan ? ", " + t.plan + " " + r.plan.n : "");
     $("gift").textContent = t.eur(fa(r.gift));
-    var names = st.plats.map(function (id) { return C.platforms.filter(function (x) { return x.id === id; })[0].name; });
-    var inc = [t.inc(fa(r.v), names.join(", "), r.v === 30), t.inc2];
-    if (r.s) inc.push(t.inc3(fa(r.s)));
-    inc.push(t.inc4(fa(r.gift)));
-    var html = inc.map(function (t) { return "<li" + (lastInc && lastInc.indexOf(t) < 0 ? ' class="new"' : "") + ">" + t + "</li>"; }).join("");
-    lastInc = inc.join("|"); $("inc").innerHTML = html;
+    var nf = names(false), nl = names(true), inc = [];
+    if (nf.length) inc.push([t.inc(fa(r.v), nf.join(", "), r.v === 30), ""]);
+    if (nl.length) inc.push([t.incLite(fa(r.v), nl.join(", "), !nf.length), "less"]);
+    inc.push([t.inc2, ""]);
+    if (r.s) inc.push([t.inc3(fa(r.s)), ""]);
+    inc.push([t.inc4(fa(r.gift)), ""]);
+    var html = inc.map(function (x) { return '<li class="' + x[1] + (lastInc && lastInc.indexOf(x[0]) < 0 ? " new" : "") + '">' + x[0] + "</li>"; }).join("");
+    lastInc = inc.map(function (x) { return x[0]; }).join("|"); $("inc").innerHTML = html;
     [].forEach.call($("plans").querySelectorAll(".plan[data-i]"), function (b) { b.classList.toggle("on", r.plan && +b.dataset.i === C.plans.indexOf(r.plan)); });
-    var msg = t.msg(names.join(", "), r.v, r.s, r.price);
-    var href = C.contact + "?text=" + encodeURIComponent(msg);
-    $("cta").href = href; $("bcta").href = href;
-    $("bp").innerHTML = (LANG === "de" ? fa(r.price) + " €" : "€" + fa(r.price)) + "<span>" + t.perMonth + "</span>";
+    var all = st.plats.map(function (id) { return plat(id).name; }).join(", ");
+    $("comsg").href = C.contact + "?text=" + encodeURIComponent(t.msg(all, r.v, r.s, r.price));
+    $("bp").innerHTML = money(r.price) + "<span>" + t.perMonth + "</span>";
     $("bs").textContent = sum(r);
+    var pay = over && over.key === r.key ? over.price : r.price;
+    $("cop").textContent = money(pay) + t.perMonth; $("cos").textContent = all + ", " + r.v + " " + t.videos + (r.s ? ", " + r.s + " " + t.stories : "");
+    try { sessionStorage.setItem("sf-plan-state", JSON.stringify(st)); } catch (e) {}
   }
+  function touched() { $("back").hidden = true; track("change"); }
 
   $("plats").addEventListener("click", function (e) {
-    var b = e.target.closest(".chip"); if (!b) return; var id = b.dataset.id, i = st.plats.indexOf(id);
+    var b = e.target.closest(".chip"); if (!b || b.disabled) return; var id = b.dataset.id, i = st.plats.indexOf(id);
     if (i > -1) { if (st.plats.length === 1) { b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); return; } st.plats.splice(i, 1); }
     else st.plats.push(id);
-    render();
+    touched(); render();
   });
-  $("vid").addEventListener("input", function () { st.v = +this.value; render(); });
-  $("ticks").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.v = +b.dataset.i; render(); } });
-  $("st").addEventListener("click", function () { st.story = !st.story; render(); });
-  $("stn").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.s = +b.dataset.s; render(); } });
+  $("vid").addEventListener("input", function () { st.v = +this.value; touched(); render(); });
+  $("ticks").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.v = +b.dataset.i; touched(); render(); } });
+  $("st").addEventListener("click", function () { if (!full()) return; st.story = !st.story; touched(); render(); });
+  $("stn").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.s = +b.dataset.s; touched(); render(); } });
   $("plans").addEventListener("click", function (e) {
     var b = e.target.closest(".plan[data-i]"); if (!b) return; var x = C.plans[+b.dataset.i];
-    var keep = st.plats.slice(0, x.p); C.platforms.forEach(function (q) { if (keep.length < x.p && keep.indexOf(q.id) < 0) keep.push(q.id); });
+    // keep the buyer's own platforms where possible; a plan with story sets needs Instagram or YouTube
+    var keep = st.plats.slice(0, x.p);
+    if (x.s && !keep.some(function (id) { return !plat(id).lite; })) { keep.unshift("ig"); keep = keep.slice(0, x.p); }
+    C.platforms.forEach(function (q) { if (!q.off && keep.length < x.p && keep.indexOf(q.id) < 0) keep.push(q.id); });
     st.plats = keep; st.v = C.videoSteps.indexOf(x.v); st.story = x.s > 0; if (x.s) st.s = x.s;
-    render(); $("controls").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+    touched(); render(); $("controls").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
   });
   // phone bar: show once the price card is off screen
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { $("bar").classList.toggle("on", !es[0].isIntersecting); }).observe($("res"));
   [].forEach.call(document.querySelectorAll(".lng button"), function (b) {
     b.addEventListener("click", function () { LANG = b.dataset.l; try { localStorage.setItem("sf-plan-lang", LANG); } catch (e) {} lastInc = ""; statics(); render(); });
   });
+  $("sample").addEventListener("click", function () { track("sample"); });
+  $("comsg").addEventListener("click", function () { track("message"); });
+
+  /* ===== the step before paying: e-mail + consent, then the shop server opens Stripe Checkout ===== */
+  function show(d) { if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); }
+  function hide(d) { if (d.close) d.close(); else d.removeAttribute("open"); }
+  function fail(code, data) {
+    var t = L().err, m = t[code] || t.failed;
+    if (code === "price") {
+      var p = data && +data.price;
+      if (!(p > 0)) m = t.failed; else { over = { key: calc().key, price: p }; render(); m = t.price(fa(p)); }
+    }
+    $("coerr").textContent = m; $("coerr").hidden = false;
+    $("coe").setAttribute("aria-invalid", code === "email");
+    if (code === "email") $("coe").focus();
+  }
+  function busy(on) { $("cob").disabled = on; $("cobt").textContent = on ? L().busy : L().cob; }
+  function openPay() { $("coerr").hidden = true; show($("co")); track("open"); setTimeout(function () { $("coe").focus(); }, 50); }
+  $("cta").addEventListener("click", openPay);
+  $("bcta").addEventListener("click", openPay);
+  $("cox").addEventListener("click", function () { hide($("co")); });
+  $("co").addEventListener("click", function (e) { if (e.target === this) hide(this); });
+  $("coe").addEventListener("change", function () { if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.value.trim())) track("email"); });
+  $("cof").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = calc(), email = $("coe").value.trim(), name = $("con").value.trim();
+    $("coerr").hidden = true; $("coe").removeAttribute("aria-invalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("email");
+    if (!$("coc").checked) return fail("consent");
+    if (!API) return fail("closed");
+    // the price is sent only so the server can notice a difference; the server always calculates it itself
+    var body = { platforms: st.plats.slice(), videos: r.v, stories: r.s, email: email, lang: LANG, consent: true, terms: C.terms,
+      price: over && over.key === r.key ? over.price : r.price, back: location.origin + location.pathname };
+    if (name) body.name = name;
+    if (Object.keys(utm).length) body.utm = utm;
+    busy(true);
+    fetch(API + "/api/shop/studio/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { s: res.status, j: j || {} }; }); })
+      .then(function (o) {
+        var u = String(o.j.url || "");
+        if (o.s === 200 && (/^https:\/\//.test(u) || (LOCAL && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(u)))) { track("pay"); location.href = u; return; }
+        busy(false);
+        fail(o.s === 400 ? o.j.error : o.s === 429 ? "limit" : o.s === 503 ? "closed" : "failed", o.j);
+      })
+      .catch(function () { busy(false); fail("net"); });
+  });
+
+  /* ===== back from Stripe: ?paid=1&sid=cs_... (thank you, after the server confirms it) or ?paid=0 (cancelled) ===== */
+  $("okx").addEventListener("click", function () { hide($("ok")); });
+  function thanks(sid) {
+    var t = L(), n = 0;
+    function set(h, p, s, login) { $("okh").textContent = h; $("okp").textContent = p; $("oks").textContent = s || ""; $("okl").hidden = !login; if (login) $("okl").href = login; }
+    set(t.okchkh, t.okchk); show($("ok"));
+    (function ask() {
+      n++;
+      fetch(API + "/api/shop/studio/order/" + encodeURIComponent(sid))
+        .then(function (res) { return res.json(); })
+        .then(function (j) {
+          t = L();
+          if (j && j.paid) {
+            var login = /^https:\/\/team\.samfoundation\.tech\//.test(String(j.login || "")) ? j.login : C.login;
+            var names = (j.platforms || []).map(function (id) { var p = plat(id); return p ? p.name : ""; }).filter(Boolean).join(", ");
+            var s = names && j.videos ? names + ", " + (+j.videos) + " " + t.videos + (+j.stories ? ", " + (+j.stories) + " " + t.stories : "") + (+j.price ? ", " + money(+j.price) + t.perMonth : "") : "";
+            set(t.okh, t.okp, s, login); track("paid");
+            if (/^https:\/\//.test(String(j.manage || ""))) { $("okm").href = j.manage; $("okm").hidden = false; }
+          } else if (n < 5) setTimeout(ask, 3000); else set(t.okwaith, t.okwait);
+        })
+        .catch(function () { if (n < 5) setTimeout(ask, 3000); else set(L().okwaith, L().okwait); });
+    })();
+  }
+  var paid = QS.get("paid"), sid = QS.get("sid") || "";
+  if (paid !== null && history.replaceState) { QS.delete("paid"); QS.delete("sid"); var rest = QS.toString(); history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash); }
   render();
+  track("view");
+  if (paid === "1" && API && /^cs_[A-Za-z0-9_]{1,200}$/.test(sid)) thanks(sid);
+  else if (paid === "0") { $("back").hidden = false; track("cancelled"); }
 })();
 </script>
 </body>
