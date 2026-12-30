@@ -62,6 +62,10 @@ export async function planCheck() {
     }
     for (const id of ["ig", "yt", "fb", "tg"]) must(await page.locator(`.chip[data-id=${id}]`).isEnabled(), `${id} must be selectable`);
     must(/Warm-up/.test(await page.locator(".pnote").first().innerText()), "the Facebook / Telegram note is missing");
+    // the DM bot is only announced: no price, no date, nothing to press
+    const soon = page.locator("#soon");
+    must(/Bald verfügbar/.test(await soon.innerText()) && /DM-Bot/.test(await soon.innerText()), "the DM bot 'bald verfügbar' note is missing");
+    must(!/€|\d/.test(await soon.innerText()) && (await soon.locator("a,button").count()) === 0, "the DM bot note must have no price, date or button");
     must(/VIP-Schnitt/.test(await page.locator("[data-th=vip]").innerText()) && /extra/.test(await page.locator("[data-th=vip]").innerText()), "the VIP note is missing");
     // 2. Facebook alone: no story sets, and the list says what is not included
     await page.click(".chip[data-id=ig]"); // cannot remove the last one

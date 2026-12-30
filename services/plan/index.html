@@ -94,7 +94,7 @@ html[lang=de] .price .now .e1,html[lang=en] .price .now .e2{display:none}
 .btn svg{width:18px;height:18px}
 .note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:10px}
 
-section.plans{padding:56px 0 30px}
+section.plans{padding:56px 16px 30px}
 section.plans h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-align:center}
 section.plans .lead{text-align:center;margin-bottom:24px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -175,7 +175,7 @@ footer a{color:var(--mut)}
 @keyframes fl{0%{opacity:.5}4%,30%{opacity:1}34%,100%{opacity:.5}}
 
 /* what is inside + questions */
-section.more{padding:56px 0 0}
+section.more{padding:56px 16px 0}
 section.more:last-of-type{padding-bottom:40px}
 section.more h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-align:center}
 section.more .lead{text-align:center;margin-bottom:24px}
@@ -184,6 +184,10 @@ section.more .lead{text-align:center;margin-bottom:24px}
 .feat i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(254,199,2,.12);color:var(--acc);font-style:normal;font-weight:800;font-size:13px;margin-bottom:10px}
 .feat h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
 .feat p{color:var(--mut);font-size:14px}
+.soon{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:18px 20px;border-radius:18px;border:1px dashed rgba(254,199,2,.45);background:rgba(254,199,2,.04)}
+.soon .stag{flex:none;font-size:11px;font-weight:800;color:var(--acc);border:1px solid rgba(254,199,2,.5);padding:2px 9px;border-radius:99px;margin-top:3px;white-space:nowrap}
+.soon h3{font-size:16.5px;font-weight:800;margin-bottom:2px}
+.soon p{color:var(--mut);font-size:14px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--i,0)*70ms)}
 .rv.in{opacity:1;transform:none}
 .faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
@@ -308,6 +312,7 @@ dialog.co[open]{animation:rise .3s}
   <h2 id="fh" data-t="fh"></h2>
   <p class="lead" data-t="fl"></p>
   <div class="feat" id="feat"></div>
+  <div class="soon rv" id="soon"><span class="stag" data-t="soonT"></span><div><h3 data-t="soonH"></h3><p data-t="soonP"></p></div></div>
 </section>
 
 <section class="more wrap" aria-labelledby="qh">
@@ -390,9 +395,10 @@ var T = {
       ["Kommentar-Warm-up", "Tägliche Kommentare für Instagram und YouTube, die du selbst postest."],
       ["Statistik und Monatsbericht", "Du siehst jeden Monat, was gelaufen ist. Dazu 13 Anleitungsvideos und Hilfe-Tickets."]
     ],
+    soonT: "Bald verfügbar", soonH: "DM-Bot", soonP: "Automatische Antworten auf Direktnachrichten auf deiner Seite. Noch nicht buchbar.",
     qh: "Häufige Fragen",
     faq: [
-      ["Für wen ist SAM Studio?", "Für Inhaber kleiner Unternehmen, Coaches und Creator, die ihre Clips selbst filmen und regelmäßig Content wollen, ohne ein Team aufzubauen. Ein Login pro Kunde."],
+      ["Für wen ist SAM Studio?", "Für alle, die ihr Social Media einfacher aufbauen wollen: Privatpersonen, Creator, Coaches und Unternehmen. Du filmst deine Clips selbst, SAM Studio hilft dir vom Skript bis zum geplanten Post. Ein Login pro Kunde."],
       ["Was mache ich selbst?", "Du filmst deine Clips nach Skript und Drehanleitung und lädst sie hoch. Schnitt, Caption und Planung laufen in SAM Studio."],
       ["Wer veröffentlicht die Videos?", "Du verbindest deine Seite einmal und planst die Posts im Kalender. SAM Studio postet sie dann zur geplanten Zeit."],
       ["Welche Plattformen gehen?", "Instagram, YouTube Shorts, Facebook und Telegram. TikTok und Threads sind noch nicht buchbar."],
@@ -459,9 +465,10 @@ var T = {
       ["Comment warm-up", "Daily comments for Instagram and YouTube that you post yourself."],
       ["Statistics and monthly report", "See every month what happened. Plus 13 guide videos and help tickets."]
     ],
+    soonT: "Coming soon", soonH: "DM bot", soonP: "Automatic replies to direct messages on your page. Not available yet.",
     qh: "Common questions",
     faq: [
-      ["Who is SAM Studio for?", "For owners of small businesses, coaches and creators who film their own clips and want regular content without building a team. One login per customer."],
+      ["Who is SAM Studio for?", "For everyone who wants an easier way to build their social media: private persons, creators, coaches and businesses. You film your own clips, SAM Studio helps you from the script to the scheduled post. One login per customer."],
       ["What do I do myself?", "You film your clips with the script and filming guide and upload them. Editing, captions and planning happen in SAM Studio."],
       ["Who publishes the videos?", "You connect your page once and plan the posts in the calendar. SAM Studio then posts them at the scheduled time."],
       ["Which platforms work?", "Instagram, YouTube Shorts, Facebook and Telegram. TikTok and Threads are not available yet."],
