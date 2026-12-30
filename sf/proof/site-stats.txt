@@ -6,7 +6,7 @@
   "2026-12-29"
  ],
  "source": "Meta insights of our own page (real numbers, nothing estimated)",
- "followers_total": 18849,
+ "followers_total": 18855,
  "totals_28d": {
   "follows": 7031,
   "visits": 31197
