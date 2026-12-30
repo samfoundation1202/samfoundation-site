@@ -1,3 +1,7 @@
+## 2026-12-30 (Sam in chat): /Hooks/ shows the first viewer quote
+- What: card in "What creators are saying" with a public Facebook comment of 27.12 (17k views in 12 hours after copying our snow reel). Name shortened to "Russel L.", no photo, no profile link, slang cut and marked with […], source, date and "not checked by us".
+- Why: Sam wants the comment on the site; without the person's OK only a shortened public quote is allowed (kb/projects/testimonials.md). With an OK: full name and photo can follow. If the person objects: remove the figure.pquote block.
+
 ## 2026-12-29 night (DM-bot chat, Sam "4. ok"): privacy policy s.7, YouTube
 - What: new point "Our own YouTube channel only": search of public videos, analysis comments under other creators' videos (max 3 a day, each text approved first), one first comment under our own new videos; search data deleted after 30 days. The sentence "nothing is posted automatically" now speaks only about replies, because the first comment is posted without a click.
 - Why: the published text must match what the bot does before Google is told about the new use.
