@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "page": "Sam Foundation (Facebook)",
  "range": [
-  "2026-12-02",
-  "2026-12-29"
+  "2026-12-03",
+  "2026-12-30"
  ],
  "source": "Meta insights of our own page (real numbers, nothing estimated)",
- "followers_total": 18855,
+ "followers_total": 19045,
  "totals_28d": {
-  "follows": 7031,
-  "visits": 31197
+  "follows": 6596,
+  "visits": 28412
  },
  "totals_7d": {
-  "follows": 747,
-  "visits": 3312
+  "follows": 895,
+  "visits": 3750
  },
  "prev_7d": {
-  "follows": 575,
-  "visits": 3037
+  "follows": 477,
+  "visits": 2442
  },
  "best_day": {
   "date": "2026-12-06",
@@ -25,11 +25,6 @@
   "visits": 3207
  },
  "daily": [
-  {
-   "date": "2026-12-02",
-   "follows": 642,
-   "visits": 3520
-  },
   {
    "date": "2026-12-03",
    "follows": 679,
@@ -164,6 +159,11 @@
    "date": "2026-12-29",
    "follows": 137,
    "visits": 589
+  },
+  {
+   "date": "2026-12-30",
+   "follows": 207,
+   "visits": 735
   }
  ],
  "privacy": "aggregates only; never show names or profile links of followers or commenters"
