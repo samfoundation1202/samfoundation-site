@@ -45,10 +45,11 @@ export async function planCheck() {
     await page.goto(PAGE + query, { waitUntil: "load" });
     return { ctx, page, sent, steps };
   }
-  const fill = async (page, email, consent) => {
+  const fill = async (page, email, consent, start = consent) => {
     if (!(await page.locator("#co").evaluate((d) => d.open))) await page.click("#cta");
     await page.fill("#coe", email);
     await page.setChecked("#coc", consent);
+    await page.setChecked("#cost", start);
     await page.click("#cob");
   };
 
@@ -88,16 +89,23 @@ export async function planCheck() {
     await fill(page, "not-an-email", true);
     must(await page.locator("#coerr").isVisible(), "a wrong e-mail must show a message");
     await fill(page, "buyer@example.com", false);
-    must(/Bedingungen/.test(await page.locator("#coerr").innerText()), "missing consent must show a message");
+    must(/AGB/.test(await page.locator("#coerr").innerText()), "missing consent must show a message");
+    await fill(page, "buyer@example.com", true, false);
+    must(/zweite Kästchen/.test(await page.locator("#coerr").innerText()), "the second box (start before the withdrawal period ends) is needed too");
+    must(!(await page.locator("#coc").evaluate((e) => e.defaultChecked)) && !(await page.locator("#cost").evaluate((e) => e.defaultChecked)), "both boxes must start empty");
     must(sent.length === 0, "nothing may be sent before e-mail and consent are right");
     must(await page.locator("#cotm").isVisible(), "the test mode label must show");
-    must(/ENTWURF/.test(await page.locator(".ck").innerText()), "the consent text must be marked as a draft");
+    must((await page.locator(".ck a[href='/services/plan/agb/']").count()) === 1 && (await page.locator(".ck a[href='/services/plan/widerruf/']").count()) === 1, "AGB and Widerrufsbelehrung must be links in the first box");
+    must((await page.locator("#cobt").innerText()).trim() === "Zahlungspflichtig bestellen", "the order button must read 'Zahlungspflichtig bestellen'");
+    const fin = await page.locator("#cofin").innerText();
+    must(/149 € \/ Monat/.test(fin) && /monatlich kündbar zum Ende des bezahlten Monats/.test(fin) && /Gemäß § 19 UStG wird keine Umsatzsteuer berechnet/.test(fin), "plan, price, cancel rule and VAT note must stand above the button: " + fin);
+    must((await page.locator("footer a[href='/services/plan/widerrufen/']").innerText()) === "Vertrag widerrufen" && (await page.locator("footer a[href='/services/plan/kuendigen/']").innerText()) === "Verträge hier kündigen", "the two buttons must be on the plan page");
     await fill(page, "buyer@example.com", true);
     await page.waitForFunction(() => /159/.test(document.getElementById("coerr").textContent), null, { timeout: 5000 }).catch(() => {});
     const b = sent[0]?.body || {};
     must(sent[0]?.url === API + "/api/shop/studio/checkout" && sent[0]?.method === "POST", "wrong checkout address");
     must(JSON.stringify(b.platforms) === '["ig"]' && b.videos === 16 && b.stories === 0, "wrong plan in the data: " + JSON.stringify(b));
-    must(b.email === "buyer@example.com" && b.lang === "de" && b.consent === true && b.price === 149, "wrong buyer data: " + JSON.stringify(b));
+    must(b.email === "buyer@example.com" && b.lang === "de" && b.consent === true && b.start === true && b.terms === "2026-12-31" && b.price === 149, "wrong buyer data: " + JSON.stringify(b));
     must(b.back === PAGE && !("name" in b) && b.terms && b.utm?.utm_source === "instagram", "wrong back / name / terms / utm: " + JSON.stringify(b));
     // anonymous step counting: step, language and source only, each step once
     const names = steps.map((x) => x.step);
@@ -129,11 +137,12 @@ export async function planCheck() {
   // 5. back from the payment page
   {
     const { ctx, page, sent } = await open("?paid=1&sid=cs_test_abc&api=" + API, (req, n) =>
-      n === 1 ? { status: 200, body: { paid: false } } : { status: 200, body: { paid: true, platforms: ["ig", "fb"], videos: 16, stories: 0, price: 198, login: "https://team.samfoundation.tech/studio", manage: "https://billing.stripe.com/p/session/test_1" } });
+      n === 1 ? { status: 200, body: { paid: false } } : { status: 200, body: { paid: true, platforms: ["ig", "fb"], videos: 16, stories: 0, price: 198, number: "S-12", login: "https://team.samfoundation.tech/studio", manage: "https://billing.stripe.com/p/session/test_1" } });
     await page.waitForSelector("#okl:not([hidden])", { timeout: 9000 }).catch(() => {});
     must(sent[0]?.url === API + "/api/shop/studio/order/cs_test_abc", "wrong order address");
     must((await page.locator("#okl").getAttribute("href")) === "https://team.samfoundation.tech/studio", "the thank-you step must link to the sign-in");
     must((await page.locator("#okm").getAttribute("href")) === "https://billing.stripe.com/p/session/test_1", "the thank-you step must offer manage / cancel");
+    must(/S-12/.test(await page.locator("#okn").innerText()), "the thank-you step must show the order number");
     must(!/paid=|sid=/.test(page.url()), "paid and sid must leave the address bar");
     await ctx.close();
     // back from paying WITHOUT ?api= in the address (the shop server sends the buyer to the plain page): same tab still knows it
@@ -151,6 +160,82 @@ export async function planCheck() {
     must(await no.page.locator("#back").isVisible(), "a cancelled payment must show a note");
     must(no.sent.length === 0, "a cancelled payment must not call the server");
     await no.ctx.close();
+  }
+
+  // 6. the legal pages and the two forms (no sign-in)
+  const BASE = PAGE.replace("services/plan/", "");
+  {
+    const { ctx, page } = await open("", () => ({ status: 500, body: {} }));
+    for (const [dir, word] of [["agb", "Allgemeine Geschäftsbedingungen für SAM Studio"], ["widerruf", "Muster-Widerrufsformular"]]) {
+      await page.goto(BASE + "services/plan/" + dir + "/", { waitUntil: "load" });
+      must((await page.locator("main").innerText()).includes(word), dir + " page: text is missing");
+      must((await page.locator("footer a[href='/services/plan/widerrufen/']").count()) === 1 && (await page.locator("footer a[href='/services/plan/kuendigen/']").count()) === 1, dir + " page: the two buttons are missing in the footer");
+    }
+    // the built pages must hold the source texts word for word
+    const norm = (t) => t.replace(/\s+/g, " ").trim();
+    for (const dir of ["agb", "widerruf"]) {
+      await page.goto(BASE + "services/plan/" + dir + "/", { waitUntil: "load" });
+      const shown = norm(await page.locator("main").innerText());
+      for (const line of fs.readFileSync(path.join(ROOT, ".site", "plan-legal", dir + ".md"), "utf8").split("\n")) {
+        const l = norm(line.replace(/\*\*/g, "").replace(/^- /, ""));
+        if (l && !shown.includes(l)) { must(false, dir + " page differs from its source text: " + l.slice(0, 60)); break; }
+      }
+    }
+    await ctx.close();
+  }
+  {
+    // withdrawal: checked, sent, confirmed with date and time
+    const { ctx, page, sent } = await open("", () => ({ status: 200, body: { ok: true, ref: "w-abc", at: "2027-01-02T10:15:30Z", mail: true } }));
+    await page.goto(BASE + "services/plan/widerrufen/?api=" + API, { waitUntil: "load" });
+    must((await page.locator("#go").innerText()).trim() === "Widerruf bestätigen", "withdraw button must read 'Widerruf bestätigen'");
+    await page.click("#go");
+    must(await page.locator("#err").isVisible() && sent.length === 0, "withdraw: empty form must not be sent");
+    await page.fill("#name", "Test Person"); await page.fill("#email", "buyer@example.com"); await page.fill("#order", "S-12");
+    await page.click("#go");
+    await page.waitForSelector("#done:not([hidden])", { timeout: 5000 }).catch(() => {});
+    const b = sent[0]?.body || {};
+    must(sent[0]?.url === API + "/api/shop/studio/withdraw" && b.name === "Test Person" && b.email === "buyer@example.com" && b.order === "S-12" && b.lang === "de", "withdraw: wrong data " + JSON.stringify(b));
+    const done = await page.locator("#done").innerText();
+    must(/2\. Januar 2027/.test(done) && /11:15:30/.test(done) && /w-abc/.test(done) && /S-12/.test(done), "withdraw: confirmation must show content, date and time: " + done.replace(/\n/g, " | "));
+    await ctx.close();
+    // server down: the notice is never blocked, a ready e-mail is offered
+    const down = await open("", () => ({ status: 500, body: {} }));
+    await down.page.goto(BASE + "services/plan/widerrufen/?api=" + API, { waitUntil: "load" });
+    await down.page.fill("#name", "Test Person"); await down.page.fill("#email", "buyer@example.com"); await down.page.fill("#order", "S-12");
+    await down.page.click("#go");
+    await down.page.waitForSelector("#alt:not([hidden])", { timeout: 5000 }).catch(() => {});
+    must(/^mailto:sayed@samfoundation\.tech\?subject=Widerruf/.test((await down.page.locator("#altm").getAttribute("href")) || ""), "withdraw: server down must offer a ready e-mail");
+    await down.ctx.close();
+  }
+  {
+    // cancellation: ordinary by default, reason only for 'cause', confirmation with end date, 'why' only afterwards
+    const { ctx, page, sent } = await open("", (req) => /\/why$/.test(req.url()) ? { status: 204, body: {} } : { status: 200, body: { ok: true, id: 7, token: "tok", ref: "tok", at: "2027-01-02T10:15:30Z", end: "2027-01-31", mail: false } });
+    await page.goto(BASE + "services/plan/kuendigen/?api=" + API, { waitUntil: "load" });
+    must((await page.locator("#go").innerText()).trim() === "jetzt kündigen", "cancel button must read 'jetzt kündigen'");
+    must(await page.locator("#why").isHidden(), "cancel: the question why must not show before the notice is sent");
+    must(await page.locator("#reasonbox").isHidden(), "cancel: the reason field shows only for an important reason");
+    await page.check("input[name=kind][value=cause]");
+    await page.fill("#name", "Test Person"); await page.fill("#email", "buyer@example.com");
+    await page.click("#go");
+    must(await page.locator("#err").isVisible() && sent.length === 0, "cancel: an important reason needs its reason");
+    await page.check("input[name=kind][value=ordinary]");
+    await page.click("#go");
+    await page.waitForSelector("#done:not([hidden])", { timeout: 5000 }).catch(() => {});
+    const b = sent[0]?.body || {};
+    must(sent[0]?.url === API + "/api/shop/studio/cancel" && b.kind === "ordinary" && b.end === "earliest" && b.contract === "SAM Studio" && !("reason" in b), "cancel: wrong data " + JSON.stringify(b));
+    const done = await page.locator("#done").innerText();
+    must(/31\. Januar 2027/.test(done) && /11:15:30/.test(done) && /speichere oder drucke/.test(done), "cancel: confirmation must show end date, time and the save note when no mail went out: " + done.replace(/\n/g, " | "));
+    await page.check("input[name=why][value=price]"); await page.click("#wgo");
+    await page.waitForSelector("#wok:not([hidden])", { timeout: 5000 }).catch(() => {});
+    must(sent[1]?.url === API + "/api/shop/studio/cancel/why" && sent[1]?.body?.why === "price" && sent[1]?.body?.ref === "tok", "cancel: wrong 'why' data " + JSON.stringify(sent[1]?.body));
+    await ctx.close();
+    // no shop address at all: still a ready e-mail
+    const none = await open("", () => ({ status: 500, body: {} }));
+    await none.page.goto(BASE + "services/plan/kuendigen/", { waitUntil: "load" });
+    await none.page.fill("#name", "Test Person"); await none.page.fill("#email", "buyer@example.com");
+    await none.page.click("#go");
+    must(/^mailto:sayed@samfoundation\.tech\?subject=K/.test((await none.page.locator("#altm").getAttribute("href")) || "") && none.sent.length === 0, "cancel: without a shop address a ready e-mail must be offered");
+    await none.ctx.close();
   }
 
   await browser.close();

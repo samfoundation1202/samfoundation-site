@@ -221,6 +221,13 @@ dialog.co[open]{animation:rise .3s}
 .co .note a{color:var(--acc)}
 .co .note a[hidden]{display:none}
 .btn[disabled]{opacity:.6;cursor:wait}
+.co .ck a{color:var(--acc)}
+.cofin{list-style:none;margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;color:var(--mut);display:grid;gap:4px}
+.cofin li:first-child{color:#fff;font-weight:700}
+.cofin+.btn{margin-top:12px}
+.lbtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.lbtn a{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--sf-text,#ededed);font-weight:800;font-size:14px;text-decoration:none;transition:border-color .2s}
+.lbtn a:hover{border-color:var(--acc)}
 .draft{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--acc);border:1px solid rgba(254,199,2,.5);padding:0 6px;border-radius:6px;margin-right:6px}
 .bar button{margin-left:auto;padding:12px 18px;border-radius:12px;background:var(--acc);color:#111;font-weight:900;border:0;white-space:nowrap}
 
@@ -334,8 +341,10 @@ dialog.co[open]{animation:rise .3s}
     <label for="con" data-t="con"></label>
     <input id="con" type="text" autocomplete="name" maxlength="100">
     <label class="ck"><input type="checkbox" id="coc"><span data-th="coc"></span></label>
+    <label class="ck"><input type="checkbox" id="cost"><span data-t="cost"></span></label>
     <p class="err" id="coerr" role="alert" hidden></p>
-    <button class="btn" id="cob" type="submit"><span id="cobt"></span> <svg><use href="#i-arr"/></svg></button>
+    <ul class="cofin" id="cofin"></ul>
+    <button class="btn" id="cob" type="submit"><span id="cobt"></span></button>
     <p class="note" data-t="conote"></p>
     <p class="note"><a id="comsg" target="_blank" rel="noopener" data-t="comsg"></a></p>
   </form>
@@ -347,12 +356,16 @@ dialog.co[open]{animation:rise .3s}
     <h2 id="okh"></h2>
     <p class="cosum" id="okp"></p>
     <p class="cosum" id="oks" style="margin-top:8px"></p>
+    <p class="cosum" id="okn" style="margin-top:8px" hidden></p>
     <a class="btn" id="okl" hidden rel="noopener"><span data-t="oklogin"></span> <svg><use href="#i-arr"/></svg></a>
     <p class="note"><a id="okm" hidden target="_blank" rel="noopener" data-t="okmanage"></a></p>
   </div>
 </dialog>
 
-<footer class="wrap"><p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy-policy/" data-t="priv"></a></p></footer>
+<footer class="wrap">
+  <div class="lbtn"><a href="/services/plan/widerrufen/">Vertrag widerrufen</a><a href="/services/plan/kuendigen/">Verträge hier kündigen</a></div>
+  <p>© 2026 Sam Foundation · <a href="/">samfoundation.tech</a> · <a href="/services/plan/agb/">AGB</a> · <a href="/services/plan/widerruf/">Widerrufsbelehrung</a> · <a href="/privacy-policy/" data-t="priv"></a> · <a href="/impressum/">Impressum</a></p>
+</footer>
 
 <script>
 /* ===== TEXTS: German is the default (clients come from Kleinanzeigen), EN via the toggle or ?lang=en ===== */
@@ -404,20 +417,24 @@ var T = {
       ["Welche Plattformen gehen?", "Instagram, YouTube Shorts, Facebook und Telegram. TikTok und Threads sind noch nicht buchbar."],
       ["Was ist bei Facebook und Telegram anders?", "Dort bekommst du Schnitt, Caption und geplante Posts. Kommentar-Warm-up, Story-Sets und Cover/Thumbnail gibt es nur für Instagram und YouTube."],
       ["Was ist ein VIP-Schnitt?", "Alle Videos im Plan sind automatische Schnitte. Wenn du für ein Video einen noch professionelleren Schnitt möchtest, bestellst du einen VIP-Schnitt. Er wird pro Video extra berechnet."],
+      ["Wie kündige ich?", "Jederzeit zum Ende des bezahlten Monats, ohne Anmeldung über <a href=\"/services/plan/kuendigen/\">Verträge hier kündigen</a>. Bis dahin behältst du den Zugang. Als Verbraucher kannst du den Vertrag außerdem 14 Tage lang <a href=\"/services/plan/widerrufen/\">widerrufen</a>."],
       ["Kann ich vorher testen?", "Ja. Die <a href=\"https://team.samfoundation.tech/sample\" target=\"_blank\" rel=\"noopener\">kostenlose Probe</a> läuft ohne Anmeldung, und wir schneiden dir ein kostenloses Test-Reel in unter 12 Stunden (an Werktagen)."],
       ["Und wenn ich alles abgeben will?", "Dann passen unsere <a href=\"/services/social-media/\">Full-Care-Pakete ab 490 € / Monat</a>: unser Team plant und betreut alles."]
     ],
     close: "Schließen", tm: "Testmodus: keine echte Zahlung", coh: "Fast geschafft",
     coe: "Deine E-Mail (dorthin kommen die Zugangsdaten)", con: "Name (optional)",
-    coc: "<span class=\"draft\">ENTWURF</span>Ich stimme den AGB zu und habe die Widerrufsbelehrung zur Kenntnis genommen.",
-    cob: "Weiter zur sicheren Zahlung", busy: "Einen Moment …",
-    conote: "Monatliches Abo. Bezahlt wird im nächsten Schritt sicher über Stripe.", comsg: "Lieber erst eine Frage stellen? Schreib uns.",
+    coc: "Ich stimme den <a href=\"/services/plan/agb/\" target=\"_blank\" rel=\"noopener\">AGB</a> zu und habe die <a href=\"/services/plan/widerruf/\" target=\"_blank\" rel=\"noopener\">Widerrufsbelehrung</a> gelesen.",
+    cost: "Ich verlange ausdrücklich, dass ihr vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich bei einem Widerruf den Anteil bezahle, der bis dahin schon erbracht wurde, und dass mein Widerrufsrecht erlischt, wenn der Vertrag vollständig erfüllt ist.",
+    cob: "Zahlungspflichtig bestellen", busy: "Einen Moment …",
+    fin2: "monatlich kündbar zum Ende des bezahlten Monats", fin3: "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet",
+    conote: "Die Zahlung läuft im nächsten Schritt sicher über Stripe.", oknum: "Deine Bestellnummer: ", comsg: "Lieber erst eine Frage stellen? Schreib uns.",
     cancelled: "Die Zahlung wurde abgebrochen. Dein Plan ist noch eingestellt, du kannst jederzeit weitermachen.",
     okh: "Danke! Deine Zahlung ist da.", okchk: "Wir prüfen deine Zahlung …", okchkh: "Einen Moment …",
     okp: "Deine Zugangsdaten kommen per E-Mail. Danach meldest du dich hier an:", oklogin: "Zu SAM Studio", okmanage: "Abo verwalten oder kündigen",
     okwaith: "Fast fertig", okwait: "Deine Zahlung wird noch bestätigt. Du bekommst eine E-Mail, sobald dein Zugang bereit ist.",
     err: {
-      email: "Bitte gib eine gültige E-Mail-Adresse ein.", consent: "Bitte bestätige die Bedingungen.",
+      email: "Bitte gib eine gültige E-Mail-Adresse ein.", consent: "Bitte bestätige die AGB und die Widerrufsbelehrung.",
+      start: "Bitte bestätige auch das zweite Kästchen, damit wir sofort beginnen dürfen.", terms: "Die Texte wurden aktualisiert. Bitte lade die Seite neu und bestätige noch einmal.",
       platforms: "Bitte wähle mindestens eine verfügbare Plattform.", videos: "Diese Videoanzahl ist nicht verfügbar. Bitte wähle neu.",
       stories: "Diese Story-Auswahl ist nicht verfügbar. Bitte wähle neu.", stories_platform: "Story-Sets gibt es nur mit Instagram oder YouTube.",
       price: function (p) { return "Der Preis für diesen Plan ist jetzt " + p + " € pro Monat. Bitte prüfe ihn und bestätige noch einmal."; },
@@ -474,20 +491,24 @@ var T = {
       ["Which platforms work?", "Instagram, YouTube Shorts, Facebook and Telegram. TikTok and Threads are not available yet."],
       ["What is different on Facebook and Telegram?", "There you get edits, captions and scheduled posts. Comment warm-up, story sets and cover / thumbnail are only for Instagram and YouTube."],
       ["What is a VIP edit?", "All videos in the plan are automatic edits. If you want an even more professional edit for a video, you order a VIP edit. It is charged separately per video."],
+      ["How do I cancel?", "Any time to the end of the paid month, without signing in, through <a href=\"/services/plan/kuendigen/\">Verträge hier kündigen</a>. You keep your access until then. As a consumer you can also <a href=\"/services/plan/widerrufen/\">withdraw from the contract</a> within 14 days."],
       ["Can I try it first?", "Yes. The <a href=\"https://team.samfoundation.tech/sample\" target=\"_blank\" rel=\"noopener\">free sample</a> runs without sign-in, and we edit a free test reel for you in under 12 hours (working days)."],
       ["What if I want to hand over everything?", "Then our <a href=\"/services/social-media/\">full-care packages from €490 / month</a> fit: our team plans and looks after everything."]
     ],
     close: "Close", tm: "Test mode: no real payment", coh: "Almost there",
     coe: "Your e-mail (your sign-in details go there)", con: "Name (optional)",
-    coc: "<span class=\"draft\">DRAFT</span>I agree to the terms and have read the information on my right of withdrawal.",
-    cob: "Continue to secure payment", busy: "One moment …",
-    conote: "Monthly subscription. You pay in the next step, securely through Stripe.", comsg: "Rather ask a question first? Message us.",
+    coc: "I agree to the <a href=\"/services/plan/agb/\" target=\"_blank\" rel=\"noopener\">terms (AGB)</a> and have read the <a href=\"/services/plan/widerruf/\" target=\"_blank\" rel=\"noopener\">withdrawal information (Widerrufsbelehrung)</a>. The German texts are the binding ones.",
+    cost: "I expressly ask you to begin the service before the withdrawal period ends. I know that if I withdraw I pay for the share already provided up to then, and that my right of withdrawal ends once the contract has been fully performed.",
+    cob: "Order with obligation to pay", busy: "One moment …",
+    fin2: "can be cancelled monthly to the end of the paid month", fin3: "No VAT is charged under § 19 UStG",
+    conote: "The payment runs in the next step, securely through Stripe.", oknum: "Your order number: ", comsg: "Rather ask a question first? Message us.",
     cancelled: "The payment was cancelled. Your plan is still set, you can continue any time.",
     okh: "Thank you! Your payment arrived.", okchk: "We are checking your payment …", okchkh: "One moment …",
     okp: "Your sign-in details come by e-mail. Then sign in here:", oklogin: "Open SAM Studio", okmanage: "Manage or cancel subscription",
     okwaith: "Almost done", okwait: "Your payment is still being confirmed. You get an e-mail as soon as your access is ready.",
     err: {
-      email: "Please enter a valid e-mail address.", consent: "Please confirm the terms.",
+      email: "Please enter a valid e-mail address.", consent: "Please confirm the terms and the withdrawal information.",
+      start: "Please also tick the second box, so that we may begin at once.", terms: "The texts were updated. Please reload the page and confirm again.",
       platforms: "Please pick at least one available platform.", videos: "This number of videos is not available. Please pick again.",
       stories: "This story choice is not available. Please pick again.", stories_platform: "Story sets are only available with Instagram or YouTube.",
       price: function (p) { return "The price for this plan is now €" + p + " per month. Please check it and confirm again."; },
@@ -508,7 +529,7 @@ var CONFIG = {
   shopApi: "",
   testMode: true,                           // shows "Test mode: no real payment" in the pay step; set false only when Sam goes live
   count: true,                              // anonymous step counting (no cookie, no id) to shopApi + /api/shop/studio/step
-  terms: "draft-2026-12-29",                // version label of the consent text the buyer saw (DRAFT until the lawyer has checked it)
+  terms: "2026-12-31",                      // version of the AGB + Widerrufsbelehrung the buyer saw (same as VERSION in .site/build-plan-legal.py)
   sample: "https://team.samfoundation.tech/sample",
   login: "https://team.samfoundation.tech/studio",
   // lite = edits, captions and scheduled posts only (no warm-up, story sets, cover). off = cannot be bought yet.
@@ -675,7 +696,10 @@ var CONFIG = {
     $("bp").innerHTML = money(r.price) + "<span>" + t.perMonth + "</span>";
     $("bs").textContent = sum(r);
     var pay = over && over.key === r.key ? over.price : r.price;
-    $("cop").textContent = money(pay) + t.perMonth; $("cos").textContent = all + ", " + r.v + " " + t.videos + (r.s ? ", " + r.s + " " + t.stories : "");
+    var what = all + ", " + r.v + " " + t.videos + (r.s ? ", " + r.s + " " + t.stories : "");
+    $("cop").textContent = money(pay) + t.perMonth; $("cos").textContent = what;
+    // directly above the order button: what is in the plan, the price, how to cancel, the VAT note (par. 312j BGB)
+    $("cofin").innerHTML = ""; [what + ": " + money(pay) + t.perMonth, t.fin2, t.fin3].forEach(function (x) { var li = document.createElement("li"); li.textContent = x; $("cofin").appendChild(li); });
     try { sessionStorage.setItem("sf-plan-state", JSON.stringify(st)); } catch (e) {}
   }
   function touched() { $("back").hidden = true; track("change"); }
@@ -733,9 +757,10 @@ var CONFIG = {
     $("coerr").hidden = true; $("coe").removeAttribute("aria-invalid");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("email");
     if (!$("coc").checked) return fail("consent");
+    if (!$("cost").checked) return fail("start");
     if (!API) return fail("closed");
     // the price is sent only so the server can notice a difference; the server always calculates it itself
-    var body = { platforms: st.plats.slice(), videos: r.v, stories: r.s, email: email, lang: LANG, consent: true, terms: C.terms,
+    var body = { platforms: st.plats.slice(), videos: r.v, stories: r.s, email: email, lang: LANG, consent: true, start: true, terms: C.terms,
       price: over && over.key === r.key ? over.price : r.price, back: location.origin + location.pathname };
     if (name) body.name = name;
     if (Object.keys(utm).length) body.utm = utm;
@@ -770,6 +795,7 @@ var CONFIG = {
             var names = (j.platforms || []).map(function (id) { var p = plat(id); return p ? p.name : ""; }).filter(Boolean).join(", ");
             var s = names && j.videos ? names + ", " + (+j.videos) + " " + t.videos + (+j.stories ? ", " + (+j.stories) + " " + t.stories : "") + (+j.price ? ", " + money(+j.price) + t.perMonth : "") : "";
             set(t.okh, t.okp, s, login); track("paid");
+            if (j.number) { $("okn").textContent = t.oknum + String(j.number).slice(0, 40); $("okn").hidden = false; }
             if (/^https:\/\//.test(String(j.manage || "")) || (LOCAL && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(String(j.manage || "")))) { $("okm").href = j.manage; $("okm").hidden = false; }
           } else if (n < 5) setTimeout(ask, 3000); else set(t.okwaith, t.okwait);
         })
