@@ -1,3 +1,9 @@
+## 2026-12-31 evening (Sam in chat): /Hooks/ from 51 to 151 hooks
+- What: 100 new cards (52-151), each the opening of a real video from our desk studies, trend list or clip pool, with a line to use, "Why it works", @account, views on the day we looked and the platform. New filters: New, Suspense, Reveal, Quiz, Business. Player also for YouTube and TikTok (loads only on click). The PDF stays the 51-hook PDF and is named so. Home card text updated. Deep links #hook-100+ work and also after the weekly list loads.
+- Why: Sam wants the vault as big as possible from the videos we already studied.
+- Checked: all 100 example links answered on 31.12.; counts per filter, copy buttons, YouTube player, 390 px and 1280 px without horizontal scroll. TikTok on phones shows its own "Watch now" page.
+- Update: new rows go into `more` in Hooks/index.html; numbers 151/161 in the texts by hand.
+
 ## 2026-12-31 (OPEN [site], Sam on card app-2026-12-26-beatplank-3): BeatPlank v4 = new coach body + lean holds
 - What: fuer/beatplank/index.html. Coach rebuilt as a more athletic figure (broader shoulders, V-taper torso, bigger arms/thighs, shirt-coloured shoulder caps); lean poses stronger (sideways shift 0.25 to 0.4, roll 0.26 to 0.38); every lean note now holds its pose about 1 s before returning (visual plateau, scoring unchanged).
 - Why: Sam: coach and its shape not approved, position good, left/right must stay a few moments.
