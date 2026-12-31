@@ -169,7 +169,7 @@ var T = {
     end: "Zu wann soll der Vertrag enden?", e1: "Zum frühestmöglichen Zeitpunkt", e2: "Zu einem späteren Datum", date: "Gewünschtes Enddatum", go: "jetzt kündigen",
     alt: "Das Formular ist gerade nicht erreichbar. Deine Kündigung gilt genauso per E-Mail. Öffne die fertige E-Mail und sende sie ab:", altm: "E-Mail mit diesem Text öffnen",
     dh: "Deine Kündigung ist eingegangen", mailYes: "Die Bestätigung ist per E-Mail an dich unterwegs.", mailNo: "Die E-Mail konnte gerade nicht gesendet werden. Bitte speichere oder drucke diese Seite als Nachweis.",
-    what: "Erklärung", ord: "Ordentliche Kündigung des Vertrags", cause: "Außerordentliche Kündigung des Vertrags aus wichtigem Grund", at: "Eingang", ends: "Vertragsende", endsLater: "Das Enddatum bekommst du per E-Mail.", wish: "Gewünschtes Ende", earliest: "frühestmöglich", ref: "Referenz", print: "Speichern oder drucken",
+    what: "Erklärung", ord: "Ordentliche Kündigung des Vertrags", cause: "Außerordentliche Kündigung des Vertrags aus wichtigem Grund", at: "Eingang", ends: "Vertragsende", endsLater: "Das Enddatum bekommst du per E-Mail.", wish: "Gewünschtes Ende", earliest: "frühestmöglich", ref: "Vorgangsnummer", print: "Speichern oder drucken",
     wh: "Magst du uns sagen, warum du gehst? (freiwillig)", w1: "Ich hatte keine Zeit dafür", w2: "Zu teuer", w3: "Mir hat etwas gefehlt", w4: "Etwas anderes", wc: "Kommentar (freiwillig)", wgo: "Antwort senden", wok: "Danke für deine Antwort.",
     subject: "Kündigung SAM Studio", mail: function (v) { return "Hiermit kündige ich meinen Vertrag " + (v.kind === "cause" ? "außerordentlich aus wichtigem Grund" : "ordentlich") + " " + (v.end === "earliest" ? "zum frühestmöglichen Zeitpunkt" : "zum " + day(v.end)) + ".\n\n" + (v.reason ? "Grund: " + v.reason + "\n" : "") + "Name: " + v.name + "\nE-Mail: " + v.email + "\nVertrag: " + v.contract + "\nDatum: " + when(); },
     e: { kind: "Bitte wähle die Art der Kündigung.", reason: "Bitte nenne den wichtigen Grund.", name: "Bitte gib deinen Namen ein.", email: "Bitte gib eine gültige E-Mail-Adresse ein.", contract: "Bitte nenne den Vertrag.", end: "Bitte wähle ein Datum ab morgen, höchstens ein Jahr voraus.", limit: "Zu viele Versuche. Bitte warte kurz und probiere es noch einmal." } },
@@ -179,7 +179,7 @@ var T = {
     end: "When should the contract end?", e1: "At the earliest possible time", e2: "On a later date", date: "End date you want", go: "Cancel now",
     alt: "The form cannot be reached right now. Your cancellation counts just the same by e-mail. Open the ready e-mail and send it:", altm: "Open the e-mail with this text",
     dh: "Your cancellation has arrived", mailYes: "The confirmation is on its way to you by e-mail.", mailNo: "The e-mail could not be sent right now. Please save or print this page as proof.",
-    what: "Statement", ord: "Ordinary cancellation of the contract", cause: "Cancellation of the contract for an important reason", at: "Received", ends: "Contract ends", endsLater: "You get the end date by e-mail.", wish: "End you asked for", earliest: "earliest possible", ref: "Reference", print: "Save or print",
+    what: "Statement", ord: "Ordinary cancellation of the contract", cause: "Cancellation of the contract for an important reason", at: "Received", ends: "Contract ends", endsLater: "You get the end date by e-mail.", wish: "End you asked for", earliest: "earliest possible", ref: "Case number", print: "Save or print",
     wh: "Would you tell us why you are leaving? (optional)", w1: "I had no time for it", w2: "Too expensive", w3: "Something was missing", w4: "Something else", wc: "Comment (optional)", wgo: "Send answer", wok: "Thank you for your answer.",
     subject: "Kündigung SAM Studio", mail: function (v) { return T.de.mail(v); },
     e: { kind: "Please pick the kind of cancellation.", reason: "Please name the important reason.", name: "Please enter your name.", email: "Please enter a valid e-mail address.", contract: "Please name the contract.", end: "Please pick a date from tomorrow, at most one year ahead.", limit: "Too many tries. Please wait a moment and try again." } }
@@ -195,7 +195,7 @@ function show(j, v) {
   $("f").hidden = true; $("done").hidden = false; $("why").hidden = false; $("dmail").textContent = j.mail === false ? t.mailNo : t.mailYes;
   var list = [[t.what, v.kind === "cause" ? t.cause : t.ord]];
   if (v.reason) list.push([t.reason, v.reason]);
-  list.push([t.name, v.name], [t.email, v.email], [t.contract, v.contract], [t.wish, v.end === "earliest" ? t.earliest : day(v.end)], [t.at, when(j.at || j.received_at)], [t.ends, end ? day(end) : t.endsLater], [t.ref, String(j.ref || j.id || "")]);
+  list.push([t.name, v.name], [t.email, v.email], [t.contract, v.contract], [t.wish, v.end === "earliest" ? t.earliest : day(v.end)], [t.at, when(j.at || j.received_at)], [t.ends, end ? day(end) : t.endsLater], [t.ref, j.id ? "K-" + j.id : String(j.ref || "")]);
   rows(list); $("done").scrollIntoView({ block: "start" });
 }
 window.relang = function () { if (last) show(last.j, last.v); };

@@ -147,14 +147,14 @@ var T = {
     name: "Name", email: "E-Mail-Adresse", order: "Bestellnummer oder Kaufdatum", go: "Widerruf bestätigen",
     alt: "Das Formular ist gerade nicht erreichbar. Dein Widerruf gilt genauso per E-Mail. Öffne die fertige E-Mail und sende sie ab:", altm: "E-Mail mit diesem Text öffnen",
     dh: "Dein Widerruf ist eingegangen", mailYes: "Die Eingangsbestätigung ist per E-Mail an dich unterwegs.", mailNo: "Die E-Mail konnte gerade nicht gesendet werden. Bitte speichere oder drucke diese Seite als Nachweis.",
-    what: "Erklärung", whatV: "Widerruf des Vertrags über SAM Studio", at: "Eingang", ref: "Referenz", print: "Speichern oder drucken", more: "Zur Widerrufsbelehrung",
+    what: "Erklärung", whatV: "Widerruf des Vertrags über SAM Studio", at: "Eingang", ref: "Vorgangsnummer", print: "Speichern oder drucken", more: "Zur Widerrufsbelehrung",
     subject: "Widerruf SAM Studio", mail: function (n, m, o) { return "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über SAM Studio.\n\nName: " + n + "\nE-Mail: " + m + "\nBestellnummer oder Kaufdatum: " + o + "\nDatum: " + when(); },
     e: { name: "Bitte gib deinen Namen ein.", email: "Bitte gib eine gültige E-Mail-Adresse ein.", order: "Bitte gib die Bestellnummer oder das Kaufdatum ein.", limit: "Zu viele Versuche. Bitte warte kurz und probiere es noch einmal." } },
   en: { h: "Withdraw from the contract", lead: "Here you withdraw from your SAM Studio contract without signing in. You get a confirmation of receipt by e-mail at once.",
     name: "Name", email: "E-mail address", order: "Order number or purchase date", go: "Confirm withdrawal",
     alt: "The form cannot be reached right now. Your withdrawal counts just the same by e-mail. Open the ready e-mail and send it:", altm: "Open the e-mail with this text",
     dh: "Your withdrawal has arrived", mailYes: "The confirmation of receipt is on its way to you by e-mail.", mailNo: "The e-mail could not be sent right now. Please save or print this page as proof.",
-    what: "Statement", whatV: "Withdrawal from the SAM Studio contract", at: "Received", ref: "Reference", print: "Save or print", more: "Read the withdrawal information (German)",
+    what: "Statement", whatV: "Withdrawal from the SAM Studio contract", at: "Received", ref: "Case number", print: "Save or print", more: "Read the withdrawal information (German)",
     subject: "Widerruf SAM Studio", mail: function (n, m, o) { return "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über SAM Studio.\n\nName: " + n + "\nE-Mail: " + m + "\nBestellnummer oder Kaufdatum: " + o + "\nDatum: " + when(); },
     e: { name: "Please enter your name.", email: "Please enter a valid e-mail address.", order: "Please enter the order number or the purchase date.", limit: "Too many tries. Please wait a moment and try again." } }
 };
@@ -162,7 +162,7 @@ var FIELD = { name: "name", email: "email", order: "order" }, last = null;
 function show(j, v) {
   last = { j: j, v: v }; var t = L();
   $("f").hidden = true; $("done").hidden = false; $("dmail").textContent = j.mail === false ? t.mailNo : t.mailYes;
-  rows([[t.what, t.whatV], [t.name, v.name], [t.email, v.email], [t.order, v.order], [t.at, when(j.at || j.received_at)], [t.ref, String(j.ref || j.id || "")]]);
+  rows([[t.what, t.whatV], [t.name, v.name], [t.email, v.email], [t.order, v.order], [t.at, when(j.at || j.received_at)], [t.ref, j.id ? "W-" + j.id : String(j.ref || "")]]);
   $("done").scrollIntoView({ block: "start" });
 }
 window.relang = function () { if (last) show(last.j, last.v); };

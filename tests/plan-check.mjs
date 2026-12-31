@@ -224,7 +224,7 @@ export async function planCheck() {
     const b = sent[0]?.body || {};
     must(sent[0]?.url === API + "/api/shop/studio/cancel" && b.kind === "ordinary" && b.end === "earliest" && b.contract === "SAM Studio" && !("reason" in b), "cancel: wrong data " + JSON.stringify(b));
     const done = await page.locator("#done").innerText();
-    must(/31\. Januar 2027/.test(done) && /11:15:30/.test(done) && /speichere oder drucke/.test(done), "cancel: confirmation must show end date, time and the save note when no mail went out: " + done.replace(/\n/g, " | "));
+    must(/31\. Januar 2027/.test(done) && /11:15:30/.test(done) && /K-7/.test(done) && /speichere oder drucke/.test(done), "cancel: confirmation must show end date, time and the save note when no mail went out: " + done.replace(/\n/g, " | "));
     await page.check("input[name=why][value=price]"); await page.click("#wgo");
     await page.waitForSelector("#wok:not([hidden])", { timeout: 5000 }).catch(() => {});
     must(sent[1]?.url === API + "/api/shop/studio/cancel/why" && sent[1]?.body?.why === "price" && sent[1]?.body?.ref === "tok", "cancel: wrong 'why' data " + JSON.stringify(sent[1]?.body));
