@@ -270,7 +270,8 @@ function buildTL(ch,secPerBeat,missSet){
   const N=ch.notes,D=[],L=[];
   const push=(arr,t,v,e)=>{const last=arr[arr.length-1];if(last&&t<=last.t+1e-6)return false;arr.push({t,v,e});return true};
   for(let i=0;i<N.length;i++){
-    const n=N[i],T=n.t*secPerBeat,E=(n.t+(n.len||0))*secPerBeat;
+    const n=N[i],T=n.t*secPerBeat;let E=(n.t+(n.len||0))*secPerBeat;
+    if(n.lane!==1&&!(n.len>0)){const nx=i<N.length-1?N[i+1].t*secPerBeat:T+9;E=Math.min(T+1.0,Math.max(T,nx-T-.9)+T)}   // v4: a lean always HOLDS about 1 s
     const prevEnd=i?(N[i-1].t+(N[i-1].len||0))*secPerBeat:T-3;
     const nextStart=i<N.length-1?N[i+1].t*secPerBeat:E+3;
     const isD=n.lane===1,arr=isD?D:L;
@@ -644,7 +645,7 @@ function buildCoach(){
     iris:new THREE.MeshStandardMaterial({color:0x14100e,roughness:.08,envMapIntensity:1.6}),stripe:new THREE.MeshBasicMaterial({color:col(0xff2e88,1.8)}),mouth:new THREE.MeshStandardMaterial({color:0x3a0f14,roughness:.5})};
   const mesh=(g,m)=>{const x=new THREE.Mesh(g,m);root.add(x);return x};
   const P={};
-  P.torso=mesh(lathe([[0,-.06],[.09,-.05],[.122,-.01],[.118,.1],[.128,.24],[.15,.38],[.152,.47],[.13,.55],[.08,.6],[0,.615]]),M.top);
+  P.torso=mesh(lathe([[0,-.06],[.09,-.05],[.122,-.01],[.112,.1],[.122,.24],[.158,.38],[.178,.47],[.15,.55],[.085,.6],[0,.615]]),M.top);
   P.shorts=mesh(lathe([[0,-.085],[.1,-.08],[.135,-.04],[.137,.06],[.128,.13],[.124,.14]]),M.shorts);
   P.stripes=[-1,1].map(s=>mesh(new THREE.BoxGeometry(.012,.02,.2),M.stripe));
   P.neck=mesh(taper(.056,.05,.11),M.skin);
@@ -660,14 +661,14 @@ function buildCoach(){
   P.mouth=new THREE.Mesh(new THREE.SphereGeometry(.02,16,10),M.mouth);P.mouth.position.set(0,-.058,.1);P.mouth.scale.set(1,.3,.4);P.head.add(P.mouth);
   P.smile=new THREE.Mesh(new THREE.TorusGeometry(.028,.0065,8,20,Math.PI),M.mouth);P.smile.position.set(0,-.045,.108);P.smile.rotation.set(-.25,0,Math.PI);P.head.add(P.smile);
   const two=f=>[f(-1),f(1)];
-  P.delt=two(()=>mesh(new THREE.SphereGeometry(.078,20,16),M.skin));
-  P.upper=two(()=>mesh(taper(.07,.054,.27),M.skin));
+  P.delt=two(()=>mesh(new THREE.SphereGeometry(.088,20,16),M.top));
+  P.upper=two(()=>mesh(taper(.078,.056,.27),M.skin));
   P.fore=two(()=>mesh(taper(.054,.042,.26),M.skin));
   P.band=two(()=>mesh(taper(.048,.048,.03),M.sole));
   P.hand=two(()=>mesh(new THREE.SphereGeometry(.052,18,12),M.skin));P.hand.forEach(h=>h.scale.set(1,.48,1.35));
   P.thighS=two(()=>mesh(taper(.09,.08,.18),M.shorts));
-  P.thigh=two(()=>mesh(taper(.078,.06,.47),M.skin));
-  P.shin=two(()=>mesh(taper(.06,.045,.47),M.skin));
+  P.thigh=two(()=>mesh(taper(.086,.058,.47),M.skin));
+  P.shin=two(()=>mesh(taper(.062,.04,.47),M.skin));
   P.shoe=two(()=>mesh(taper(.048,.056,.17),M.shoe));
   P.sole=two(()=>mesh(taper(.05,.058,.17),M.sole));P.sole.forEach(s=>s.scale.set(1.04,1,.55));
   return{root,P};
@@ -689,10 +690,10 @@ function poseCoach(d,l,t,holdLow,final){
   const tremble=(holdLow||final)&&!RM?Math.sin(t*47)*.0035+Math.sin(t*31)*.002:0;
   const breathe=RM?0:Math.sin(t*2.2)*.006;
   const h=HTOP-(HTOP-HBOT)*d+breathe*(1-d)+tremble-Math.abs(l)*.03;
-  const lx=l*.25;
+  const lx=l*.4;
   const S=V(lx*Math.cos(YAW),h,TOE.z+Math.sqrt(Math.max(.01,LB*LB-(h-TOE.y)**2-lx*lx*.5))+lx*Math.sin(YAW)*.6);
   const ax=S.clone().sub(TOE).normalize();
-  const roll=l*.26;
+  const roll=l*.38;
   let xb=V(1,0,0).sub(ax.clone().multiplyScalar(ax.x)).normalize().applyAxisAngle(ax,roll);
   const zb=new THREE.Vector3().crossVectors(xb,ax);
   _m.makeBasis(xb,ax,zb);_q.setFromRotationMatrix(_m);
@@ -716,7 +717,7 @@ function poseCoach(d,l,t,holdLow,final){
   const bl=(t%3.4)<.11?.12:1;P.eyes.forEach(e=>e.scale.y=bl);
   for(let i=0;i<2;i++){
     const s=i?1:-1;
-    const sh=S.clone().addScaledVector(xb,s*.185).addScaledVector(zb,.035);
+    const sh=S.clone().addScaledVector(xb,s*.2).addScaledVector(zb,.035);
     P.delt[i].position.copy(sh);P.delt[i].quaternion.copy(_q);P.delt[i].scale.set(1,1.05,.95);
     const handP=V(s*.29,.026,-.1),wr=handP.clone().add(V(0,.05,-.005));
     const el=ik(sh,wr,.27,.26,V(s*.75,-.1,-.65));

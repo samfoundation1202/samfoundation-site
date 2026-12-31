@@ -1,3 +1,8 @@
+## 2026-12-31 (OPEN [site], Sam on card app-2026-12-26-beatplank-3): BeatPlank v4 = new coach body + lean holds
+- What: fuer/beatplank/index.html. Coach rebuilt as a more athletic figure (broader shoulders, V-taper torso, bigger arms/thighs, shirt-coloured shoulder caps); lean poses stronger (sideways shift 0.25 to 0.4, roll 0.26 to 0.38); every lean note now holds its pose about 1 s before returning (visual plateau, scoring unchanged).
+- Why: Sam: coach and its shape not approved, position good, left/right must stay a few moments.
+- Checked: headless Chromium demo run, 1 s frame sheet: lean frames show the pose over 2 consecutive frames, no page errors, no horizontal scroll. Not tested with a real camera.
+
 ## 2026-12-30 (Sam in chat): /Hooks/ shows the first viewer quote
 - What: card in "What creators are saying" with a public Facebook comment of 27.12 (17k views in 12 hours after copying our snow reel). Name shortened to "Russel L.", no photo, no profile link, slang cut and marked with […], source, date and "not checked by us".
 - Why: Sam wants the comment on the site; without the person's OK only a shortened public quote is allowed (kb/projects/testimonials.md). With an OK: full name and photo can follow. If the person objects: remove the figure.pquote block.
