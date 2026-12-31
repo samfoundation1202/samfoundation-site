@@ -84,7 +84,7 @@ export async function planCheck() {
 
   // 3. e-mail and consent are checked before anything is sent; then the agreed data goes out
   {
-    const { ctx, page, sent, steps } = await open("?api=" + API + "&utm_source=instagram", (req, n) =>
+    const { ctx, page, sent, steps } = await open("?api=" + API + "&utm_source=instagram&fw=Ab_c-12", (req, n) =>
       n === 1 ? { status: 400, body: { error: "price", price: 159 } } : { status: 200, body: { url: "https://checkout.test/pay" } });
     await fill(page, "not-an-email", true);
     must(await page.locator("#coerr").isVisible(), "a wrong e-mail must show a message");
@@ -111,6 +111,8 @@ export async function planCheck() {
     const names = steps.map((x) => x.step);
     must(names.includes("view") && names.includes("open") && new Set(names).size === names.length, "steps counted wrong: " + names.join(","));
     must(steps.every((x) => Object.keys(x).sort().join() === "lang,src,step" && x.src === "instagram"), "a step may hold only step, lang and src");
+    must(b.fw === "Ab_c-12", "the code of a personal link (?fw=) must be passed on at checkout");
+    must(!/free|gratis|kostenlose woche/i.test(await page.locator("#controls").innerText()), "the plan page must not mention a free week");
     // the server knows a different price: the page shows it and sends it the second time
     must(/159/.test(await page.locator("#coerr").innerText()) && /159/.test(await page.locator("#cop").innerText()), "the server's price must be shown");
     await page.click("#cob");
@@ -129,6 +131,7 @@ export async function planCheck() {
     must(/m\.me/.test(await page.locator("#comsg").getAttribute("href")), "the question link must stay");
     await ctx.close();
     const two = await open("", () => ({ status: 500, body: {} }));
+    await two.page.goto(PAGE + "?fw=bad code!", { waitUntil: "load" });
     await fill(two.page, "buyer@example.com", true);
     must(/nicht geöffnet/.test(await two.page.locator("#coerr").innerText()) && two.sent.length === 0, "without a shop address the page must say payment is closed");
     await two.ctx.close();

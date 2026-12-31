@@ -606,6 +606,9 @@ var CONFIG = {
     if (Object.keys(utm).length && !utm.landing) utm.landing = location.pathname;
     sessionStorage.setItem("sf-plan-utm", JSON.stringify(utm));
   } catch (e) {}
+  // a personal link may carry ?fw=<code>: remembered for this tab and passed on at checkout, never shown
+  var fw = "";
+  try { var qf = QS.get("fw"); if (qf && /^[A-Za-z0-9_-]{1,20}$/.test(qf)) sessionStorage.setItem("sf-plan-fw", qf); fw = sessionStorage.getItem("sf-plan-fw") || ""; } catch (e) {}
   function track(step) {
     if (seen[step]) return; seen[step] = 1;
     if (!C.count || !API || !navigator.sendBeacon) return;
@@ -764,6 +767,7 @@ var CONFIG = {
       price: over && over.key === r.key ? over.price : r.price, back: location.origin + location.pathname };
     if (name) body.name = name;
     if (Object.keys(utm).length) body.utm = utm;
+    if (fw) body.fw = fw;
     busy(true);
     fetch(API + "/api/shop/studio/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { s: res.status, j: j || {} }; }); })
