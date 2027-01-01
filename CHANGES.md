@@ -1,3 +1,7 @@
+## 2027-01-01 (Sam in chat): /Hooks/#send "Hook of the Week"
+- What: section with the invitation to send a video by DM, the prize and the rules. Sam approved the texts before it went live.
+- Why: Sam wants the audience to send videos, a weekly review and a prize. Process: kb/projects/hook-hunt.md.
+
 ## 2027-01-01 (Sam in chat): /Hooks/ "Sam Foundation" filter from 10 to 110 cards
 - What: the filter now shows our own 10 reels, then the 28 clips we cut into our own reels ("In our reels"), then the 72 other clips we studied ("Analysed by Sam Foundation"). Creator name and link stay on every card.
 - Why: Sam wants every video we built with, and every video we found and analysed but did not use, marked as ours to have analysed.
