@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Widerrufsbelehrung | SAM Studio | Sam Foundation</title>
+<meta name="description" content="Widerrufsbelehrung und Muster-Widerrufsformular für das Abo SAM Studio von Sam Foundation.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://samfoundation.tech/services/plan/widerruf/">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FEC702'/%3E%3Cstop offset='.5' stop-color='%23FA7E1E'/%3E%3Cstop offset='1' stop-color='%23D62976'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%231a0f00'%3ESF%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/sf/demos/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/sf/sf-tokens.css">
+<style>
+@font-face{font-family:"Inter";src:url(/sf/demos/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--sf-bg,#0b0b0c);color:var(--sf-text,#ededed);font-family:"Inter",var(--sf-font);font-size:16px;line-height:1.65;min-height:100vh;overflow-x:clip}
+:root{--acc:var(--sf-accent,#FEC702);--line:var(--sf-line,rgba(255,255,255,.1));--mut:var(--sf-muted,#a1a1aa)}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px}
+.top a.home{color:inherit;text-decoration:none;font-weight:800}
+.lng{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lng button{border:0;background:none;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.lng button[aria-pressed="true"]{background:var(--acc);color:#111}
+main{padding:28px 16px 40px}
+.kick{font-size:13px;font-weight:700;color:var(--acc)}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.12;font-weight:800;margin:8px 0 14px;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:800;margin:30px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+p{margin:0 0 12px}
+p,li{overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:14.5px}
+ul{padding-left:20px;margin:0 0 12px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);margin-top:20px}
+label,legend{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px}
+fieldset{border:0}
+input[type=text],input[type=email],input[type=date],textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:16px;color-scheme:dark}
+textarea{min-height:110px;resize:vertical}
+[aria-invalid=true]{border-color:var(--sf-warn,#FA7E1E)!important}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:#FEC702;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:22px;padding:16px;border-radius:14px;background:var(--acc);color:#111;font-weight:900;font-size:16.5px;border:0;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:none;border:1px solid var(--line);color:inherit;font-weight:800}
+.err{margin-top:14px;padding:10px 12px;border-radius:12px;border:1px solid rgba(250,126,30,.55);background:rgba(250,126,30,.08);font-size:14px}
+[hidden]{display:none!important}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0;font-size:15px}
+dt{color:var(--mut)}
+dd{overflow-wrap:anywhere}
+.okmark{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(254,199,2,.14);color:var(--acc);font-size:22px;font-weight:900;animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.done{animation:rise .35s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+footer{padding:26px 16px 40px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--mut)}
+.lbtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.lbtn a{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--sf-text,#ededed);font-weight:800;font-size:14px;text-decoration:none}
+.lbtn a:hover{border-color:var(--acc)}
+@media print{body{background:#fff;color:#000}.top,footer,.noprint,.btn{display:none!important}.card{border:1px solid #999}dt{color:#333}a{color:#000}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="home" href="/services/plan/">← SAM Studio</a></header>
+<main class="wrap">
+<p class="kick">SAM Studio · Rechtliches</p>
+<h1>Widerrufsbelehrung</h1>
+<h2>Widerrufsrecht</h2>
+<p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+<p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+<p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Sayed Mosavi, Sam Foundation, Mühlenweg 18, 21683 Stade, Telefon: +49 1575 0466513, E-Mail: <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a>) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist. Sie können Ihr Widerrufsrecht auch online unter <a href="https://samfoundation.tech/services/plan/widerrufen/">https://samfoundation.tech/services/plan/widerrufen/</a> ausüben. Wenn Sie diese Online-Funktion nutzen, übermitteln wir Ihnen auf einem dauerhaften Datenträger (z. B. durch eine E-Mail) unverzüglich eine Eingangsbestätigung mit Informationen zum Inhalt der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.</p>
+<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+<h2>Folgen des Widerrufs</h2>
+<p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+<p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+<h2>Muster-Widerrufsformular</h2>
+<p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+<ul>
+<li>An Sayed Mosavi, Sam Foundation, Mühlenweg 18, 21683 Stade, E-Mail: <a href="mailto:sayed@samfoundation.tech">sayed@samfoundation.tech</a>:</li>
+<li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)</li>
+<li>Bestellt am (*)/erhalten am (*)</li>
+<li>Name des/der Verbraucher(s)</li>
+<li>Anschrift des/der Verbraucher(s)</li>
+<li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
+<li>Datum</li>
+</ul>
+<p>(*) Unzutreffendes streichen.</p>
+<p class="mut" style="margin-top:28px">Textfassung 2026-12-31. The German text is the binding one.</p>
+</main>
+<footer>
+<div class="lbtn"><a href="/services/plan/widerrufen/">Vertrag widerrufen</a><a href="/services/plan/kuendigen/">Verträge hier kündigen</a></div>
+<p>© 2026 Sam Foundation · <a href="/services/plan/">SAM Studio</a> · <a href="/services/plan/agb/">AGB</a> · <a href="/services/plan/widerruf/">Widerrufsbelehrung</a> · <a href="/privacy-policy/">Datenschutz</a> · <a href="/impressum/">Impressum</a></p>
+</footer>
+
+</body>
+</html>
