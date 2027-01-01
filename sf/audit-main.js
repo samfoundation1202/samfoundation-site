@@ -8,6 +8,10 @@
     app.dataset.sfMotion = "1";
     document.body.classList.add("sfm");
 
+    // The template only knows Facebook and Instagram
+    var tag = app.querySelector(".eyebrow"), page = window.sfAudit && window.sfAudit.audit && window.sfAudit.audit.pageUrl;
+    if (tag && /tiktok\.com/i.test(page || "")) tag.textContent = tag.textContent.replace("Instagram", "TikTok");
+
     addSurprise(app);
     upgradeReferral(app);
     liveOffers(app);

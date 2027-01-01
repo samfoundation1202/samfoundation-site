@@ -1,4 +1,4 @@
 {
-  "title": "Audit code for people from TikTok",
-  "summary": "Home (Free audit section) and /audit/ have a field for the 6-letter code from our TikTok reply; it opens that person's audit. TikTok hides links in comments."
+  "title": "Audit page: TikTok label",
+  "summary": "The audit page of a TikTok account says TikTok at the top instead of Instagram."
 }
