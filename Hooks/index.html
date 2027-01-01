@@ -250,6 +250,8 @@ h1{font-size:clamp(38px,5.4vw,66px);margin:18px 0 16px}
 .watch{background:transparent;color:var(--text);border-color:var(--line)}
 .watch:hover{background:transparent;color:var(--y);border-color:rgba(254,199,2,.45)}
 .sam-note{margin:0}
+.by{display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.by.used{color:var(--y)}
 .card.sf{border-color:rgba(254,199,2,.28);background:linear-gradient(180deg,rgba(254,199,2,.05),transparent 60%)}
 .card.sf .num{color:var(--y);font-size:20px}
 .card.sf .cat{color:#000;background:var(--y)}
@@ -571,7 +573,7 @@ const more=[
 ["WHO WINS FIRST", "Talent, money, hard work or luck: who gets there first?", "Quiz", "https://www.instagram.com/reel/Dgp-tSlTXMz/", 33200000, "shreyakalra195", "The viewer places a silent bet. The unfair ending starts the argument in the comments."],
 ["THE LABELLED RACE", "Talent, motivation, discipline. Who reaches the top?", "Quiz", "https://www.tiktok.com/@disciplinedvisuals/video/7720170612181749014", 2700000, "disciplinedvisuals", "You understand the race in one second and stay for the winner."],
 ["YOU AND YOUR BEST FRIEND", "If you and your best friend start today...", "Quiz", "https://www.tiktok.com/@nolledge/video/7717566567319424289", 462400, "nolledge", "The sentence starts unfinished and names a person you can send it to."],
-["1K VS 1M", "This one gets 10K. This one 100K. This one 1M.", "Quiz", "https://www.tiktok.com/@lacedmedia/video/7719379755711122701", 99500, "lacedmedia", "Three versions side by side with view badges. People wait for the biggest one."],
+["1K VS 1M", "This one gets 10K. This one 100K. This one 1M.", "Quiz", "https://www.tiktok.com/@lacedmedia/video/7719379755711122701", 99500, "lacedmedia", "Three versions side by side with view badges. People wait for the biggest one.", "used"],
 ["SAME WORDS, DIFFERENT RESULT", "Same hook, same words. One got 4.3M views, one got 5K.", "Quiz", "https://www.tiktok.com/@therealmarcozavala/video/7723782283567648013", 27600, "therealmarcozavala", "A huge gap between two almost equal videos opens a question only the video can answer."],
 ["THE STAIRCASE", "If I had to start from zero, I would follow only these 5 steps.", "Transformation", "https://www.tiktok.com/@pmcryptofx/video/7722361687751314695", 115300, "pmcryptofx", "You see all steps and the flag at the end, so you know how much is left."],
 ["THE LIVE COUNTER", "He starts with $20K. Watch the number.", "Transformation", "https://www.tiktok.com/@cryothum/video/7712142158672710945", 830100, "cryothum", "A counter and a goal line tell the story without words."],
@@ -628,43 +630,43 @@ const more=[
 ["ONE SLIP", "One slip ends this run.", "Suspense", "https://www.youtube.com/shorts/ohIxviBOgwE", 7710242, "Parkour Life", "First-person view: it feels like your own hands and your own risk."],
 ["WILL HE SUCCEED OR FAIL", "Will he succeed or fail?", "Suspense", "https://www.youtube.com/shorts/LgoWUAZBgxY", 323585, "Forklifts Rental Abu Dhabi UAE", "The load leans more and more. The question is on the picture before the answer."],
 ["THE BIGGEST FEAR", "This is the scariest thing in my job.", "Suspense", "https://www.youtube.com/shorts/kx2ZW_bRLGQ", 1683318, "Exotic Rubber", "Every job has one. The tension stays because nothing has burst yet."],
-["ONE STEP FROM DANGER", "They have to cross here. Look what is in the water.", "Suspense", "https://www.instagram.com/reel/Df8BTE3N0sC/", 32000000, "michi_mono_", "The goal and the danger are in the same frame from the first second."],
-["STRAIGHT AT THE CAMERA", "It's coming straight at us.", "Suspense", "https://www.instagram.com/reel/C8MCmmjvk18/", 42900000, "howridiculous", "A giant tyre rolls towards the lens. The viewer pulls back and keeps watching."],
-["STOP BEFORE THE END", "(Cut one second before it happens.)", "Suspense", "https://www.instagram.com/reel/DflKUrkRgg9/", 243000000, "samuelgrubbs", "We used this opening for a reel with 3 hooks: stop before the end and the viewer stays for the next part."],
-["THE WAVE BEHIND THEM", "Look at what is rising behind the pier.", "Suspense", "https://www.youtube.com/watch?v=7WhE7d7ENXw", 27405010, "JohnnySurf", "The people in the picture have not seen it yet. You have."],
-["WILL IT HOLD", "Heavy tyres against a thin plastic bubble. Will it hold?", "Suspense", "https://www.youtube.com/watch?v=s2voqUKxLoM", 29000000, "JSMNZXR", "Something expensive is behind something thin. You need to see if it holds."],
+["ONE STEP FROM DANGER", "They have to cross here. Look what is in the water.", "Suspense", "https://www.instagram.com/reel/Df8BTE3N0sC/", 32000000, "michi_mono_", "The goal and the danger are in the same frame from the first second.", "used"],
+["STRAIGHT AT THE CAMERA", "It's coming straight at us.", "Suspense", "https://www.instagram.com/reel/C8MCmmjvk18/", 42900000, "howridiculous", "A giant tyre rolls towards the lens. The viewer pulls back and keeps watching.", "used"],
+["STOP BEFORE THE END", "(Cut one second before it happens.)", "Suspense", "https://www.instagram.com/reel/DflKUrkRgg9/", 243000000, "samuelgrubbs", "We used this opening for a reel with 3 hooks: stop before the end and the viewer stays for the next part.", "used"],
+["THE WAVE BEHIND THEM", "Look at what is rising behind the pier.", "Suspense", "https://www.youtube.com/watch?v=7WhE7d7ENXw", 27405010, "JohnnySurf", "The people in the picture have not seen it yet. You have.", "used"],
+["WILL IT HOLD", "Heavy tyres against a thin plastic bubble. Will it hold?", "Suspense", "https://www.youtube.com/watch?v=s2voqUKxLoM", 29000000, "JSMNZXR", "Something expensive is behind something thin. You need to see if it holds.", "used"],
 ["THE SLIDE", "It slides... and slides...", "Suspense", "https://www.youtube.com/watch?v=uZ0NMfynJZw", 233000000, "SMFSASMR", "Slow movement towards a break everybody can feel coming."],
 ["IT NEVER ENDS", "Wait for it. This one never ends.", "Suspense", "https://www.instagram.com/reel/DgtPiiRjT-Q/", 14600000, "endlesstopple", "A chain reaction gives the eye the next step all the time. The page had 225 followers."],
 ["ONE PRESS", "One press. Watch the pattern.", "Reveal", "https://www.instagram.com/reel/DfuxeGYBxdD/", 4600000, "hotpanreality.official", "One simple movement, one surprising result. Easy to loop."],
-["WHAT'S IN THE MUD", "He washes a lump of mud. Look what it is.", "Reveal", "https://www.youtube.com/watch?v=L1JxcHgBouU", 98000000, "HuyviralTV", "You see a shape but not the thing. Every second of washing shows a little more."],
-["IT WAS NEVER A STONE", "Two lumps from a ditch. Guess before it's clean.", "Reveal", "https://www.youtube.com/watch?v=kO2rqXEJ6Jw", 24000000, "MrTruongDen68", "The viewer guesses, then stays to check if the guess was right."],
-["CRACK IT OPEN", "There is something inside. Let's open it.", "Reveal", "https://www.youtube.com/watch?v=NIfvZSaEqpk", 43000000, "cleanovaworld", "A closed object is a question. Opening it slowly is the answer."],
-["IT'S NOT A SUITCASE", "This is not a suitcase.", "Reveal", "https://www.youtube.com/watch?v=Hx8k41kV0aA", 40000000, "ASA-Hacks-e3t", "A normal object in a normal place turns into something else."],
-["GROW IT IN A SHAPE", "I put it in a mould and waited.", "Reveal", "https://www.youtube.com/watch?v=Byyz_wGO_nY", 46000000, "Sweetitude", "A strange start and a clear question: what will it look like?"],
-["THE SOUND IS A LIE", "The sound you hear is not real. Watch how it's made.", "Reveal", "https://www.youtube.com/watch?v=n_iqOcTq3qs", 51000000, "reelfoleysound", "People find out that something they know works in another way."],
-["ONE POKE", "One poke. That's all.", "Reveal", "https://www.youtube.com/watch?v=jpRg4gXD7Qs", 42000000, "PopluxASMR786", "A tiny action and a big result, understood without words."],
-["YEARS OF DUST", "You sit on this every day. One hit shows what is inside.", "Reveal", "https://www.youtube.com/watch?v=y0lXH_iUCZs", 176000000, "CADCOMPANY-23", "It shows the hidden side of something everybody uses."],
-["EVERY FLIP IS NEW", "Every time I fold it, the picture changes.", "Reveal", "https://www.youtube.com/watch?v=P8yNNBhGmD0", 132000000, "Dilysverse", "There is always one more flip, so there is never a good moment to leave."],
-["FROM MESS TO ART", "This looks like a mistake. Wait.", "Reveal", "https://www.youtube.com/watch?v=tIgfjejnHdc", 44000000, "jensendean", "It starts as a mess. You need to see what it becomes."],
-["UNDER THE WATER", "There is a room under this pool.", "Reveal", "https://www.youtube.com/watch?v=ecevCx7DLJE", 80000000, "CraftWorks39", "A secret place in a normal garden. The build shows it step by step."],
-["NO WIRES", "No wires. No battery. It still lights up.", "Reveal", "https://www.youtube.com/watch?v=FjafkNPHExM", 41000000, "TeslaCoilXperiment", "It looks impossible, so people stay for the reason."],
-["MAKE IT, THEN CRUSH IT", "It took hours to make. Now watch this.", "Reveal", "https://www.youtube.com/watch?v=ttCcz9Av1Ps", 125000000, "RanilsOOAK", "You expect a finished piece. The next move breaks what you expected."],
-["YOU SEE IT EVERY DAY", "You see these every day. Here is how they are made.", "Reveal", "https://www.youtube.com/watch?v=2cAEQeVJdiw", 174000000, "CraftingPerspectives-u9o", "A small answer to something everybody has seen and nobody asked."],
-["HOW THE TRICK WORKS", "First the trick. Then how we faked it.", "Reveal", "https://www.youtube.com/watch?v=y8GEsWAqtRI", 30000000, "arayfer_ha", "The effect brings people in, the backstage view keeps them."],
-["WRONG PLACE, RIGHT MOMENT", "My phone fell into the sea. Look what came out.", "Reveal", "https://www.youtube.com/watch?v=5qvJA2lV6TY", 26000000, "MadGunny", "A small bad moment turns into something nobody expects."],
-["BAIT, THEN SWITCH", "(Start with a clip people can't leave. Then show your product.)", "Business", "https://www.instagram.com/reel/DfPU0OwzncQ/", 87400000, "zeroflexnz", "A page for car products did this again and again. The bait and the product share one idea."],
-["FROM CRASH TO PANCAKES", "(A crash about to happen... cut... our pancakes.)", "Business", "https://www.instagram.com/reel/DN1Br42XHRf/", 17300000, "judysfamilycafe", "A family café uses the open question of a clip and answers it with its food."],
-["GLASS AND HAMMER", "(Glass and a hammer. Cut. The product.)", "Business", "https://www.instagram.com/reel/DIs-Og2yipb/", 13700000, "zeroflexnz", "The viewer waits for the break. The product arrives at the moment of most attention."],
-["THE BAD WAY FIRST", "This is how most people do it. This is how we do it.", "Business", "https://www.instagram.com/reel/DgliTIAABCm/", 12500000, "timbernet.us", "Six seconds of the problem, then the product as the answer. The page had about 2,000 followers."],
+["WHAT'S IN THE MUD", "He washes a lump of mud. Look what it is.", "Reveal", "https://www.youtube.com/watch?v=L1JxcHgBouU", 98000000, "HuyviralTV", "You see a shape but not the thing. Every second of washing shows a little more.", "used"],
+["IT WAS NEVER A STONE", "Two lumps from a ditch. Guess before it's clean.", "Reveal", "https://www.youtube.com/watch?v=kO2rqXEJ6Jw", 24000000, "MrTruongDen68", "The viewer guesses, then stays to check if the guess was right.", "used"],
+["CRACK IT OPEN", "There is something inside. Let's open it.", "Reveal", "https://www.youtube.com/watch?v=NIfvZSaEqpk", 43000000, "cleanovaworld", "A closed object is a question. Opening it slowly is the answer.", "used"],
+["IT'S NOT A SUITCASE", "This is not a suitcase.", "Reveal", "https://www.youtube.com/watch?v=Hx8k41kV0aA", 40000000, "ASA-Hacks-e3t", "A normal object in a normal place turns into something else.", "used"],
+["GROW IT IN A SHAPE", "I put it in a mould and waited.", "Reveal", "https://www.youtube.com/watch?v=Byyz_wGO_nY", 46000000, "Sweetitude", "A strange start and a clear question: what will it look like?", "used"],
+["THE SOUND IS A LIE", "The sound you hear is not real. Watch how it's made.", "Reveal", "https://www.youtube.com/watch?v=n_iqOcTq3qs", 51000000, "reelfoleysound", "People find out that something they know works in another way.", "used"],
+["ONE POKE", "One poke. That's all.", "Reveal", "https://www.youtube.com/watch?v=jpRg4gXD7Qs", 42000000, "PopluxASMR786", "A tiny action and a big result, understood without words.", "used"],
+["YEARS OF DUST", "You sit on this every day. One hit shows what is inside.", "Reveal", "https://www.youtube.com/watch?v=y0lXH_iUCZs", 176000000, "CADCOMPANY-23", "It shows the hidden side of something everybody uses.", "used"],
+["EVERY FLIP IS NEW", "Every time I fold it, the picture changes.", "Reveal", "https://www.youtube.com/watch?v=P8yNNBhGmD0", 132000000, "Dilysverse", "There is always one more flip, so there is never a good moment to leave.", "used"],
+["FROM MESS TO ART", "This looks like a mistake. Wait.", "Reveal", "https://www.youtube.com/watch?v=tIgfjejnHdc", 44000000, "jensendean", "It starts as a mess. You need to see what it becomes.", "used"],
+["UNDER THE WATER", "There is a room under this pool.", "Reveal", "https://www.youtube.com/watch?v=ecevCx7DLJE", 80000000, "CraftWorks39", "A secret place in a normal garden. The build shows it step by step.", "used"],
+["NO WIRES", "No wires. No battery. It still lights up.", "Reveal", "https://www.youtube.com/watch?v=FjafkNPHExM", 41000000, "TeslaCoilXperiment", "It looks impossible, so people stay for the reason.", "used"],
+["MAKE IT, THEN CRUSH IT", "It took hours to make. Now watch this.", "Reveal", "https://www.youtube.com/watch?v=ttCcz9Av1Ps", 125000000, "RanilsOOAK", "You expect a finished piece. The next move breaks what you expected.", "used"],
+["YOU SEE IT EVERY DAY", "You see these every day. Here is how they are made.", "Reveal", "https://www.youtube.com/watch?v=2cAEQeVJdiw", 174000000, "CraftingPerspectives-u9o", "A small answer to something everybody has seen and nobody asked.", "used"],
+["HOW THE TRICK WORKS", "First the trick. Then how we faked it.", "Reveal", "https://www.youtube.com/watch?v=y8GEsWAqtRI", 30000000, "arayfer_ha", "The effect brings people in, the backstage view keeps them.", "used"],
+["WRONG PLACE, RIGHT MOMENT", "My phone fell into the sea. Look what came out.", "Reveal", "https://www.youtube.com/watch?v=5qvJA2lV6TY", 26000000, "MadGunny", "A small bad moment turns into something nobody expects.", "used"],
+["BAIT, THEN SWITCH", "(Start with a clip people can't leave. Then show your product.)", "Business", "https://www.instagram.com/reel/DfPU0OwzncQ/", 87400000, "zeroflexnz", "A page for car products did this again and again. The bait and the product share one idea.", "used"],
+["FROM CRASH TO PANCAKES", "(A crash about to happen... cut... our pancakes.)", "Business", "https://www.instagram.com/reel/DN1Br42XHRf/", 17300000, "judysfamilycafe", "A family café uses the open question of a clip and answers it with its food.", "used"],
+["GLASS AND HAMMER", "(Glass and a hammer. Cut. The product.)", "Business", "https://www.instagram.com/reel/DIs-Og2yipb/", 13700000, "zeroflexnz", "The viewer waits for the break. The product arrives at the moment of most attention.", "used"],
+["THE BAD WAY FIRST", "This is how most people do it. This is how we do it.", "Business", "https://www.instagram.com/reel/DgliTIAABCm/", 12500000, "timbernet.us", "Six seconds of the problem, then the product as the answer. The page had about 2,000 followers.", "used"],
 ["THE MACHINE SHOT", "Watch this machine do in 1 second what takes you 5 minutes.", "Business", "https://www.instagram.com/reel/DgTuc4-xXtP/", 4600000, "zhiming_technology20", "A small machine seller shows only the process. The work itself is the ad."],
 ["THE TRADE", "You give me [this], I give you [that].", "Business", "https://www.instagram.com/reel/Dgwm1WdoSY0/", 3500000, "crusta.pk", "A funny swap in one line. The burger page had only 70 followers."],
 ["CROWD OR CUSTOMER", "Discounts bring a crowd for a day. What brings them back?", "Business", "https://www.instagram.com/reel/DgK0OZ0OtgS/", 2300000, "handr__me01", "A lesson owners know, told as a small animated story."],
-["THE 3% RAISE", "You got a 3% raise. Your boss got a third holiday house.", "Business", "https://www.instagram.com/reel/DghWfpDJnvu/", 22000000, "shreyakalra195", "An office pain people send to a coworker instead of writing a comment."],
-["NO WORDS NEEDED", "(One picture: a worker in a hamster wheel, coins fall for the boss.)", "Business", "https://www.instagram.com/reel/DgwsfyMgJlu/", 96000000, "pollo.ai_de", "The idea is readable in the first second in every language."],
+["THE 3% RAISE", "You got a 3% raise. Your boss got a third holiday house.", "Business", "https://www.instagram.com/reel/DghWfpDJnvu/", 22000000, "shreyakalra195", "An office pain people send to a coworker instead of writing a comment.", "used"],
+["NO WORDS NEEDED", "(One picture: a worker in a hamster wheel, coins fall for the boss.)", "Business", "https://www.instagram.com/reel/DgwsfyMgJlu/", 96000000, "pollo.ai_de", "The idea is readable in the first second in every language.", "used"],
 ["ALREADY AT NUMBER TWO", "Hook two. (Yes, you are already at number two.)", "Curiosity", "https://www.tiktok.com/@harry__allsop/video/7718095943014436118", 11000, "harry__allsop", "He is at the second example after 3 seconds, so there is no time to leave."],
 ["STEAL, WITH PROOF", "Steal this one. It got [number] views.", "Curiosity", "https://www.tiktok.com/@itsmodernmillie/video/7717304331594108173", 11700, "itsmodernmillie", "Every example carries its view number and its owner's name. Proof and credit at once."]
 ];
-for(const m of more)hooks.push([m[0],m[1],m[2],m[3],m[4],m[5],m[6]]);
+for(const m of more)hooks.push([m[0],m[1],m[2],m[3],m[4],m[5],m[6],m[7]]) /* m[7]: "used" = we cut it into our own reel */;
 // Hook 1 is Sam's own reel on Facebook (the Instagram account it came from is gone)
 const SAM_REEL={url:"https://www.facebook.com/reel/2960451057640648/",views:"437K+",
   note:"<b>Sam's reel, 437K+ views on Facebook.</b> It stacks 3 hooks: anticipation (\"Who can escape without getting crushed?\"), a pattern interrupt (\"Wait, what did she just eat?\") and a stitch (\"Why is he running to a VW?\"). The first 3 seconds ask a question the viewer has to stay for."};
@@ -683,6 +685,7 @@ const embedOf=u=>{let m;
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 // Sam Foundation's own best reels (sf/sf-hooks.js, refreshed weekly by .site/sf_hooks.py): one after every 2nd hook
 // in the first 20, and the "Sam Foundation" filter (Sam 2026-12-08)
+function usedInReel(h){return h[7]==="used"?1:0}
 function sfList(){return (window.SF_HOOKS||[]).slice(0,10)}
 function kViews(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":String(n)}
 function sfCard(r,k,visible){
@@ -704,19 +707,23 @@ function sfCard(r,k,visible){
 function render(){
   const data=allHooks(),sf=sfList();let out="",visible=0;
   const sfMatch=(r)=>(currentCat==="all"||currentCat==="Sam Foundation")&&(!currentSearch||(r.title+" sam foundation").toLowerCase().includes(currentSearch.toLowerCase()));
+  // Sam Foundation = our own reels first, then the clips we cut into our reels, then the clips we analysed (Sam 2027-01-01)
+  const order=data.map((h,i)=>i);
+  if(currentCat==="Sam Foundation")order.sort((a,b)=>(usedInReel(data[b])-usedInReel(data[a]))||a-b);
   if(currentCat==="Sam Foundation"){sf.forEach((r,k)=>{if(sfMatch(r)){visible++;out+=sfCard(r,k,visible)}})}
-  data.forEach((h,i)=>{
-    if(currentCat==="Sam Foundation")return;
-    if(i>0&&i%2===0&&sf[i/2-1]&&sfMatch(sf[i/2-1])){visible++;out+=sfCard(sf[i/2-1],i/2-1,visible)}
-    const hay=(h[0]+" "+h[1]+" "+h[2]+" "+(h[5]||"")+" "+(h[6]||"")).toLowerCase();
-    if(currentCat==="New"?i<BASE:currentCat!=="all"&&h[2]!==currentCat)return;
+  order.forEach((i)=>{
+    const h=data[i],ours=i>=BASE;
+    if(currentCat==="Sam Foundation"&&!ours)return;
+    if(currentCat!=="Sam Foundation"&&i>0&&i%2===0&&sf[i/2-1]&&sfMatch(sf[i/2-1])){visible++;out+=sfCard(sf[i/2-1],i/2-1,visible)}
+    const hay=(h[0]+" "+h[1]+" "+h[2]+" "+(h[5]||"")+" "+(h[6]||"")+(ours?" sam foundation analysed":"")).toLowerCase();
+    if(currentCat==="New"?i<BASE:currentCat!=="all"&&currentCat!=="Sam Foundation"&&h[2]!==currentCat)return;
     if(currentSearch&&!hay.includes(currentSearch.toLowerCase()))return;
     visible++;
     const link=linkFor(i),sam=i===0,fb=/facebook\.com/.test(link),net=netOf(link),nw=i>=BASE;
     const safe=esc(h[1].replace(/\\/g,"\\\\").replace(/'/g,"\\'"));
     out+=`<article class="card" id="hook-${String(i+1).padStart(2,"0")}"${nw?' data-new="1"':""} style="--d:${Math.min(visible,9)*45}ms">
       <div class="card-head"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="cat">${h[2]}</span></div>
-      <span class="label">${h[0]}</span>
+      <span class="label">${h[0]}</span>${ours?`<span class="by${usedInReel(h)?" used":""}">${usedInReel(h)?"★ In our reels · analysed by Sam Foundation":"Analysed by Sam Foundation"}</span>`:""}
       <h3>${esc(h[1])}</h3>${sam?'<p class="sam-note">'+SAM_REEL.note+"</p>":h[6]?'<p class="sam-note"><b>Why it works:</b> '+esc(h[6])+"</p>":""}
       <div class="video" id="video-${i}">
         <div class="thumb${sam?" sam":""}" onclick="playVideo(${i},'${link}')">
@@ -790,7 +797,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-product]")
 // Filter counts, hero typewriter, count-ups, how-it-works reveal (redesign 2026-11-22)
 (function(){
   const all=allHooks(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counts=()=>document.querySelectorAll(".filter").forEach(b=>{const c=b.dataset.cat,n=sfList().length;b.querySelector("i").textContent=c==="all"?all.length+n:c==="New"?all.length-BASE:c==="Sam Foundation"?n:all.filter(h=>h[2]===c).length;if(c==="Sam Foundation")b.hidden=!n});
+  const counts=()=>document.querySelectorAll(".filter").forEach(b=>{const c=b.dataset.cat,n=sfList().length;b.querySelector("i").textContent=c==="all"?all.length+n:c==="New"?all.length-BASE:c==="Sam Foundation"?n+all.length-BASE:all.filter(h=>h[2]===c).length;if(c==="Sam Foundation")b.hidden=!n});
   counts();
   // weekly list: the host caches JS for a year, so the week number is the version
   const sfs=document.createElement("script");sfs.src="/sf/sf-hooks.js?w="+Math.floor(Date.now()/6048e5);sfs.onload=()=>{counts();render();toHash()};document.head.appendChild(sfs);

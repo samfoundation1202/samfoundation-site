@@ -1,3 +1,9 @@
+## 2027-01-01 (Sam in chat): /Hooks/ "Sam Foundation" filter from 10 to 110 cards
+- What: the filter now shows our own 10 reels, then the 28 clips we cut into our own reels ("In our reels"), then the 72 other clips we studied ("Analysed by Sam Foundation"). Creator name and link stay on every card.
+- Why: Sam wants every video we built with, and every video we found and analysed but did not use, marked as ours to have analysed.
+- Source: kb/sheets/video-sources.csv, our_reel_dates up to 2026-12-31 (plus #148, used in sabk-2026-12-07-1). Hooks 1-51 (PDF) have no record there, so they carry no label.
+- Update: when a clip goes into a published reel, add "used" as the 8th value of its row in `more`.
+
 ## 2026-12-31 evening (Sam in chat): /Hooks/ from 51 to 151 hooks
 - What: 100 new cards (52-151), each the opening of a real video from our desk studies, trend list or clip pool, with a line to use, "Why it works", @account, views on the day we looked and the platform. New filters: New, Suspense, Reveal, Quiz, Business. Player also for YouTube and TikTok (loads only on click). The PDF stays the 51-hook PDF and is named so. Home card text updated. Deep links #hook-100+ work and also after the weekly list loads.
 - Why: Sam wants the vault as big as possible from the videos we already studied.
