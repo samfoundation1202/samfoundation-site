@@ -469,6 +469,38 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  // No audit id in the address: people from TikTok type the personal code from our comment (TikTok hides links), 2027-01-01
+  var CODE_API = "https://bot.samfoundation.tech/api/public/audit-code/";
+  function codeEntry() {
+    var q = new URLSearchParams(location.search), app = document.getElementById("app");
+    if (!app || q.get("id") || app.querySelector(".ac-form")) return;
+    app.innerHTML = '<form class="card ac-form" autocomplete="off"><div class="ac-slots" aria-hidden="true">' +
+      "<i></i><i></i><i></i><i></i><i></i><i></i></div>" +
+      "<h1>Open your <em>audit</em></h1><label for=\"acIn\">Type the 6-letter code from our reply.</label>" +
+      '<div class="ac-row"><input id="acIn" maxlength="9" autocapitalize="characters" spellcheck="false" placeholder="ABC234" required>' +
+      '<button class="btn" type="submit">Open</button></div><p class="ac-msg" role="status"></p>' +
+      '<p class="ac-help">No code yet? Comment AUDIT under one of our posts and we make your audit for free.</p></form>';
+    var form = app.querySelector(".ac-form"), input = form.querySelector("input"), msg = form.querySelector(".ac-msg");
+    var slots = form.querySelectorAll(".ac-slots i"), button = form.querySelector("button");
+    function clean() { return input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
+    function show() { var v = clean(); slots.forEach(function (s, i) { s.textContent = v[i] || ""; s.className = v[i] ? "on" : ""; }); }
+    input.addEventListener("input", function () { msg.textContent = ""; show(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = clean();
+      if (code.length !== 6) { msg.textContent = "The code has 6 letters and numbers."; return; }
+      button.disabled = true; msg.textContent = "Looking for your audit…";
+      fetch(CODE_API + code).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok && x.d.id) { location.href = "/audit/?id=" + encodeURIComponent(x.d.id); return; }
+          button.disabled = false; msg.textContent = (x.d && x.d.error) || "We don't know this code. Please check it again.";
+        })
+        .catch(function () { button.disabled = false; msg.textContent = "No connection. Please try again."; });
+    });
+    if (q.get("code")) { input.value = q.get("code").slice(0, 9); show(); if (clean().length === 6) form.requestSubmit(); }
+  }
+  if (document.readyState !== "loading") codeEntry(); else document.addEventListener("DOMContentLoaded", codeEntry);
+
   document.addEventListener("sf:audit-rendered", start);
   // The audit may already be on the page when this file loads
   if (document.readyState !== "loading") start(); else document.addEventListener("DOMContentLoaded", start);

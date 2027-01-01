@@ -1,3 +1,7 @@
+## 2027-01-01 night (Sam in the DM-bot chat): audit code for people from TikTok
+- What: field "Got a code from us on TikTok?" in the home section Free audit, and a code form on /audit/ when the address has no id (sf/audit-main.js, .css). Lookup: bot.samfoundation.tech/api/public/audit-code/<code>.
+- Why: TikTok hides comments with a link, so nobody from TikTok could open the audit.
+
 ## 2027-01-01 (Sam in chat): /Hooks/ "Sam Foundation" filter from 10 to 110 cards
 - What: the filter now shows our own 10 reels, then the 28 clips we cut into our own reels ("In our reels"), then the 72 other clips we studied ("Analysed by Sam Foundation"). Creator name and link stay on every card.
 - Why: Sam wants every video we built with, and every video we found and analysed but did not use, marked as ours to have analysed.
