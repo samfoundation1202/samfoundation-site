@@ -273,3 +273,13 @@ html[data-lang="en"] .l-de,html[data-lang="de"] .l-en{display:none!important}
 .ad-btns{display:flex;gap:10px;flex-wrap:wrap}
 .ad-res{margin:0;color:var(--sf-ok);font-weight:700;min-height:1.4em}
 @media (prefers-reduced-motion:reduce){.sim .s1,.sim .s2,.sim .s3,.fl{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* order boxes in the cart (2027-01-02) */
+.drawer .agree{display:grid;gap:10px;margin:0 0 14px;font-size:13px;line-height:1.45}
+.drawer .agree[hidden]{display:none}
+.drawer .agree label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.drawer .agree input{flex:none;width:20px;height:20px;margin:0;accent-color:#FEC702}
+.drawer .agree.miss input:not(:checked){outline:2px solid #FA7E1E;outline-offset:2px}
+.drawer .agree a{color:#FEC702}
+.foot .lbtn{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin-top:14px}
+.foot .lbtn a{padding:9px 14px;border:1px solid rgba(255,255,255,.16);border-radius:12px;font-weight:700}

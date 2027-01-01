@@ -75,13 +75,18 @@
   var bg = document.createElement("div"); bg.className = "drawer-bg";
   var dr = document.createElement("aside"); dr.className = "drawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true"); dr.setAttribute("aria-labelledby", "cart-t"); dr.setAttribute("aria-hidden", "true"); dr.inert = true;
   dr.innerHTML = '<header><h2 id="cart-t"></h2><button class="x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
-    '<div class="items"></div><footer><div class="total"><span></span><b></b></div><button class="sf-btn" type="button" data-go></button><p class="note" data-n1></p><p class="note" data-n2></p></footer>';
+    '<div class="items"></div><footer><div class="total"><span></span><b></b></div><div class="agree" data-agree><label><input type="checkbox" data-c1><span></span></label><label><input type="checkbox" data-c2><span></span></label></div><button class="sf-btn" type="button" data-go></button><p class="note" data-n1></p><p class="note" data-n2></p></footer>';
+  // null = not known yet; the bot says whether real money is on and what is sold (2027-01-02)
+  var SHOP = null;
+  function onSale(id) { return !SHOP || !SHOP.products || SHOP.products.indexOf(id.split("-")[0]) !== -1; }
+  function agreed() { return dr.querySelector("[data-c1]").checked && dr.querySelector("[data-c2]").checked; }
+  function goText() { return cart.some(function (id) { return CATALOG[id].m; }) || (SHOP && SHOP.mode === "live") ? t("Order with obligation to pay", "Zahlungspflichtig bestellen") : t("Go to secure checkout", "Zur sicheren Kasse"); }
   var toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status");
   document.body.append(bg, dr, toast);
   var lastFocus = null;
 
   function render() {
-    dr.querySelector("#cart-t").innerHTML = t("Your cart", "Dein Warenkorb") + '<span class="test-badge">' + t("Test mode", "Testmodus") + "</span>";
+    dr.querySelector("#cart-t").innerHTML = t("Your cart", "Dein Warenkorb") + (SHOP && SHOP.mode === "test" ? '<span class="test-badge">' + t("Test mode", "Testmodus") + "</span>" : "");
     var box = dr.querySelector(".items"), sum = 0, mon = 0; box.innerHTML = "";
     if (!cart.length) box.innerHTML = '<p class="empty">' + t("Your cart is empty. Pick a package to start.", "Dein Warenkorb ist leer. Wähle ein Paket.") + "</p>";
     cart.forEach(function (id, i) {
@@ -100,9 +105,12 @@
     if (mon) parts.push(eur(mon) + per({ m: 1 }));
     dr.querySelector(".total span").textContent = mon ? t("Total", "Summe") : t("Total (one-time)", "Summe (einmalig)");
     dr.querySelector(".total b").textContent = parts.join(" + ");
-    var go = dr.querySelector("[data-go]"); go.textContent = t("Go to secure checkout", "Zur sicheren Kasse"); go.disabled = !cart.length;
+    var go = dr.querySelector("[data-go]"); go.textContent = goText(); go.disabled = !cart.length;
+    dr.querySelector("[data-agree]").hidden = !cart.length;
+    dr.querySelector("[data-c1] + span").innerHTML = t('I accept the <a href="/services/agb/" target="_blank">terms</a> and have read the <a href="/services/widerruf/" target="_blank">withdrawal information</a> (both German).', 'Ich stimme den <a href="/services/agb/" target="_blank">AGB</a> zu und habe die <a href="/services/widerruf/" target="_blank">Widerrufsbelehrung</a> gelesen.');
+    dr.querySelector("[data-c2] + span").textContent = t("I expressly ask you to start before the withdrawal period ends. I know that if I withdraw, I pay for the part already done, and that my right of withdrawal ends once the contract is completely fulfilled.", "Ich verlange ausdrücklich, dass ihr vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich bei einem Widerruf den Anteil bezahle, der bis dahin schon erbracht wurde, und dass mein Widerrufsrecht erlischt, wenn der Vertrag vollständig erfüllt ist.");
     dr.querySelector("[data-n1]").textContent = t("Final prices: no VAT is charged (small business, § 19 UStG). Payment by Stripe." + (mon ? " Monthly items renew each month until you cancel." : " The delivery clock starts when your content is complete."), "Endpreise: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Zahlung über Stripe." + (mon ? " Monatliche Posten verlängern sich jeden Monat, bis du kündigst." : " Die Lieferzeit beginnt, sobald deine Inhalte vollständig sind."));
-    dr.querySelector("[data-n2]").textContent = t("Test mode: no real money is taken yet.", "Testmodus: Es wird noch kein echtes Geld abgebucht.");
+    dr.querySelector("[data-n2]").textContent = SHOP && SHOP.mode === "test" ? t("Test mode: no real money is taken yet.", "Testmodus: Es wird noch kein echtes Geld abgebucht.") : t("Monthly, cancel anytime to the end of the paid month.", "Monatlich kündbar zum Ende des bezahlten Monats.");
     dr.querySelector(".x").setAttribute("aria-label", t("Close cart", "Warenkorb schließen"));
   }
   function badge(bump) {
@@ -122,6 +130,7 @@
 
   function add(id, btn) {
     if (!CATALOG[id]) return;
+    if (!onSale(id)) { ga("ask_package", { item_id: id }); location.href = "https://m.me/1322082717660422"; return; }
     if (cart.indexOf(id) === -1) {
       // one tier per product: replace another tier of the same product
       var prod = id.split("-")[0];
@@ -145,16 +154,27 @@
   /* Checkout */
   dr.querySelector("[data-go]").addEventListener("click", function () {
     var go = this; if (!cart.length) return;
+    if (!agreed()) { var miss = dr.querySelector("[data-c1]").checked ? "[data-c2]" : "[data-c1]"; dr.querySelector(miss).focus(); dr.querySelector("[data-agree]").classList.add("miss"); say(t("Please tick both boxes.", "Bitte beide Kästchen ankreuzen.")); return; }
     go.disabled = true; go.textContent = t("Opening checkout…", "Kasse wird geöffnet…");
     ga("begin_checkout", { currency: "EUR", value: firstValue(cart), items: gaItems(cart) });
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, lang: lang(), back: location.href.split("#")[0], utm: UTM }) })
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: cart, lang: lang(), back: location.href.split("#")[0], utm: UTM, consents: { terms: true, start: true } }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) { if (res.ok && res.j.url) { location.href = res.j.url; } else { throw new Error(res.j && res.j.error || "checkout"); } })
       .catch(function () {
-        go.disabled = false; go.textContent = t("Go to secure checkout", "Zur sicheren Kasse");
+        go.disabled = false; go.textContent = goText();
         say(t("Checkout is not open yet. Message us and we send you the offer.", "Die Kasse ist noch nicht offen. Schreib uns, wir schicken dir das Angebot."));
       });
   });
+
+  /* What is sold online right now: everything else becomes "Ask us" (Messenger) */
+  fetch(API.replace("/checkout", "/status")).then(function (r) { return r.json(); }).then(function (s) {
+    SHOP = s || {}; var n = cart.length; cart = cart.filter(onSale); if (cart.length !== n) save(cart);
+    document.querySelectorAll("[data-add]").forEach(function (b) {
+      var id = b.dataset.add === "tier" ? currentTier() : b.dataset.add;
+      if (id && !onSale(id)) b.innerHTML = '<span class="l-en">Ask us on Messenger</span><span class="l-de" lang="de">Im Messenger anfragen</span>';
+    });
+    badge(); render();
+  }).catch(function () {});
 
   /* Tier picker (product pages) */
   var tiers = [].slice.call(document.querySelectorAll(".tier"));
